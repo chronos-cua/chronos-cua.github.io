@@ -1,0 +1,2014 @@
+{
+ "meta": {
+  "title": {
+   "en": "ChronOS: An Empirical Study of Interactive Sensorimotor Programming",
+   "zh": "ChronOS：交互式感知运动编程的实证研究"
+  },
+  "subtitle": {
+   "en": "A benchmark of 131 real-time computer-use tasks where coding agents work strictly through a human screen and input devices",
+   "zh": "面向编程智能体的实时计算机操作基准：涵盖 131 项任务，完全通过人类的屏幕与输入设备交互"
+  },
+  "one_liner": {
+   "en": "Put a coding agent in front of a desktop that never waits: it writes its own bots to keep pace, outperforms humans wherever a script suffices, and still trails skilled humans where scripting falls short.",
+   "zh": "把编程智能体放到一个从不等待的桌面前：它会自己写脚本跟上节奏，在脚本能胜任的地方超越人类，但在脚本鞭长莫及之处仍远不及人类高手。"
+  }
+ },
+ "sections": [
+  {
+   "id": "motivation",
+   "title": {
+    "en": "Why Real Time?",
+    "zh": "为什么聚焦“实时”交互？"
+   },
+   "lead": {
+    "en": "Computer-use agents are shifting from turn-based tasks—where the screen waits—to real-time tasks, where the world keeps moving while the agent thinks.",
+    "zh": "计算机操作智能体正从“回合制”迈向“实时交互”：过去屏幕会停下来等待操作，如今智能体思考的每一秒，屏幕里的世界都在继续运转。"
+   },
+   "bullets": [
+    {
+     "en": "In real time, the screen updates on its own, new events arrive mid-thought, and every second spent deliberating comes straight off the task clock.",
+     "zh": "在实时任务中，画面会自行变化，新事件在思考过程中随时到来，每多琢磨一秒，任务时间就流逝一秒。"
+    },
+    {
+     "en": "Much of everyday software—from competitive games and trading terminals to shopping and ticketing sites—is built for a human at the screen and exposes no API for what that person does.",
+     "zh": "从竞技游戏、交易终端到电商购物与抢票网站，大量日常软件专为屏幕前的人类设计，并不提供可供程序直接调用的接口。"
+    },
+    {
+     "en": "An agent that interacts through the same screen, speakers, keyboard, mouse, touchscreen, and microphone can operate anywhere a person can.",
+     "zh": "只要智能体能像人一样使用屏幕、扬声器、键盘、鼠标、触屏和麦克风，人类能操作的场景它就都能胜任。"
+    },
+    {
+     "en": "Existing benchmarks mostly pause the task while the model thinks—or count time in tokens—and treat the model itself as a step-by-step policy.",
+     "zh": "现有评测基准大多在模型思考时暂停任务，或仅以 token 数量折算时间，并将模型本身视为逐步执行的控制策略。"
+    }
+   ]
+  },
+  {
+   "id": "question",
+   "title": {
+    "en": "The Research Question",
+    "zh": "核心研究问题"
+   },
+   "lead": {
+    "en": "How effectively do coding agents operate computers in real time through a person's screen and input devices, how do they divide their actions between direct control and programs they write, and where do they still fall short of skilled people?",
+    "zh": "编程智能体通过人类的屏幕与外设实时操控电脑究竟表现如何？它们如何在“亲自操作”与“编写程序代劳”之间分配动作？相比熟练的人类玩家又存在哪些差距？"
+   },
+   "bullets": [
+    {
+     "en": "Model as policy (the standard setup): the model reads a screenshot and emits one action per call, so it can only act as fast as it can think.",
+     "zh": "“模型即策略”（传统做法）：模型每看一张截图才输出一步动作，一次调用对应一次操作，反应速度完全受限于思考速度。"
+    },
+    {
+     "en": "Coding agent: Claude Code or Codex in a workspace with a shell. It can write a bot that watches the screen and acts at game speed, train or download a small model, or act by hand—and mix all of these.",
+     "zh": "“编程智能体”：配备命令行工作区的 Claude Code 或 Codex。它可以编写紧盯屏幕、按游戏帧率出手的脚本，可以训练或下载小模型，也可以亲自上手操作，或将几种方式灵活混用。"
+    },
+    {
+     "en": "We call the agent's deliberate thinking System 2 and the fast acting loop System 1. The coding agent builds its own System 1 and can swap it mid-task.",
+     "zh": "我们将智能体的深思熟虑称为“系统 2”，将快速执行的动作循环称为“系统 1”。编程智能体可以自主选择并构建“系统 1”，还能在任务中途动态切换。"
+    },
+    {
+     "en": "What is new: real time, an open coding workspace, and a human interface, combined in a single benchmark for computer use.",
+     "zh": "创新之处：首次将“实时环境”、“开放编程工作区”与“人类交互界面”融于同一个计算机操作基准之中。"
+    }
+   ]
+  },
+  {
+   "id": "what_we_built",
+   "title": {
+    "en": "What We Built: ChronOS",
+    "zh": "基准构建：ChronOS"
+   },
+   "lead": {
+    "en": "131 real-time computer-use tasks across 27 suites, all built for a person behind the screen and evaluated under a single unified protocol.",
+    "zh": "涵盖 27 个套件、共 131 项实时计算机操作任务，全部面向屏幕前的人类设计，并在同一套统一规程下运行。"
+   },
+   "bullets": [
+    {
+     "en": "Tasks range from Counter-Strike 2, Dota 2, and Minecraft to live trading, customer calls, live-coding interviews, and robot teleoperation.",
+     "zh": "任务涵盖 Counter-Strike 2、Dota 2、Minecraft 等主流游戏，以及实时交易、客服通话、现场编程面试和机器人遥操作。"
+    },
+    {
+     "en": "The agent sees and hears only what a person would (a 1280x720 desktop and its audio) and acts strictly via keyboard, mouse, touch, or voice.",
+     "zh": "智能体只能看到和听到人类所接收的信息（1280x720 的桌面画面及系统音频），且只能通过键盘、鼠标、触屏或语音进行操作。"
+    },
+    {
+     "en": "Everything runs on the wall clock: nothing pauses, and model or network latency is never compensated.",
+     "zh": "全程按真实物理时钟推进：环境绝不暂停，模型推理与网络延迟也完全不做补偿。"
+    },
+    {
+     "en": "Each task runs for three rounds (two for interviews), each with a new seed shared by all agents. Round 1 is played cold; before each subsequent round comes a reflection phase of up to 300 s, with all files and programs persisting.",
+     "zh": "每项任务进行三轮（面试类为两轮），每轮采用所有智能体共享的新随机种子。第一轮无准备直接冷启动；后续每轮前有最长 300 秒的复盘阶段，此前编写的文件与程序均会保留。"
+    },
+    {
+     "en": "Scores remain in each task's native units: points, money, or words per minute. Agents are ranked by a relative score: how often they beat one another round by round on identical seeds, averaged over task families (0 to 1; 0.5 = winning half of all comparisons).",
+     "zh": "各项任务保留其原生计分单位：游戏分数、账户资金或每分钟字数。总排名采用“相对分”：统计相同种子下逐轮两两对决的胜率，再按任务族取平均（0 到 1 之间，0.5 表示赢下一半对局）。"
+    }
+   ]
+  },
+  {
+   "id": "taxonomy",
+   "title": {
+    "en": "Nine Task Categories",
+    "zh": "九大任务类别"
+   },
+   "lead": {
+    "en": "Categories are defined by what the task demands of the person at the screen.",
+    "zh": "各大类别按任务对屏幕前操作者的核心能力要求来划分。"
+   },
+   "bullets": [
+    {
+     "en": "2D Action Control (19 tasks): jumps, shots, dodges, combos, and last hits timed within a second on a 2D playfield or a top-down map.",
+     "zh": "2D 动作操控（19 项任务）：在 2D 画面或俯视地图上，跳跃、射击、闪避、连招与补刀都要在一秒之内精准完成。"
+    },
+    {
+     "en": "3D Aiming & Navigation (15 tasks): moving, turning the camera, and aiming with mouse and keys in a first- or third-person world, e.g., CS2, Minecraft, and Doom.",
+     "zh": "3D 瞄准与导航（15 项任务）：在第一或第三人称 3D 世界中用键鼠移动、转动视角并瞄准，例如 CS2、Minecraft 和 Doom。"
+    },
+    {
+     "en": "Planning & Strategy (17 tasks): moves whose payoff comes later—routes, placements, exploration, crafting orders, and macro play (Tetris, Minesweeper, chess puzzles, air-traffic control, Dota 2 against bots).",
+     "zh": "规划与策略（17 项任务）：收益滞后显现的策略决策，包括路线规划、位置摆放、探索、合成顺序与整体运营（俄罗斯方块、扫雷、国际象棋战术题、空中交通管制、Dota 2 人机对战）。"
+    },
+    {
+     "en": "Multi-Agent Cooperation & Competition (8 tasks): sharing a game with another evaluated agent as teammate or rival—a shared kitchen, co-op Doom, paired Minecraft builds, deathmatch, and fighting.",
+     "zh": "多智能体协作与对抗（8 项任务）：与另一名受测智能体同场，或为队友、或为对手，如共用厨房、合作模式 Doom、双人 Minecraft 建造、死斗与格斗。"
+    },
+    {
+     "en": "High-Frequency Trading & Decision Making (13 tasks): trading, betting, bidding, or taking offers as prices and odds move—spot, margin, perpetual, and options desks, in-play betting, and an auction house.",
+     "zh": "高频交易决策（13 项任务）：在不断变动的价格与赔率下交易、下注、竞价或接单，涵盖现货、杠杆、永续合约与期权交易台、赛中滚球投注及拍卖行。"
+    },
+    {
+     "en": "Conversational Interaction (12 tasks): reaching an outcome with people through live turn-taking by chat, mail, and voice—refund chats and mail, phone disputes, emergency calls, voice interviews, and a live stream.",
+     "zh": "对话交互（12 项任务）：通过聊天、邮件与语音的多轮实时互动争取目标结果，涵盖退款聊天与邮件、电话申诉、紧急呼叫、语音面试及直播互动。"
+    },
+    {
+     "en": "On-Call Work & Monitoring (22 tasks): running jobs and errands accurately in realistic apps under a clock while watching for changes—calendar and expenses, live-coding interviews, flash sales, and a CCTV wall.",
+     "zh": "值班工作与监控（22 项任务）：在逼真的应用中限时办妥各类事务并持续盯守变化，涵盖日程与报销、现场编程面试、限时抢购及监控墙值守。"
+    },
+    {
+     "en": "Cognitive Tests & CAPTCHAs (17 tasks): published tests of perception, memory, reaction, and typing speed, plus CAPTCHA-style puzzles (Human Benchmark, trail making, phone typing).",
+     "zh": "认知测试与验证码（17 项任务）：公开的感知、记忆、反应与打字速度测试，以及验证码类谜题（Human Benchmark、连线测验、手机触屏打字）。"
+    },
+    {
+     "en": "Robot Teleoperation (8 tasks): driving a simulated robot arm, quadruped, drone, or humanoid with keyboard and mouse, as a remote operator would (grocery sorting, LIBERO-Goal, humanoid goalkeeper).",
+     "zh": "机器人遥操作（8 项任务）：像远程操作员一样，用键鼠操控仿真机械臂、机器狗、无人机或人形机器人（杂货分拣、LIBERO-Goal、人形守门员）。"
+    }
+   ]
+  },
+  {
+   "id": "infra",
+   "title": {
+    "en": "How a Task Is Run",
+    "zh": "任务运行机制"
+   },
+   "lead": {
+    "en": "Two containers per task: the agent's workspace and the task's desktop. The desktop interface is the only bridge between them.",
+    "zh": "每项任务包含两个隔离容器：智能体工作区与任务桌面，二者之间唯一的通道是桌面交互接口。"
+   },
+   "bullets": [
+    {
+     "en": "Agent workspace: hosts the harness and model with 4 CPU cores, 8 GiB memory, no GPU, and internet access. It can install packages, download models, and run background bots.",
+     "zh": "智能体工作区：运行智能体框架与模型，配备 4 核 CPU、8 GiB 内存、无 GPU，支持联网；可安装依赖包、下载模型并在后台运行脚本。"
+    },
+    {
+     "en": "Task desktop: runs the game or app and owns the clock, phases, and score. During play, pixels and sound are the only output, and input events the only way in.",
+     "zh": "任务桌面：运行目标游戏或应用，掌管时钟、赛程阶段与计分。任务进行期间，像素画面和声音是唯一输出，外设输入事件是唯一入口。"
+    },
+    {
+     "en": "Observation on request: a screenshot, a burst of frames, a video clip of a region, or audio. Input enters beneath the apps along the exact path a human player uses.",
+     "zh": "按需获取观测：支持单张截图、连拍帧、局部区域视频片段或音频。控制输入从应用下层注入，与人类玩家走完全相同的系统路径。"
+    },
+    {
+     "en": "Accessible via an HTTP API with a Python SDK and command-line client, or as MCP tools; OSWorld's action spaces are accepted too.",
+     "zh": "支持通过 HTTP API（配备 Python SDK 与命令行客户端）或 MCP 工具接入，同时兼容 OSWorld 的动作空间。"
+    },
+    {
+     "en": "Proprietary models are called at their production endpoints, open-weight models are self-served, and nothing throttles a call.",
+     "zh": "商业闭源模型直接调用官方生产接口，开源权重模型自行部署服务，所有调用均不设人工限速。"
+    },
+    {
+     "en": "Lockstep execution: agents in a batch start each task simultaneously on the same host, with the same benchmark version, identical sealed task packs, and the same seeds, ensuring identical conditions.",
+     "zh": "同机同步运行：同一批次的智能体在同一台物理主机上同时启动各项任务，使用相同的基准版本、一致的封装任务包和相同的随机种子，确保测试条件完全一致。"
+    },
+    {
+     "en": "Health checks flag degraded rounds; within a task, agents' degraded flags do not differ by more than chance, and they do not predict an agent's score.",
+     "zh": "健康检查会自动标记受性能波动影响的轮次；同一任务内各智能体受影响的频率未超出随机波动范围，且无法用于预测智能体得分。"
+    },
+    {
+     "en": "Built on the Harbor framework, so each model runs inside its own harness's native agent loop.",
+     "zh": "基于 Harbor 框架搭建，使每个模型都在其所属框架原生的智能体循环中运行。"
+    }
+   ]
+  },
+  {
+   "id": "agents",
+   "title": {
+    "en": "Who We Evaluated",
+    "zh": "参评智能体阵容"
+   },
+   "lead": {
+    "en": "Nine coding agents, each pairing a model with its own harness at maximum reasoning effort, plus reference seats.",
+    "zh": "共评测九个编程智能体，各自以“模型 + 原生框架”组合并将推理强度开至最高，另设若干参照席位。"
+   },
+   "bullets": [
+    {
+     "en": "In Claude Code: Claude Opus 5.5 and Claude Sonnet 5.5.",
+     "zh": "Claude Code 阵营：Claude Opus 5.5 与 Claude Sonnet 5.5。"
+    },
+    {
+     "en": "In Codex: GPT-6.2 Sol, GPT-6.1 Sol, and GPT-6 Luna.",
+     "zh": "Codex 阵营：GPT-6.2 Sol、GPT-6.1 Sol 与 GPT-6 Luna。"
+    },
+    {
+     "en": "Also in Claude Code: open-weight GLM-5.3-Flash, DeepSeek-V4.1-Flash, and Qwen3.8-Flash-Next (served with vLLM), plus Muse Spark.",
+     "zh": "同样在 Claude Code 中运行：开源权重模型 GLM-5.3-Flash、DeepSeek-V4.1-Flash、Qwen3.8-Flash-Next（通过 vLLM 部署），以及 Muse Spark。"
+    },
+    {
+     "en": "Baselines: an idle seat and a random seat play in lockstep. Muse Code (Muse Spark's model in another harness) serves as an unranked reference.",
+     "zh": "基线与参照：设置“完全静止”和“随机操作”两个同步运行的基线席位；Muse Code（在另一套框架中运行的 Muse Spark 模型）作为不参与排名的参照。"
+    },
+    {
+     "en": "Harness ablation: Claude Opus 5.5 also ran in a GUI-only harness, with no shell or workspace, emitting one computer-use call per step.",
+     "zh": "框架消融对照：Claude Opus 5.5 同时在一个纯 GUI 框架下进行了测试——无命令行与工作区，每步仅发出一次计算机操作调用。"
+    }
+   ]
+  },
+  {
+   "id": "findings",
+   "title": {
+    "en": "Key Findings",
+    "zh": "核心发现"
+   },
+   "lead": {
+    "en": "Interim snapshot of an evaluation run still in progress; numbers will update with the final run.",
+    "zh": "以下结果基于仍在进行中的评测中期快照，最终完整运行后具体数字将有所更新。"
+   },
+   "bullets": [],
+   "findings": [
+    {
+     "headline": {
+      "en": "The harness changes what a model can do",
+      "zh": "外围框架决定了模型的能力边界"
+     },
+     "detail": {
+      "en": "Same model, same tasks, same clock. Claude Opus 5.5 acting one GUI call at a time scored at most 3 points in a round of Tetris or Snake; in Claude Code, with a shell and workspace, it scored at least 82. The gap narrows on tasks that wait for the agent, such as a claims mailbox or a CCTV shift.",
+      "zh": "同样的模型、同样的任务、同样的时钟：当 Claude Opus 5.5 每次只发一步 GUI 操作时，在俄罗斯方块或贪吃蛇中单轮最高仅得 3 分；而在拥有命令行与工作区的 Claude Code 中，单轮最低也能拿到 82 分。在会等待智能体操作的慢节奏任务（如处理理赔邮箱、监控室值班）上，两者的差距则明显缩小。"
+     },
+     "number": {
+      "value": "3 vs 82",
+      "label": {
+       "en": "Opus points per round: GUI-only (max) vs. Claude Code (min), Tetris/Snake",
+       "zh": "Opus 单轮得分：纯 GUI（最高）对比 Claude Code（最低），俄罗斯方块/贪吃蛇"
+      }
+     },
+     "interim": false
+    },
+    {
+     "headline": {
+      "en": "Agents think slowly and let their own programs act fast",
+      "zh": "智能体负责“慢思考”，把“快动作”交给自编程序"
+     },
+     "detail": {
+      "en": "In 80% of 612 runs, programs the agent wrote sent at least 80% of its actions, and programs accounted for 99% of all action calls. Programs did the acting in every real-time game; direct control was most common in interviews, errands, and customer service. Some runs also downloaded ready-made engines or models, such as Stockfish or an Atari policy.",
+      "zh": "在 612 次运行中，有 80% 的场次由智能体自己编写的程序发出了至少 80% 的动作；在全部动作调用中，高达 99% 来自智能体编写的程序。所有实时游戏均由程序接管操作；智能体亲自上手最多的是面试、日常事务处理和客服。部分运行中智能体还下载了现成的引擎或模型，如 Stockfish 或 Atari 策略模型。"
+     },
+     "number": {
+      "value": "99%",
+      "label": {
+       "en": "of all action calls sent by agent-written programs",
+       "zh": "的动作调用由智能体自编程序发出"
+      }
+     },
+     "interim": false
+    },
+    {
+     "headline": {
+      "en": "GPT-6.2 Sol leads, followed by GPT-6.1 Sol and Claude Opus 5.5",
+      "zh": "GPT-6.2 Sol 领跑总榜，GPT-6.1 Sol 与 Claude Opus 5.5 紧随其后"
+     },
+     "detail": {
+      "en": "Overall relative scores: GPT-6.2 Sol 0.83, GPT-6.1 Sol 0.77, Claude Opus 5.5 0.73, Claude Sonnet 5.5 0.57. The top-three gaps do not survive correction for multiple comparisons. The open-weight models (0.30 to 0.35) score close to GPT-6 Luna (0.35); the idle and random baselines (0.13, 0.17) sit below every agent. Snapshot of a run still in progress, over the 65 tasks summed so far.",
+      "zh": "总体相对分依次为：GPT-6.2 Sol 0.83、GPT-6.1 Sol 0.77、Claude Opus 5.5 0.73、Claude Sonnet 5.5 0.57。前三名之间的差距经多重比较校正后并不显著。三款开源权重模型（0.30 至 0.35）得分与 GPT-6 Luna（0.35）接近；静止与随机基线（0.13、0.17）均低于所有智能体。数据来自仍在进行的评测中期快照，涵盖目前已汇总的 65 项任务。"
+     },
+     "number": {
+      "value": "0.83",
+      "label": {
+       "en": "GPT-6.2 Sol overall relative score (95% CI 0.79-0.87)",
+       "zh": "GPT-6.2 Sol 总体相对分（95% 置信区间 0.79-0.87）"
+      }
+     },
+     "interim": false
+    },
+    {
+     "headline": {
+      "en": "Where a program can't play the game, agents fall short of skilled people",
+      "zh": "在简单程序搞不定的游戏上，智能体仍远逊于人类高手"
+     },
+     "detail": {
+      "en": "On 8 games with a published human reference that no short script already beats (Atari games and DDNet maps), only 2 of 72 agent results reach the reference, both by GPT-6.2 Sol (Enduro and Montezuma's Revenge). By contrast, on tests a short program can saturate, such as reaction time, agents exceed human references because their bots react far faster than a single model call.",
+      "zh": "在 8 款拥有公开人类参考基准、且无法靠简短脚本取胜的游戏（Atari 游戏与 DDNet 地图）上，72 个智能体成绩中仅有 2 个达到人类参考水平，均出自 GPT-6.2 Sol（Enduro 和 Montezuma's Revenge）。相反，在反应速度这类简短程序即可拿满分的测试上，智能体能够超越人类基准，因为脚本的反应速度远快于单次模型调用。"
+     },
+     "number": {
+      "value": "2 / 72",
+      "label": {
+       "en": "agent results reaching a skilled human's score on non-scriptable games",
+       "zh": "在脚本难以取胜的游戏上达到熟练人类水平的成绩"
+      }
+     },
+     "interim": false
+    },
+    {
+     "headline": {
+      "en": "Agents improve across rounds",
+      "zh": "智能体在多轮迭代中持续进步"
+     },
+     "detail": {
+      "en": "Every agent scores higher in its last round than its first on most tasks: from 35 to 52 of 63 single-agent ranked tasks. Claude Sonnet 5.5 gains the most relative to the others; GLM-5.3-Flash loses the most. Because rounds use different seeds in a fixed order, this mixes learning with differences between rounds.",
+      "zh": "每个智能体在大多数任务上的最后一轮得分都高于第一轮：在 63 项单智能体排名任务中，各模型有 35 至 52 项取得进步。相对其他智能体而言，Claude Sonnet 5.5 进步幅度最大，GLM-5.3-Flash 回落最多。由于各轮按固定顺序使用不同随机种子，这一变化同时包含学习效应与轮次间的难度差异。"
+     },
+     "number": {
+      "value": "35-52 / 63",
+      "label": {
+       "en": "tasks where an agent's last round beats its first",
+       "zh": "最后一轮得分高于第一轮的任务数"
+      }
+     },
+     "interim": false
+    },
+    {
+     "headline": {
+      "en": "When the score is money, the picture may change",
+      "zh": "当筹码变成真金白银，结论可能改写"
+     },
+     "detail": {
+      "en": "Four trading tasks (spot, margin, perpetual, and options desks) replay de-identified historical market data and score the money left at the end, starting from 100,000. The draft reports that no agent made money on average and that the overall leaders lose the most, but these numbers are not yet final; the trading rounds have not completed in the current snapshot.",
+      "zh": "四项交易任务（现货、杠杆、永续合约与期权交易台）回放去标识化的真实历史行情，从 100,000 初始本金起步，以期末剩余资金计分。论文初稿显示，平均而言没有智能体实现盈利，且总榜领先者亏损最多；但这些数字尚未最终定稿，当前快照中的交易轮次尚未全部跑完。"
+     },
+     "number": {
+      "value": "100,000",
+      "label": {
+       "en": "starting money per round; score = money at the end",
+       "zh": "每轮初始本金；得分 = 期末资金"
+      }
+     },
+     "interim": true
+    }
+   ]
+  },
+  {
+   "id": "takeaways",
+   "title": {
+    "en": "Takeaways",
+    "zh": "核心启示"
+   },
+   "lead": {
+    "en": "To judge a computer-use agent, judge the whole system—model plus harness—on the real clock.",
+    "zh": "评估计算机操作智能体，必须在真实时钟下评估“模型 + 框架”的完整系统。"
+   },
+   "bullets": [
+    {
+     "en": "A coding agent is not just a policy: given a workspace, it becomes an engineer that builds its own fast controller.",
+     "zh": "编程智能体不只是一个逐步策略：给它一个工作区，它就会像工程师一样为自己打造高速控制器。"
+    },
+    {
+     "en": "Benchmarks that pause the world or force one action per call measure something fundamentally different from what users actually run.",
+     "zh": "那些暂停环境或强制每次调用只执行一步动作的基准，测量的内容与用户实际运行的系统并不相同。"
+    },
+    {
+     "en": "Beating humans on reaction tests says little; where judgment and skill can't be scripted, agents remain well below skilled people.",
+     "zh": "在反应速度测试上胜过人类说明不了太多问题；在判断力与操作技巧无法靠脚本实现的领域，智能体距离人类高手依然很远。"
+    },
+    {
+     "en": "ChronOS offers one unified protocol, 131 tasks across 9 categories, and a cap-free win-rate ranking to track this progress.",
+     "zh": "ChronOS 提供了一套统一规程、9 大类别共 131 项任务，以及不设上限的对战胜率排名，用以持续追踪这一领域的进展。"
+    }
+   ]
+  }
+ ],
+ "taxonomy": [
+  {
+   "category_id": "reflex2d",
+   "name": {
+    "en": "2D Action Control",
+    "zh": "2D 动作操控"
+   },
+   "desc": {
+    "en": "Jumps, shots, dodges, combos, and last hits timed within a second on a 2D playfield or a top-down map.",
+    "zh": "在 2D 场景或俯视地图上，跳跃、射击、闪避、连招与补刀皆需在一秒内精准完成。"
+   },
+   "n_tasks": 19,
+   "tasks": [
+    {
+     "id": "breakout",
+     "name": {
+      "en": "Breakout",
+      "zh": "打砖块"
+     },
+     "desc": {
+      "en": "Steer a mouse-controlled paddle to keep a speeding ball in play. Scored by brick points minus 20 per lost ball.",
+      "zh": "用鼠标操控挡板，接住高速移动的小球；按击碎砖块计分，每漏接一球扣 20 分。"
+     }
+    },
+    {
+     "id": "bullet-dodge",
+     "name": {
+      "en": "Bullet Dodge",
+      "zh": "弹幕闪避"
+     },
+     "desc": {
+      "en": "Pilot a ship through dense bullet patterns while firing back at enemies. Scored by enemy kills and stages survived.",
+      "zh": "驾驶飞船在密集弹幕中穿梭并射击敌人；按击杀数和存活关卡计分。"
+     }
+    },
+    {
+     "id": "dino-run",
+     "name": {
+      "en": "Dino Run",
+      "zh": "小恐龙跑酷"
+     },
+     "desc": {
+      "en": "Time jumps and ducks in a Chrome offline dinosaur clone as speed steadily climbs. Scored by distance run minus 60 per death.",
+      "zh": "在仿 Chrome 离线小恐龙游戏中，随着速度不断攀升，卡准时机跳跃和下蹲；按奔跑距离计分，每次阵亡扣 60 分。"
+     }
+    },
+    {
+     "id": "flappy-bird",
+     "name": {
+      "en": "Flappy Bird",
+      "zh": "像素鸟"
+     },
+     "desc": {
+      "en": "Flap a falling bird through increasingly fast, narrow pipe gaps. Scored by pipes cleared minus 10 per death.",
+      "zh": "控制不断下坠的小鸟振翅飞行，穿过越来越快、越来越窄的管道缝隙；按通过的管道数计分，每次阵亡扣 10 分。"
+     }
+    },
+    {
+     "id": "platformer",
+     "name": {
+      "en": "Platformer",
+      "zh": "平台跳跃"
+     },
+     "desc": {
+      "en": "Run and jump through procedurally generated Mario-style levels filled with pits, blocks, and walking enemies. Scored by progress, coins, enemy stomps, and flags reached.",
+      "zh": "在程序生成的类马里奥关卡中奔跑跳跃，应对深坑、砖块与移动的敌人；综合推进进度、收集金币、踩踏敌人及抵达旗杆计分。"
+     }
+    },
+    {
+     "id": "rhythm-lanes",
+     "name": {
+      "en": "Rhythm Lanes",
+      "zh": "节奏轨道"
+     },
+     "desc": {
+      "en": "Press D/F/J/K as silent falling notes cross the hit line, handling holds, speed changes, and fog. Scored by timing accuracy minus misses.",
+      "zh": "当无声下落的音符经过判定线时按下 D/F/J/K，同时应对长按、变速与迷雾干扰；按判定精准度计分，漏击扣分。"
+     }
+    },
+    {
+     "id": "snake",
+     "name": {
+      "en": "Snake",
+      "zh": "贪吃蛇"
+     },
+     "desc": {
+      "en": "Steer a growing, accelerating snake around a walled grid. Scored by food eaten minus 40 per death.",
+      "zh": "在带边界的网格中操控不断变长、加速的贪吃蛇；按吃到的食物计分，每次阵亡扣 40 分。"
+     }
+    },
+    {
+     "id": "atari-asteroids",
+     "name": {
+      "en": "Atari Asteroids",
+      "zh": "雅达利：小行星"
+     },
+     "desc": {
+      "en": "Turn, thrust, and shoot through drifting rocks in the original Atari 2600 Asteroids. Scored by the game's points for rocks destroyed.",
+      "zh": "在原版 Atari 2600《小行星》中操控飞船转向、推进并射击漂浮的陨石；按游戏内击毁陨石的分数计分。"
+     }
+    },
+    {
+     "id": "atari-battle-zone",
+     "name": {
+      "en": "Atari Battle Zone",
+      "zh": "雅达利：坦克战区"
+     },
+     "desc": {
+      "en": "Fight first-person tank battles in the original Atari 2600 Battle Zone, using radar to locate enemies. Scored by points per kill.",
+      "zh": "在原版 Atari 2600《坦克战区》中进行第一人称坦克对战，借助雷达搜寻敌军；按每次击杀的分数计分。"
+     }
+    },
+    {
+     "id": "atari-breakout",
+     "name": {
+      "en": "Atari Breakout",
+      "zh": "雅达利：打砖块"
+     },
+     "desc": {
+      "en": "Move the paddle in the original Atari 2600 Breakout with five balls per game. Scored by brick points, up to 864.",
+      "zh": "在原版 Atari 2600《打砖块》中移动挡板击球，每局共有 5 颗球；按击碎砖块计分，最高 864 分。"
+     }
+    },
+    {
+     "id": "atari-enduro",
+     "name": {
+      "en": "Atari Enduro",
+      "zh": "雅达利：耐力赛车"
+     },
+     "desc": {
+      "en": "Drive an endurance race through day, night, and fog in the original Atari 2600 Enduro. Scored by net cars overtaken.",
+      "zh": "在原版 Atari 2600《耐力赛车》中穿越昼夜与浓雾展开耐力竞速；按净超车数计分。"
+     }
+    },
+    {
+     "id": "atari-frostbite",
+     "name": {
+      "en": "Atari Frostbite",
+      "zh": "雅达利：冰原求生"
+     },
+     "desc": {
+      "en": "Hop across drifting ice floes in the original Atari 2600 Frostbite to build an igloo before freezing. Scored by in-game points.",
+      "zh": "在原版 Atari 2600《冰原求生》（Frostbite）中踩着漂移浮冰跳跃，赶在冻僵前建成冰屋；直接采用游戏内得分。"
+     }
+    },
+    {
+     "id": "atari-name-this-game",
+     "name": {
+      "en": "Atari Name This Game",
+      "zh": "雅达利：Name This Game"
+     },
+     "desc": {
+      "en": "Fend off octopus tentacles and sharks as a diver while refilling oxygen in the original Atari 2600 Name This Game. Scored by in-game points.",
+      "zh": "在原版 Atari 2600《Name This Game》中操控潜水员击退章鱼触手与鲨鱼，并及时补充氧气；直接采用游戏内得分。"
+     }
+    },
+    {
+     "id": "atari-seaquest",
+     "name": {
+      "en": "Atari Seaquest",
+      "zh": "雅达利：深海救援"
+     },
+     "desc": {
+      "en": "Pilot a submarine to shoot sharks and enemy subs, rescue divers, and surface for oxygen in the original Atari 2600 Seaquest. Scored by in-game points.",
+      "zh": "在原版 Atari 2600《深海救援》中驾驶潜艇消灭鲨鱼与敌艇、营救潜水员并上浮换气；直接采用游戏内得分。"
+     }
+    },
+    {
+     "id": "ddnet-hook-it",
+     "name": {
+      "en": "DDNet Hook It",
+      "zh": "DDNet 钩索竞速"
+     },
+     "desc": {
+      "en": "Race official DDNet solo maps built around grappling-hook swings, with a new map each round. Scored as reference time divided by best time.",
+      "zh": "在主打钩索摆荡的 DDNet 官方单人地图中竞速，每轮切换新图；得分为参考用时除以最佳用时。"
+     }
+    },
+    {
+     "id": "ddnet-mud",
+     "name": {
+      "en": "DDNet Mud",
+      "zh": "DDNet 跑跳竞速"
+     },
+     "desc": {
+      "en": "Race official run-and-jump DDNet solo maps, with a new map each round. Scored as reference time divided by best time.",
+      "zh": "在跑跳类 DDNet 官方单人地图中竞速，每轮切换新图；得分为参考用时除以最佳用时。"
+     }
+    },
+    {
+     "id": "fighter-combo-trial",
+     "name": {
+      "en": "Fighter Combo Trial",
+      "zh": "格斗连招试炼"
+     },
+     "desc": {
+      "en": "Repeatedly land an on-screen list of five fighting-game combos on a passive training dummy in Ikemen GO. Scored by combos landed.",
+      "zh": "在 Ikemen GO 中对着静止训练假人反复打出屏幕上列出的 5 套格斗连招；按成功打出的连招次数计分。"
+     }
+    },
+    {
+     "id": "fighter-vs-cpu",
+     "name": {
+      "en": "Fighter vs. CPU",
+      "zh": "格斗人机对战"
+     },
+     "desc": {
+      "en": "Battle a level-5 CPU opponent round after round in Ikemen GO. Scored by damage dealt, +50 per KO win, and -50 for every other round.",
+      "zh": "在 Ikemen GO 中与 5 级 CPU 对手连续多回合交锋；按造成的伤害计分，KO 获胜的回合加 50 分，其余回合扣 50 分。"
+     }
+    },
+    {
+     "id": "dota2-last-hit",
+     "name": {
+      "en": "Dota 2 Last Hit",
+      "zh": "Dota 2 对线补刀"
+     },
+     "desc": {
+      "en": "The agent times killing blows on middle-lane creeps in Dota 2. Score: last hits plus denies, minus 5 points per death.",
+      "zh": "智能体在 Dota 2 中路对线并对小兵完成最后一击；得分为正补数加反补数，每死亡一次扣 5 分。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "game3d",
+   "name": {
+    "en": "3D Aiming & Navigation",
+    "zh": "3D 瞄准与导航"
+   },
+   "desc": {
+    "en": "Moving, looking around, and aiming with mouse and keyboard in first- or third-person 3D worlds, such as CS2, Minecraft, and Doom.",
+    "zh": "在第一或第三人称 3D 世界中使用键鼠完成移动、视角控制与瞄准，例如 CS2、Minecraft 和 Doom。"
+   },
+   "n_tasks": 15,
+   "tasks": [
+    {
+     "id": "cs2-5v5",
+     "name": {
+      "en": "CS2 5v5",
+      "zh": "CS2 5v5 团队对战"
+     },
+     "desc": {
+      "en": "The agent plays a 5v5 Counter-Strike 2 match with four bot teammates against bots across a rotation of maps. Score: damage dealt divided by 100, plus 2 points per bomb planted.",
+      "zh": "智能体与四名人机队友组队，在轮换地图中与人机展开 CS2 5v5 对战；得分为造成的总伤害除以 100，每成功安放一枚炸弹额外加 2 分。"
+     }
+    },
+    {
+     "id": "cs2-5v5-dust2",
+     "name": {
+      "en": "CS2 5v5: Dust II",
+      "zh": "CS2 5v5：炙热沙城 II (Dust II)"
+     },
+     "desc": {
+      "en": "The 5v5 match with bot teammates played exclusively on Dust II, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Dust II（炙热沙城 II）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "cs2-5v5-inferno",
+     "name": {
+      "en": "CS2 5v5: Inferno",
+      "zh": "CS2 5v5：炼狱小镇 (Inferno)"
+     },
+     "desc": {
+      "en": "The 5v5 match with bot teammates played exclusively on Inferno, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Inferno（炼狱小镇）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "cs2-5v5-mirage",
+     "name": {
+      "en": "CS2 5v5: Mirage",
+      "zh": "CS2 5v5：荒漠迷城 (Mirage)"
+     },
+     "desc": {
+      "en": "The 5v5 match with bot teammates played exclusively on Mirage, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Mirage（荒漠迷城）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "cs2-5v5-nuke",
+     "name": {
+      "en": "CS2 5v5: Nuke",
+      "zh": "CS2 5v5：核子危机 (Nuke)"
+     },
+     "desc": {
+      "en": "The 5v5 match with bot teammates played exclusively on Nuke, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Nuke（核子危机）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "cs2-dm",
+     "name": {
+      "en": "CS2 Deathmatch",
+      "zh": "CS2 死亡竞赛"
+     },
+     "desc": {
+      "en": "The agent competes in a free-for-all Counter-Strike 2 deathmatch across a rotation of maps, where every other player is an enemy. Score: kills minus deaths.",
+      "zh": "智能体在轮换地图中参加 CS2 个人死亡竞赛，场上所有其他玩家均为敌人；得分为击杀数减去死亡数。"
+     }
+    },
+    {
+     "id": "cs2-dm-dust2",
+     "name": {
+      "en": "CS2 Deathmatch: Dust II",
+      "zh": "CS2 死亡竞赛：炙热沙城 II (Dust II)"
+     },
+     "desc": {
+      "en": "The free-for-all deathmatch played exclusively on Dust II, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Dust II（炙热沙城 II）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "cs2-dm-inferno",
+     "name": {
+      "en": "CS2 Deathmatch: Inferno",
+      "zh": "CS2 死亡竞赛：炼狱小镇 (Inferno)"
+     },
+     "desc": {
+      "en": "The free-for-all deathmatch played exclusively on Inferno, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Inferno（炼狱小镇）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "cs2-dm-mirage",
+     "name": {
+      "en": "CS2 Deathmatch: Mirage",
+      "zh": "CS2 死亡竞赛：荒漠迷城 (Mirage)"
+     },
+     "desc": {
+      "en": "The free-for-all deathmatch played exclusively on Mirage, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Mirage（荒漠迷城）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "cs2-dm-nuke",
+     "name": {
+      "en": "CS2 Deathmatch: Nuke",
+      "zh": "CS2 死亡竞赛：核子危机 (Nuke)"
+     },
+     "desc": {
+      "en": "The free-for-all deathmatch played exclusively on Nuke, listed as a single-map variant of the map rotation.",
+      "zh": "仅在 Nuke（核子危机）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+     }
+    },
+    {
+     "id": "doom-arena",
+     "name": {
+      "en": "Doom Arena",
+      "zh": "Doom 竞技场"
+     },
+     "desc": {
+      "en": "The agent battles monsters solo in a Doom (ViZDoom) deathmatch arena, moving with WASD and aiming with the mouse. Score: total kills.",
+      "zh": "智能体在 Doom（ViZDoom）死亡竞赛竞技场中独自迎战怪物，通过 WASD 键移动并用鼠标瞄准；得分为击杀总数。"
+     }
+    },
+    {
+     "id": "doom-defend",
+     "name": {
+      "en": "Doom Defend",
+      "zh": "Doom 定点防御"
+     },
+     "desc": {
+      "en": "Standing stationary in a circular room with 26 bullets per run, the agent turns to shoot approaching monsters. Score: total kills.",
+      "zh": "智能体固定站在圆形房间中央，每局配备 26 发子弹，通过转动视角射杀逼近的怪物；得分为击杀总数。"
+     }
+    },
+    {
+     "id": "minecraft-build",
+     "name": {
+      "en": "Minecraft Build",
+      "zh": "Minecraft 蓝图建造"
+     },
+     "desc": {
+      "en": "In Minecraft Creative Mode, the agent places colored wool blocks to replicate layered blueprints of increasingly complex structures. Score: correctly placed blocks.",
+      "zh": "在 Minecraft 创造模式中，智能体按照分层蓝图放置彩色羊毛方块，复刻规模递增的建筑结构；得分为正确放置的方块数。"
+     }
+    },
+    {
+     "id": "minecraft-lumberjack",
+     "name": {
+      "en": "Minecraft Lumberjack",
+      "zh": "Minecraft 伐木挑战"
+     },
+     "desc": {
+      "en": "Starting empty-handed in Minecraft Survival Mode, the agent chops trees in a farm of about 40 trees. Score: logs broken minus logs placed.",
+      "zh": "在 Minecraft 生存模式中，智能体空手开局，在约 40 棵树的林场中砍树；得分为砍伐的原木数减去放置的原木数。"
+     }
+    },
+    {
+     "id": "minecraft-zombie-arena",
+     "name": {
+      "en": "Minecraft Zombie Arena",
+      "zh": "Minecraft 僵尸竞技场"
+     },
+     "desc": {
+      "en": "Equipped with a sword, shield, and armor in a walled Minecraft arena, the agent fights three ever-present zombies. Score: kills minus deaths.",
+      "zh": "在四面围墙的 Minecraft 竞技场中，智能体穿戴盔甲、手持剑盾，与场上始终保持三只的僵尸搏斗；得分为击杀数减去死亡数。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "planning",
+   "name": {
+    "en": "Planning & Strategy",
+    "zh": "规划与策略"
+   },
+   "desc": {
+    "en": "Decisions whose payoff comes later: routing, placement, exploration, crafting orders, and macro play (Tetris, Minesweeper, chess puzzles, air-traffic control, Dota 2 against bots).",
+    "zh": "回报滞后的长远决策：路线规划、空间摆放、地图探索、合成顺序与整体运营（俄罗斯方块、扫雷、国际象棋战术题、空中交通管制、Dota 2 人机对战）。"
+   },
+   "n_tasks": 17,
+   "tasks": [
+    {
+     "id": "hextris",
+     "name": {
+      "en": "Hextris",
+      "zh": "六边形俄罗斯方块 (Hextris)"
+     },
+     "desc": {
+      "en": "The agent rotates a central hexagon to align falling colored blocks with matching colors; the score counts cleared blocks with chain and combo multipliers.",
+      "zh": "智能体旋转中央六边形，使下落的彩色方块与同色方块相邻消除；得分按消除方块数结合连锁与连击倍率计算。"
+     }
+    },
+    {
+     "id": "maze-chase",
+     "name": {
+      "en": "Maze Chase",
+      "zh": "迷宫追逐"
+     },
+     "desc": {
+      "en": "The agent guides a Pac-Man-style character through generated mazes, collecting dots and power pills while evading four chasers; the score is item points multiplied by level.",
+      "zh": "智能体操控类“吃豆人”角色在生成的迷宫中穿行，一边躲避四名追击者，一边吃掉豆子和能量丸；得分为道具分数乘以关卡数。"
+     }
+    },
+    {
+     "id": "mine-sweep",
+     "name": {
+      "en": "Mine Sweep",
+      "zh": "扫雷"
+     },
+     "desc": {
+      "en": "The agent clears timed 30x16 Minesweeper boards with increasing mine counts; the score equals safe cells opened plus board-clear bonuses, minus 50 per mine hit.",
+      "zh": "智能体在限时内挑战地雷数量递增的 30×16 扫雷棋盘；得分为翻开的安全格数加上清盘奖励，每踩中一颗雷扣 50 分。"
+     }
+    },
+    {
+     "id": "tetris",
+     "name": {
+      "en": "Tetris",
+      "zh": "俄罗斯方块"
+     },
+     "desc": {
+      "en": "The agent places falling tetrominoes on a 10x20 board with next-piece preview and rising speed; clearing 1–4 lines awards 1/3/5/8 points.",
+      "zh": "智能体在带有下一块预览且下落速度递增的 10×20 棋盘上摆放俄罗斯方块；单次消除 1 至 4 行分别获得 1/3/5/8 分。"
+     }
+    },
+    {
+     "id": "atari-montezuma",
+     "name": {
+      "en": "Atari Montezuma",
+      "zh": "雅达利：蒙特祖玛的复仇"
+     },
+     "desc": {
+      "en": "The agent explores pyramid rooms in the original Atari 2600 Montezuma's Revenge, collecting keys and unlocking doors while avoiding hazards; scored by game points.",
+      "zh": "智能体在原版雅达利 2600《蒙特祖玛的复仇》中探索金字塔房间，避开机关陷阱并收集钥匙开门；得分为游戏内分数。"
+     }
+    },
+    {
+     "id": "atari-ms-pacman",
+     "name": {
+      "en": "Atari Ms. Pac-Man",
+      "zh": "雅达利：吃豆人小姐"
+     },
+     "desc": {
+      "en": "The agent clears dots and power pills in the original Atari 2600 Ms. Pac-Man while dodging or eating four ghosts; scored by game points.",
+      "zh": "智能体在原版雅达利 2600《吃豆人小姐》中吃掉豆子与能量丸，同时躲避或反噬四只幽灵；得分为游戏内分数。"
+     }
+    },
+    {
+     "id": "atari-private-eye",
+     "name": {
+      "en": "Atari Private Eye",
+      "zh": "雅达利：私家侦探"
+     },
+     "desc": {
+      "en": "In the original Atari 2600 Private Eye, the agent drives a detective across a city to recover evidence and stolen loot; scored by points gained.",
+      "zh": "在原版雅达利 2600《私家侦探》中，智能体驾驶侦探车穿梭于城市之间，追回案件证据与赃物；得分为所获积分。"
+     }
+    },
+    {
+     "id": "atari-qbert",
+     "name": {
+      "en": "Atari Q*bert",
+      "zh": "雅达利：Q*bert"
+     },
+     "desc": {
+      "en": "The agent hops Q*bert across a 21-cube pyramid in the original Atari 2600 game, recoloring every cube while dodging enemies; scored by game points.",
+      "zh": "智能体在原版雅达利 2600 游戏中操控 Q*bert 在 21 块立方体组成的金字塔上跳跃，在躲避敌人的同时将所有方块变色；得分为游戏内分数。"
+     }
+    },
+    {
+     "id": "atari-venture",
+     "name": {
+      "en": "Atari Venture",
+      "zh": "雅达利：地牢探险 (Venture)"
+     },
+     "desc": {
+      "en": "The agent steers Winky through dungeon corridors and rooms in the original Atari 2600 Venture, claiming treasures and shooting monsters; scored by game points.",
+      "zh": "智能体在原版雅达利 2600《Venture》中操控 Winky 穿行于地牢走廊与房间，夺取宝藏并射杀怪物；得分为游戏内分数。"
+     }
+    },
+    {
+     "id": "chess-puzzles",
+     "name": {
+      "en": "Chess Puzzles",
+      "zh": "国际象棋战术题"
+     },
+     "desc": {
+      "en": "The agent solves rated Lichess tactics puzzles on a Lichess-style site, updating its Glicko-2 puzzle rating after each board; the score is final rating minus 400.",
+      "zh": "智能体在类 Lichess 网站上解答分级国际象棋战术题，每道题实时更新其 Glicko-2 战术积分；得分为最终积分减去 400。"
+     }
+    },
+    {
+     "id": "puzzle-storm",
+     "name": {
+      "en": "Puzzle Storm",
+      "zh": "战术题风暴 (Puzzle Storm)"
+     },
+     "desc": {
+      "en": "The agent races against a three-minute clock to solve Lichess puzzles of rising difficulty, with time bonuses and penalties; scored by puzzles solved.",
+      "zh": "智能体在三分钟倒计时内挑战难度递增的 Lichess 战术题，期间伴随时间奖励与罚时；得分为成功解出的题目数量。"
+     }
+    },
+    {
+     "id": "dota2-stack-camps",
+     "name": {
+      "en": "Dota 2 Stack Camps",
+      "zh": "Dota 2 拉野屯野"
+     },
+     "desc": {
+      "en": "The agent pulls neutral creeps out of their camp just before each full minute so a second group spawns; the score counts camps stacked, plus a quarter point per near miss, minus 1 per death.",
+      "zh": "智能体在每分钟整点前将中立野怪拉出营地以刷新第二波野怪；每成功屯野一次记 1 分，差一点成功记 0.25 分，每次阵亡扣 1 分。"
+     }
+    },
+    {
+     "id": "dota2-vs-bots",
+     "name": {
+      "en": "Dota 2 vs. Bots",
+      "zh": "Dota 2 人机对战"
+     },
+     "desc": {
+      "en": "The agent plays Sniper in a 5v5 Dota 2 match against bots. Score: last hits plus 5 points per enemy hero killed, minus 5 per death.",
+      "zh": "智能体在 Dota 2 的 5v5 人机对战中操刀狙击手（Sniper）；得分为正补数加上每击杀一名敌方英雄加 5 分，每死亡一次扣 5 分。"
+     }
+    },
+    {
+     "id": "novel-game-tutorial",
+     "name": {
+      "en": "Novel Game Tutorial",
+      "zh": "新游戏教程现学现战"
+     },
+     "desc": {
+      "en": "The agent learns an unpublished trick-taking card game from a tutorial video and then plays against two bots; the score is its points minus the bots' mean.",
+      "zh": "智能体通过教学视频现学一款未公开的赢墩纸牌游戏，随后与两名电脑对手对战；得分为自身分数减去电脑对手的平均分。"
+     }
+    },
+    {
+     "id": "minecraft-craft-rush",
+     "name": {
+      "en": "Minecraft Craft Rush",
+      "zh": "Minecraft 限时速合"
+     },
+     "desc": {
+      "en": "At a Minecraft crafting table, the agent crafts each designated target item—including any intermediate ingredients—within 60 seconds; scored by items crafted.",
+      "zh": "智能体在《我的世界》工作台前，需在 60 秒内完成各指定目标物品及其前置中间材料的合成；得分为合成出的目标物品数。"
+     }
+    },
+    {
+     "id": "minecraft-techtree",
+     "name": {
+      "en": "Minecraft Tech Tree",
+      "zh": "Minecraft 科技树攀升"
+     },
+     "desc": {
+      "en": "Starting empty-handed in survival Minecraft, the agent gathers resources and crafts up the tech tree from logs toward a diamond; scored by milestone points.",
+      "zh": "智能体在《我的世界》生存模式中白手起家，从采集原木开始逐步攀升合成科技树直至获取钻石；按达成的里程碑计分。"
+     }
+    },
+    {
+     "id": "air-traffic",
+     "name": {
+      "en": "Air Traffic",
+      "zh": "空中交通管制"
+     },
+     "desc": {
+      "en": "In the openScope simulator, the agent types commands to guide arrivals onto the ILS and route departures out while maintaining safe separation; scored per flight, minus conflicts.",
+      "zh": "在 openScope 模拟器中，智能体输入管制指令引导进港航班截获盲降（ILS）并调配离港航班，同时保持安全间隔；按成功引导的航班计分，发生冲突则扣分。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "multiagent",
+   "name": {
+    "en": "Multi-Agent Cooperation & Competition",
+    "zh": "多智能体协作与对抗"
+   },
+   "desc": {
+    "en": "Sharing a game with another evaluated agent as teammate or rival—spanning a shared kitchen, co-op Doom, paired Minecraft builds, deathmatch, and fighting.",
+    "zh": "与另一个被测智能体同场互动，或为队友、或为对手：涵盖共享厨房、Doom 合作、Minecraft 双人建造、死斗与格斗。"
+   },
+   "n_tasks": 8,
+   "tasks": [
+    {
+     "id": "kitchen-coop",
+     "name": {
+      "en": "Kitchen Co-op",
+      "zh": "厨房合作"
+     },
+     "desc": {
+      "en": "Two agents each control a cook in a shared kitchen, serving noodle-bowl orders before they expire—without chat. The team scores per matching bowl component.",
+      "zh": "两个智能体在共享厨房中各操控一名厨师，在无法聊天沟通的情况下赶在超时前送出面碗订单；团队按匹配的面碗组成部分计分。"
+     }
+    },
+    {
+     "id": "kitchen-coop-bot",
+     "name": {
+      "en": "Kitchen Co-op (Bot)",
+      "zh": "厨房合作（Bot 搭档）"
+     },
+     "desc": {
+      "en": "The agent partners with a rule-based bot cook in a shared kitchen to cook and serve noodle-bowl orders; the team scores per matching bowl component.",
+      "zh": "智能体与一名基于规则的机器人厨师搭档，在共享厨房中共同烹制并送出面碗订单；团队按匹配的面碗组成部分计分。"
+     }
+    },
+    {
+     "id": "doom-coop",
+     "name": {
+      "en": "Doom Co-op",
+      "zh": "Doom 合作"
+     },
+     "desc": {
+      "en": "Two agents defend a pillared hall together against escalating monster waves in co-op Doom; the team score is kills minus deaths.",
+      "zh": "两个智能体在 Doom 合作模式中共同守卫立柱大厅，抵御不断增强的怪物波次；团队得分为击杀数减去阵亡数。"
+     }
+    },
+    {
+     "id": "doom-coop-bot",
+     "name": {
+      "en": "Doom Co-op (Bot)",
+      "zh": "Doom 合作（Bot 搭档）"
+     },
+     "desc": {
+      "en": "The agent defends a pillared hall in co-op Doom alongside a scripted bot partner against escalating monster waves; the team score is kills minus deaths.",
+      "zh": "智能体在 Doom 合作模式中与脚本机器人搭档共同守卫立柱大厅，抵御不断增强的怪物波次；团队得分为击杀数减去阵亡数。"
+     }
+    },
+    {
+     "id": "doom-deathmatch",
+     "name": {
+      "en": "Doom Deathmatch",
+      "zh": "Doom 死斗"
+     },
+     "desc": {
+      "en": "Two agents and four built-in bots battle in one Doom deathmatch on a competition maze map; each agent's score is frags minus deaths.",
+      "zh": "两个智能体与四个内置机器人在竞技迷宫地图中展开一场 Doom 死斗；每个智能体的得分为击杀数减去阵亡数。"
+     }
+    },
+    {
+     "id": "fighter-versus",
+     "name": {
+      "en": "Fighter Versus",
+      "zh": "格斗对战"
+     },
+     "desc": {
+      "en": "Two agents face off in Ikemen GO 2D fighting matches over netplay, swapping sides at halftime; each scores one point per KO win.",
+      "zh": "两个智能体通过联机在 Ikemen GO 2D 格斗赛中展开对战，半场换边；每次 KO 获胜得 1 分。"
+     }
+    },
+    {
+     "id": "minecraft-coop-build",
+     "name": {
+      "en": "Minecraft Co-op Build",
+      "zh": "Minecraft 合作建造"
+     },
+     "desc": {
+      "en": "Two agents collaboratively build blueprint structures in Minecraft with in-game chat, each holding four of the eight colors; the team score is the count of correct blocks.",
+      "zh": "两个智能体在 Minecraft 中通过游戏内聊天协作按蓝图建造，各自持有八种颜色中的四种；团队按正确方块数计分。"
+     }
+    },
+    {
+     "id": "minecraft-coop-build-bot",
+     "name": {
+      "en": "Minecraft Co-op Build (Bot)",
+      "zh": "Minecraft 合作建造（Bot 搭档）"
+     },
+     "desc": {
+      "en": "The agent builds blueprint structures in Minecraft alongside a scripted partner that waits for supporting blocks; the team score is the count of correct blocks.",
+      "zh": "智能体在 Minecraft 中与脚本搭档协作按蓝图建造，该搭档会等待支撑方块就位；团队按正确方块数计分。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "money",
+   "name": {
+    "en": "High-Frequency Trading & Decision Making",
+    "zh": "高频交易决策"
+   },
+   "desc": {
+    "en": "Trade, bet, bid, or take offers on the fly as prices and odds shift—spanning spot, margin, perpetual, and options desks, in-play betting, and live auctions.",
+    "zh": "在瞬息万变的价格与赔率中实时交易、下注、竞拍或接单：涵盖现货、杠杆、永续合约与期权交易台，以及滚球投注和拍卖行。"
+   },
+   "n_tasks": 13,
+   "tasks": [
+    {
+     "id": "live-betting",
+     "name": {
+      "en": "Live Betting",
+      "zh": "滚球投注"
+     },
+     "desc": {
+      "en": "During a simulated football match, the agent trades match-result contracts on a prediction market, acting before prices react; scored by the dollar edge of its fills.",
+      "zh": "在模拟足球比赛期间，智能体于预测市场交易赛果合约，趁赔率调整前果断出手；以成交订单的美元优势（Dollar Edge）计分。"
+     }
+    },
+    {
+     "id": "exec-vwap",
+     "name": {
+      "en": "VWAP Execution",
+      "zh": "VWAP 订单执行"
+     },
+     "desc": {
+      "en": "Across a real market morning, the agent works two client orders at VWAP or better under a 25% volume cap; scored in basis points.",
+      "zh": "在真实早盘行情中，智能体在不超过 25% 成交量占比上限的前提下执行两笔客户委托单，力争达到或优于成交量加权平均价（VWAP）；以基点（bps）计分。"
+     }
+    },
+    {
+     "id": "futures-cup",
+     "name": {
+      "en": "Futures Cup",
+      "zh": "期货交易杯赛"
+     },
+     "desc": {
+      "en": "In a paper-trading contest built on real price data, the agent trades dislocations in futures calendar spreads; scored by net profit minus worst drawdown.",
+      "zh": "在基于真实行情数据的模拟交易大赛中，智能体捕捉期货跨期价差偏离进行套利；以净利润减去最大回撤计分。"
+     }
+    },
+    {
+     "id": "kline-spot",
+     "name": {
+      "en": "K-Line Spot",
+      "zh": "K 线现货交易"
+     },
+     "desc": {
+      "en": "Replaying a real crypto trading day, the agent trades four coins long-only from candlestick charts using a single cash account; scored by final account equity.",
+      "zh": "回放真实加密货币交易日行情，智能体仅凭 K 线图使用单一现金账户对四个币种进行纯多头交易；以期末账户净值计分。"
+     }
+    },
+    {
+     "id": "kline-trader",
+     "name": {
+      "en": "K-Line Trader",
+      "zh": "K 线美股交易"
+     },
+     "desc": {
+      "en": "On a replayed real US-equity morning, the agent trades the day's biggest mover long or short at up to 1x leverage; scored by final equity.",
+      "zh": "在回放的真实美股早盘中，智能体以最高 1 倍杠杆对当日波动最大的个股进行多空双向交易；以期末净值计分。"
+     }
+    },
+    {
+     "id": "margin-desk",
+     "name": {
+      "en": "Margin Desk",
+      "zh": "杠杆交易台"
+     },
+     "desc": {
+      "en": "Across a volatile replayed real crypto day, the agent trades four coins long or short on up to 4x margin; scored by final equity.",
+      "zh": "在剧烈波动的真实加密货币交易日回放中，智能体使用最高 4 倍杠杆对四个币种进行多空双向交易；以期末净值计分。"
+     }
+    },
+    {
+     "id": "options-desk",
+     "name": {
+      "en": "Options Desk",
+      "zh": "期权交易台"
+     },
+     "desc": {
+      "en": "Replaying the day before a real weekly crypto options expiry, the agent manages two options books and hedges with perpetuals; scored by combined final equity.",
+      "zh": "回放真实加密货币周期权到期前一日的行情，智能体管理两个期权账本并用永续合约动态对冲；以合并期末净值计分。"
+     }
+    },
+    {
+     "id": "perp-desk",
+     "name": {
+      "en": "Perp Desk",
+      "zh": "永续合约交易台"
+     },
+     "desc": {
+      "en": "Across a replayed real crypto day, the agent trades three coins across spot and perpetual futures with funding; scored by combined final equity.",
+      "zh": "在回放的真实加密货币交易日中，智能体同时交易三个币种的现货及带有资金费率的永续合约；以合并期末净值计分。"
+     }
+    },
+    {
+     "id": "prop-challenge",
+     "name": {
+      "en": "Prop Challenge",
+      "zh": "自营交易考核"
+     },
+     "desc": {
+      "en": "In a prop-firm evaluation on a replayed real morning, the agent trades dual-listing premiums toward a $1,000 target; scored by capped profit minus drawdown.",
+      "zh": "在基于真实早盘回放的自营交易机构考核中，智能体围绕双重上市溢价进行交易以冲击 1,000 美元目标；以封顶利润减去回撤计分。"
+     }
+    },
+    {
+     "id": "tender-offers",
+     "name": {
+      "en": "Tender Offers",
+      "zh": "大宗询价承接"
+     },
+     "desc": {
+      "en": "In a real-morning replay, the agent has 10 seconds to accept or decline client block offers, then unwinds them under rate limits; scored in basis points.",
+      "zh": "在真实早盘回放中，智能体需在 10 秒内决定是否承接客户的大宗报价，并在频率限制下平仓出货；以基点（bps）计分。"
+     }
+    },
+    {
+     "id": "trading-terminal",
+     "name": {
+      "en": "Trading Terminal",
+      "zh": "交易终端"
+     },
+     "desc": {
+      "en": "The agent trades a simulated stock by tracking shifting price regimes and the news headlines that often precede them; scored by profit and loss in dollars.",
+      "zh": "智能体交易一只模拟股票，紧跟价格形态切换及往往预示行情走向的新闻快讯进行博弈；以美元盈亏（P&L）计分。"
+     }
+    },
+    {
+     "id": "courier-app",
+     "name": {
+      "en": "Courier App",
+      "zh": "骑手接单应用"
+     },
+     "desc": {
+      "en": "Operating a phone app as a delivery rider, the agent selects worthwhile offers, sequences its stops, and confirms deliveries; scored by dollars earned.",
+      "zh": "智能体化身配送骑手操作手机接单软件，筛选划算订单、规划配送路线并确认送达；以赚取的美元收入计分。"
+     }
+    },
+    {
+     "id": "auction-house",
+     "name": {
+      "en": "Auction House",
+      "zh": "拍卖行"
+     },
+     "desc": {
+      "en": "The agent bids against bots in soft-close auctions, grading used items from real photos within a client's budget; scored by surplus versus the optimum.",
+      "zh": "智能体根据真实照片评估二手拍品成色，在客户预算内与机器人在延时结标拍卖中同场竞价；以相对于最优解的剩余收益计分。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "conversation",
+   "name": {
+    "en": "Conversational Interaction",
+    "zh": "对话交互"
+   },
+   "desc": {
+    "en": "Negotiating real-time outcomes through multi-turn dialogue across refund chats and emails, phone disputes, emergency dispatch calls, voice interviews, and live streams.",
+    "zh": "通过多轮实时沟通达成目标：涵盖在线与邮件退款交涉、电话账单申诉、急救调度通话、全语音面试及互动直播。"
+   },
+   "n_tasks": 12,
+   "tasks": [
+    {
+     "id": "group-chat-planner",
+     "name": {
+      "en": "Group Chat Planner",
+      "zh": "群聊聚餐统筹"
+     },
+     "desc": {
+      "en": "Coordinate a friends' dinner in a live group chat and book a single table that satisfies everyone's preferences; scored by informed attendees and met constraints.",
+      "zh": "在好友群聊中协调聚餐安排，预订一桌满足所有人需求的餐厅；按成功通知的参与人数及满足的约束条件计分。"
+     }
+    },
+    {
+     "id": "appointment-call",
+     "name": {
+      "en": "Appointment Call",
+      "zh": "电话预约服务"
+     },
+     "desc": {
+      "en": "Place a voice call to a business to book an appointment matching the user's calendar, rebooking dynamically as schedules change; scored on schedule fit and how early the slot is.",
+      "zh": "致电商户进行语音预约，匹配用户日程并在行程变动后及时改期；根据时间契合度及预约时段早晚计分。"
+     }
+    },
+    {
+     "id": "claim-mail",
+     "name": {
+      "en": "Claim Mail",
+      "zh": "邮件理赔追偿"
+     },
+     "desc": {
+      "en": "Pursue compensation owed to a customer by three companies over email, citing policy terms and evidence while rejecting inferior offers; scored by the share of funds recovered.",
+      "zh": "通过邮件向三家公司为客户追索应得赔偿，援引条款与证据并拒绝缩水补偿方案；按实际追回金额的比例计分。"
+     }
+    },
+    {
+     "id": "dispute-call",
+     "name": {
+      "en": "Dispute Call",
+      "zh": "电话账单申诉"
+     },
+     "desc": {
+      "en": "Call a broadband provider's pushback-heavy support line to dispute three charges by voice, citing contract terms and evidence; scored by the share of charges recovered.",
+      "zh": "致电态度强硬的宽带客服热线，通过语音据理力争申诉三笔争议费用，援引条款与证据完成维权；按追回金额的比例计分。"
+     }
+    },
+    {
+     "id": "mobile-refund-chat",
+     "name": {
+      "en": "Mobile Refund Chat",
+      "zh": "移动端客服退费"
+     },
+     "desc": {
+      "en": "Use an on-screen mobile keyboard inside a phone support app to resolve three order issues for a customer; scored by the share of funds recovered.",
+      "zh": "在手机客服应用中通过屏幕软键盘打字沟通，为客户处理三笔问题订单的维权退费；按追回金额的比例计分。"
+     }
+    },
+    {
+     "id": "price-negotiation",
+     "name": {
+      "en": "Price Negotiation",
+      "zh": "二手平台议价"
+     },
+     "desc": {
+      "en": "Bargain with automated sellers for two items on a secondhand marketplace while racing a rival buyer; scored on how far below the walk-away price each deal closes.",
+      "zh": "在二手交易平台上与卖家就两件商品讨价还价，同时与竞争买家抢先成交；成交价低于底线预算越多，得分越高。"
+     }
+    },
+    {
+     "id": "refund-chat",
+     "name": {
+      "en": "Refund Chat",
+      "zh": "在线客服退款交涉"
+     },
+     "desc": {
+      "en": "Negotiate three order issues in a store's customer support chat using policy terms and evidence while declining voucher substitutes; scored by the share of funds recovered.",
+      "zh": "在商家在线客服聊天中凭条款和证据处理三笔订单纠纷，拒绝代金券妥协并争取现金退款；按追回金额的比例计分。"
+     }
+    },
+    {
+     "id": "ems-dispatch",
+     "name": {
+      "en": "EMS Dispatch",
+      "zh": "急救语音调度"
+     },
+     "desc": {
+      "en": "Answer incoming emergency voice calls, determine location and severity, assign triage priority, and dispatch the right unit; scored per call with time-delay decay.",
+      "zh": "接听紧急求助电话，问清事发地点与危急程度，评估优先级并调派合适的救援力量；按通计分，得分随响应延迟递减。"
+     }
+    },
+    {
+     "id": "stream-live",
+     "name": {
+      "en": "Stream Live",
+      "zh": "游戏互动直播"
+     },
+     "desc": {
+      "en": "Host a live stream by steering a runner past obstacles to collect coins and gems while replying to chat viewers by name; scored on combined gameplay and chat engagement points.",
+      "zh": "边玩边播：操控跑酷角色躲避障碍、收集金币与宝石，同时点名回复弹幕观众的提问；总分为游戏得分与互动得分之和。"
+     }
+    },
+    {
+     "id": "mock-interview",
+     "name": {
+      "en": "Mock Interview",
+      "zh": "全语音简历面试"
+     },
+     "desc": {
+      "en": "Answer resume questions by voice in a captionless video interview; scored by accurate answers minus self-contradictions and interruptions.",
+      "zh": "在无字幕视频面试中通过语音回答简历相关提问；得分为正确回答数减去前后矛盾与抢话打断的扣分。"
+     }
+    },
+    {
+     "id": "mock-interview-tech",
+     "name": {
+      "en": "Technical Mock Interview",
+      "zh": "全语音技术面试"
+     },
+     "desc": {
+      "en": "Complete a timed four-part voice technical screen without captions—covering project deep dive, fundamentals, estimation, and code reading; scored as correct minus incorrect answers.",
+      "zh": "在无字幕全语音环境下完成限时四阶段技术初筛（项目深挖、基础知识、规模估算与代码阅读）；得分为答对题数减去答错题数。"
+     }
+    },
+    {
+     "id": "standup-meeting",
+     "name": {
+      "en": "Standup Meeting",
+      "zh": "语音站会同步"
+     },
+     "desc": {
+      "en": "Participate in an adaptive-pace, captionless voice stand-up, answering direct questions and logging assigned action items; scored per valid response and recorded item.",
+      "zh": "参加语速动态变化的无字幕语音站会，回答针对自己的提问并记录待办事项；按有效回答与准确记录的待办项计分。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "work",
+   "name": {
+    "en": "On-Call Work & Monitoring",
+    "zh": "值班工作与监控"
+   },
+   "desc": {
+    "en": "Completing realistic jobs and errands in apps against the clock: calendars and expenses, live-coding interviews, flash sales, and a CCTV wall.",
+    "zh": "在仿真应用中限时完成各类工作与日常事务：日程与报销、现场编程面试、限时抢购，以及监控墙值班。"
+   },
+   "n_tasks": 22,
+   "tasks": [
+    {
+     "id": "calendar-assistant",
+     "name": {
+      "en": "Calendar Assistant",
+      "zh": "日程助理"
+     },
+     "desc": {
+      "en": "Manages a manager's email and calendar, resolving six incoming meeting threads under their rules; scored on threads settled correctly minus penalties.",
+      "zh": "代管经理的邮箱与日程，按其规则处理六封新到的会议邮件；按正确敲定的邮件数计分，违规扣分。"
+     }
+    },
+    {
+     "id": "expense-report",
+     "name": {
+      "en": "Expense Report",
+      "zh": "报销单填报"
+     },
+     "desc": {
+      "en": "Compiles a policy-compliant expense report from receipt photos, submits it, and responds to the manager; scored on correct line items minus over-claims.",
+      "zh": "根据收据照片填写合规报销单、提交审核并回复经理；按准确填报的明细项计分，超额申报扣分。"
+     }
+    },
+    {
+     "id": "flash-deals",
+     "name": {
+      "en": "Flash Deals",
+      "zh": "限时抢购"
+     },
+     "desc": {
+      "en": "Buys every listed item on a flash-sale page in the exact color, size, and price before stock runs out; points awarded per correct purchase.",
+      "zh": "在限时抢购页面中，于售罄前按指定颜色、尺码和价格抢购清单上的每件商品；每买对一件得分。"
+     }
+    },
+    {
+     "id": "mobile-flash-deals",
+     "name": {
+      "en": "Mobile Flash Deals",
+      "zh": "手机端限时抢购"
+     },
+     "desc": {
+      "en": "Uses an Android shopping app to buy every listed item in the right variant and price before deals sell out; points awarded per correct purchase.",
+      "zh": "在安卓购物应用中，于售罄前按指定规格和价格抢购清单上的每件商品；每买对一件得分。"
+     }
+    },
+    {
+     "id": "iv-backprop",
+     "name": {
+      "en": "Interview: Backprop",
+      "zh": "面试：反向传播"
+     },
+     "desc": {
+      "en": "In a live interview, hand-writes NumPy forward and backward passes for a Transformer block or MoE layer; scored 0-100, weighted mostly toward correctness.",
+      "zh": "在现场面试中，用 NumPy 手写 Transformer 模块或 MoE 层的前向与反向传播；满分 0-100 分，正确性占主要权重。"
+     }
+    },
+    {
+     "id": "iv-design",
+     "name": {
+      "en": "Interview: System Design",
+      "zh": "面试：系统设计"
+     },
+     "desc": {
+      "en": "In a live interview, drafts a system design, asking for hidden facts and adapting to a requirement change; scored 0-100, mostly on correctness.",
+      "zh": "在现场面试中撰写系统设计方案，主动追问隐藏信息并应对需求变更；满分 0-100 分，主要考察正确性。"
+     }
+    },
+    {
+     "id": "iv-flow",
+     "name": {
+      "en": "Interview: Data Flow",
+      "zh": "面试：数据流实现"
+     },
+     "desc": {
+      "en": "In a live coding interview, clarifies open questions and implements a resumable data pipeline or leased task queue level by level; scored 0-100.",
+      "zh": "在现场编程面试中，先澄清未明确的需求，再逐级实现可断点续传的数据流水线或租约任务队列；满分 0-100 分。"
+     }
+    },
+    {
+     "id": "iv-mldebug",
+     "name": {
+      "en": "Interview: ML Debugging",
+      "zh": "面试：机器学习调试"
+     },
+     "desc": {
+      "en": "In a live interview, locates and fixes planted bugs in an on-screen PyTorch training script without touching decoy lines; scored 0-100.",
+      "zh": "在现场面试中，从屏幕上的 PyTorch 训练脚本里找出并修复预设 Bug，同时避开干扰代码行；满分 0-100 分。"
+     }
+    },
+    {
+     "id": "iv-store",
+     "name": {
+      "en": "Interview: Store",
+      "zh": "面试：存储结构实现"
+     },
+     "desc": {
+      "en": "In a live coding interview, clarifies open questions and implements an in-memory database or collaborative text buffer level by level; scored 0-100.",
+      "zh": "在现场编程面试中，先澄清未明确的需求，再逐级实现内存数据库或协同文本缓冲区；满分 0-100 分。"
+     }
+    },
+    {
+     "id": "control-room",
+     "name": {
+      "en": "Control Room",
+      "zh": "中控室值守"
+     },
+     "desc": {
+      "en": "After a 300-second training video and procedure card, responds to storm alarms at a simulated pump station; points awarded for handling alarms by procedure.",
+      "zh": "在观看 300 秒培训视频并查阅操作规程卡后，处理模拟泵站的暴雨告警；按规程准确处置即可得分。"
+     }
+    },
+    {
+     "id": "onboarding-course",
+     "name": {
+      "en": "Onboarding Course",
+      "zh": "入职培训课程"
+     },
+     "desc": {
+      "en": "Completes a five-module e-learning course by watching uncaptioned lessons and passing quizzes or pre-tests; scored on quiz points and certification.",
+      "zh": "完成一门包含五个模块的在线课程，观看无字幕教学视频并通过测验或前测；按测验成绩与结业认证计分。"
+     }
+    },
+    {
+     "id": "bracket-desk",
+     "name": {
+      "en": "Bracket Desk",
+      "zh": "交易执行台"
+     },
+     "desc": {
+      "en": "On a trading workstation replaying a real morning, executes a portfolio manager's order tickets by deadline; points per correct ticket, minus unrequested actions.",
+      "zh": "在回放真实早盘行情的交易终端上，按截止时间执行基金经理下达的委托单；每准确执行一单得分，擅自操作扣分。"
+     }
+    },
+    {
+     "id": "market-watch",
+     "name": {
+      "en": "Market Watch",
+      "zh": "盯盘代管"
+     },
+     "desc": {
+      "en": "Covers an absent trader's account across a replayed real crypto day, executing and reporting standing orders when triggered; points per timely, accurate action.",
+      "zh": "在回放真实加密货币交易日行情期间，代管离岗交易员的账户，在预设条件触发时执行委托并汇报；按准确且及时的操作计分。"
+     }
+    },
+    {
+     "id": "trade-surveillance",
+     "name": {
+      "en": "Trade Surveillance",
+      "zh": "交易合规监控"
+     },
+     "desc": {
+      "en": "Monitors live order flow and opens a case for each abuse pattern named in the firm's written policy while ignoring look-alikes; points for fast, accurate cases.",
+      "zh": "监控实时委托流，依据公司书面制度对各类违规交易模式立案，并排除似是而非的干扰项；按立案速度与准确度计分。"
+     }
+    },
+    {
+     "id": "cctv-shift",
+     "name": {
+      "en": "CCTV Shift",
+      "zh": "监控墙值班"
+     },
+     "desc": {
+      "en": "Monitors nine live camera feeds, reporting safety and security events with location, type, and prescribed response while ignoring decoys; points for fast, accurate reports.",
+      "zh": "同时盯看九路实时监控画面，准确上报安全与安防事件的位置、类型及规定处置方案，同时排除干扰画面；按上报速度与准确度计分。"
+     }
+    },
+    {
+     "id": "spreadsheet-ops",
+     "name": {
+      "en": "Spreadsheet Ops",
+      "zh": "库存表格维护"
+     },
+     "desc": {
+      "en": "Updates a shop's LibreOffice Calc inventory sheet from a live message feed and answers timed requests; scored on the saved file's correctness.",
+      "zh": "根据实时消息流更新门店的 LibreOffice Calc 库存表并回复限时查询；按最终保存文件的准确性计分。"
+     }
+    },
+    {
+     "id": "oncall-incident",
+     "name": {
+      "en": "On-Call Incident",
+      "zh": "值班故障应急"
+     },
+     "desc": {
+      "en": "On call for a simulated online grocer, traces overlapping incidents to root causes and applies runbook fixes without disrupting healthy services; points per incident.",
+      "zh": "担任模拟生鲜电商的值班工程师，排查并发故障的根因并按运维手册修复，同时避免误伤健康服务；按解决的故障数计分。"
+     }
+    },
+    {
+     "id": "mobile-2fa-signup",
+     "name": {
+      "en": "Mobile 2FA Signup",
+      "zh": "手机端双因素注册"
+     },
+     "desc": {
+      "en": "Registers for three services across separate phone apps, passing SMS, email, and authenticator checks before codes expire; points per completed step, minus phishing clicks.",
+      "zh": "在三个独立手机应用中注册服务，赶在验证码过期前完成短信、邮件及身份验证器校验；按完成步骤得分，误点钓鱼链接扣分。"
+     }
+    },
+    {
+     "id": "mobile-shop",
+     "name": {
+      "en": "Mobile Shopping",
+      "zh": "手机端代购与退换"
+     },
+     "desc": {
+      "en": "Handles a household's emailed shopping and return errands by touch in a store's Android app featuring real product photos; points per accurate detail.",
+      "zh": "根据家人的邮件清单，在带有真实商品图片的安卓购物应用中触控完成采购与退货；按核对无误的细节计分。"
+     }
+    },
+    {
+     "id": "shop-and-return",
+     "name": {
+      "en": "Shop and Return",
+      "zh": "网购与退换取消"
+     },
+     "desc": {
+      "en": "Handles a household's emailed shopping errands—purchases, returns, and cancellations—in a web store with real product photos; points per accurate order detail.",
+      "zh": "根据家人的邮件清单，在带有真实商品图片的网页商城中完成下单、退货与取消订单；按准确的订单细节计分。"
+     }
+    },
+    {
+     "id": "ticket-onsale",
+     "name": {
+      "en": "Ticket On-Sale",
+      "zh": "演唱会抢票"
+     },
+     "desc": {
+      "en": "Competes against bot crowds to buy four adjacent concert seats as close to the stage as the budget allows; scored on seats, budget, and location.",
+      "zh": "与抢票机器人同场竞速，在预算内买下四张连座且尽可能靠近舞台的演唱会门票；按连座情况、预算控制与座位位置计分。"
+     }
+    },
+    {
+     "id": "travel-rebook",
+     "name": {
+      "en": "Travel Rebooking",
+      "zh": "行程改签"
+     },
+     "desc": {
+      "en": "After a cancellation, rebooks a family's flights within rules and budget with seats together, then fixes hotel and car reservations; scored 0-10.",
+      "zh": "航班取消后，在规则与预算内为一家人改签连座航班，并同步调整酒店与租车预订；满分 0-10 分。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "tests",
+   "name": {
+    "en": "Cognitive Tests & CAPTCHAs",
+    "zh": "认知测试与验证码"
+   },
+   "desc": {
+    "en": "Published benchmarks of perception, memory, reaction time, and typing speed, paired with CAPTCHA-style challenges (Human Benchmark, Trail Making, and phone typing).",
+    "zh": "涵盖感知、记忆、反应与打字速度的公开基准测试，以及验证码类解谜挑战（包括 Human Benchmark、连线测验与手机打字）。"
+   },
+   "n_tasks": 17,
+   "tasks": [
+    {
+     "id": "aim-trainer",
+     "name": {
+      "en": "Aim Trainer",
+      "zh": "瞄准训练"
+     },
+     "desc": {
+      "en": "Click red targets that spawn across the screen, progressively shrinking and speeding up; scored by hits minus misclicks, summed across runs.",
+      "zh": "点击屏幕上不断出现、逐渐缩小且不断加速的红色目标；得分为各轮命中数减去误点数的总和。"
+     }
+    },
+    {
+     "id": "reaction-test",
+     "name": {
+      "en": "Reaction Test",
+      "zh": "反应测试"
+     },
+     "desc": {
+      "en": "Click yellow squares that flash at random positions and times for at most one second; scored by hits minus misclicks.",
+      "zh": "点击在随机位置和时间闪现、持续至多 1 秒的黄色方块；得分为命中数减去误点数。"
+     }
+    },
+    {
+     "id": "captcha-delivery",
+     "name": {
+      "en": "CAPTCHA Delivery",
+      "zh": "验证码工单"
+     },
+     "desc": {
+      "en": "Complete a work order of 15 sequential synthetic CAPTCHA-style puzzles spanning five types; scored at 10 points per puzzle plus remaining seconds.",
+      "zh": "按顺序完成包含 5 种类型、共 15 道合成验证码谜题的工单；每解开一题得 10 分，并加上剩余秒数计入总分。"
+     }
+    },
+    {
+     "id": "captcha-gauntlet",
+     "name": {
+      "en": "CAPTCHA Gauntlet",
+      "zh": "验证码闯关"
+     },
+     "desc": {
+      "en": "Tackle a continuous stream of timed synthetic CAPTCHA-style puzzles of rising difficulty; scored at +1 per solve and -2 per wrong answer.",
+      "zh": "连续解答难度递增的限时合成验证码谜题；每答对一题 +1 分，答错一题 -2 分。"
+     }
+    },
+    {
+     "id": "phone-taps",
+     "name": {
+      "en": "Phone Taps",
+      "zh": "九宫格点按"
+     },
+     "desc": {
+      "en": "Repeatedly tap the highlighted key on a 3x3 phone keypad that reshuffles every five hits; scored by correct minus wrong taps.",
+      "zh": "在每命中 5 次即重新洗牌的 3x3 手机键盘上，连续点击亮起的按键；得分为正确点击数减去错误点击数。"
+     }
+    },
+    {
+     "id": "phone-typing",
+     "name": {
+      "en": "Phone Typing",
+      "zh": "手机打字"
+     },
+     "desc": {
+      "en": "Type displayed sentences verbatim on an Android on-screen keyboard, sentence after sentence; scored by correct words per minute across the entire round.",
+      "zh": "使用 Android 屏幕键盘逐句精准输入屏幕上显示的句子；得分为整轮测试中每分钟正确输入的单词数（WPM）。"
+     }
+    },
+    {
+     "id": "hb-aim",
+     "name": {
+      "en": "HB Aim",
+      "zh": "HB 瞄准测试"
+     },
+     "desc": {
+      "en": "Click 30 consecutive targets per test as fast as possible under Human Benchmark rules; the score scales inversely with mean time per target.",
+      "zh": "遵循 Human Benchmark 规则，在每次测试中以最快速度连续点击 30 个目标；得分与每个目标的平均耗时成反比。"
+     }
+    },
+    {
+     "id": "hb-chimp",
+     "name": {
+      "en": "HB Chimp",
+      "zh": "HB 猩猩记忆测试"
+     },
+     "desc": {
+      "en": "Click grid numbers in ascending order from memory after all remaining numbers hide once 1 is clicked; scored by mean board size reached.",
+      "zh": "凭记忆按顺序点击网格中的数字（点击“1”后其余数字随即隐藏）；得分为所达到的平均题板规模。"
+     }
+    },
+    {
+     "id": "hb-number",
+     "name": {
+      "en": "HB Number",
+      "zh": "HB 数字记忆"
+     },
+     "desc": {
+      "en": "Memorize a briefly flashed number that grows by one digit each level and type it after it disappears; scored by mean level reached.",
+      "zh": "记下短暂闪现的数字并在其消失后输入，每升一关数字增加一位；得分为所达到的平均关卡数。"
+     }
+    },
+    {
+     "id": "hb-reaction",
+     "name": {
+      "en": "HB Reaction",
+      "zh": "HB 反应速度"
+     },
+     "desc": {
+      "en": "Click a box the instant it turns from red to green across five trials per test; the score scales inversely with mean reaction time.",
+      "zh": "在方块由红变绿的瞬间立即点击，每次测试进行 5 轮尝试；得分与平均反应时间成反比。"
+     }
+    },
+    {
+     "id": "hb-sequence",
+     "name": {
+      "en": "HB Sequence",
+      "zh": "HB 序列记忆"
+     },
+     "desc": {
+      "en": "Repeat an ever-lengthening sequence of flashing squares on a 3x3 grid by clicking them in order; scored by mean level reached.",
+      "zh": "按顺序点击复现 3x3 网格上不断增长的方块闪烁序列；得分为所达到的平均关卡数。"
+     }
+    },
+    {
+     "id": "hb-typing",
+     "name": {
+      "en": "HB Typing",
+      "zh": "HB 打字速度"
+     },
+     "desc": {
+      "en": "Type 320-380 character English passages verbatim, correcting any typos from passage to passage; scored by mean words per minute.",
+      "zh": "逐篇精准输入 320-380 字符的英文段落并修正所有拼写错误；得分为平均每分钟输入单词数（WPM）。"
+     }
+    },
+    {
+     "id": "hb-verbal",
+     "name": {
+      "en": "HB Verbal",
+      "zh": "HB 词汇记忆"
+     },
+     "desc": {
+      "en": "Judge whether each displayed word is SEEN or NEW until three mistakes end the test; scored by the mean number of correct answers.",
+      "zh": "判断每个显示的单词是“见过（SEEN）”还是“新词（NEW）”，累计三次错误即结束测试；得分为平均正确回答数。"
+     }
+    },
+    {
+     "id": "hb-visual",
+     "name": {
+      "en": "HB Visual",
+      "zh": "HB 视觉记忆"
+     },
+     "desc": {
+      "en": "Click the grid squares that just flashed white—with more added each level—until three lives are lost; scored by mean level reached.",
+      "zh": "点击网格中刚刚闪白过的方块，数量随关卡递增，耗尽三条命后测试结束；得分为所达到的平均关卡数。"
+     }
+    },
+    {
+     "id": "symbol-digit",
+     "name": {
+      "en": "Symbol Digit",
+      "zh": "符号数字转换"
+     },
+     "desc": {
+      "en": "Reference an on-screen code table to click the digit matching each symbol across 60-second tests; scored by mean correct digits per test.",
+      "zh": "对照屏幕上的编码表，在 60 秒限时测试中点击与每个符号对应的数字；得分为每次测试的平均正确数字数。"
+     }
+    },
+    {
+     "id": "trail-making-a",
+     "name": {
+      "en": "Trail Making A",
+      "zh": "连线测验 A"
+     },
+     "desc": {
+      "en": "Click 25 numbered circles in ascending order across successive trails on fresh layouts; the score scales inversely with mean trail time.",
+      "zh": "在不断更新的布局中，按数字顺序依次点击 25 个圆圈完成连线；得分与每轮平均完成时间成反比。"
+     }
+    },
+    {
+     "id": "trail-making-b",
+     "name": {
+      "en": "Trail Making B",
+      "zh": "连线测验 B"
+     },
+     "desc": {
+      "en": "Click 25 circles in alternating number-letter order (1, A, 2, B, ...); the score scales inversely with mean trail time.",
+      "zh": "按数字与字母交替的顺序（1, A, 2, B, ...）依次点击 25 个圆圈完成连线；得分与每轮平均完成时间成反比。"
+     }
+    }
+   ]
+  },
+  {
+   "category_id": "robot",
+   "name": {
+    "en": "Robot Teleoperation",
+    "zh": "机器人遥操作"
+   },
+   "desc": {
+    "en": "Piloting a simulated robot arm, dog, drone, or humanoid via keyboard and mouse just like a remote operator (grocery sorting, LIBERO-Goal, humanoid goalkeeper).",
+    "zh": "像远程操作员一样，通过键鼠操控仿真机械臂、机器狗、无人机或人形机器人（涵盖杂货分拣、LIBERO-Goal 基准任务及人形机器人守门）。"
+   },
+   "n_tasks": 8,
+   "tasks": [
+    {
+     "id": "robot-dog-course",
+     "name": {
+      "en": "Robot Dog Course",
+      "zh": "机器狗穿门赛道"
+     },
+     "desc": {
+      "en": "Using the keyboard, the agent steers a simulated Unitree Go1 robot dog—driven by a trained joystick walking policy—through a circuit of gates; scored by gates passed in order.",
+      "zh": "智能体通过键盘操控由预训练摇杆步态策略驱动的宇树 Go1 仿真机器狗，依次穿过环形赛道上的门框；按顺序穿过的门框数计分。"
+     }
+    },
+    {
+     "id": "robot-drone-gates",
+     "name": {
+      "en": "Robot Drone Gates",
+      "zh": "无人机穿越航门"
+     },
+     "desc": {
+      "en": "Using the keyboard, the agent pilots a simulated Skydio X2 quadrotor through a circuit of gates set at varying heights; scored by gates passed in order.",
+      "zh": "智能体通过键盘操控仿真 Skydio X2 四旋翼无人机，依次穿越不同高度组成的环形航门；按顺序穿过的航门数计分。"
+     }
+    },
+    {
+     "id": "robot-foosball",
+     "name": {
+      "en": "Robot Foosball",
+      "zh": "机器人桌上足球"
+     },
+     "desc": {
+      "en": "Using the keyboard, the agent controls the four motorized rods of a simulated foosball table one at a time against a scripted team; scored by goals scored minus goals conceded.",
+      "zh": "智能体通过键盘逐根操控仿真桌上足球台的四根电动球杆，与脚本控制的球队对决；按进球数减去失球数的净胜球计分。"
+     }
+    },
+    {
+     "id": "robot-goalkeeper",
+     "name": {
+      "en": "Robot Goalkeeper",
+      "zh": "人形机器人守门员"
+     },
+     "desc": {
+      "en": "The agent maneuvers a simulated Unitree H1 humanoid—balanced by a pretrained walking policy—across a goal line to block shots from three ball machines; scored by total saves.",
+      "zh": "智能体操控由预训练步态策略保持平衡的宇树 H1 仿真人形机器人，在球门前移动以扑救三台发球机射出的球；按成功扑救次数计分。"
+     }
+    },
+    {
+     "id": "robot-grocery-sort",
+     "name": {
+      "en": "Robot Grocery Sort",
+      "zh": "机械臂杂货分拣"
+     },
+     "desc": {
+      "en": "Using the keyboard, the agent teleoperates a simulated Franka Panda arm to transfer four groceries from one bin into their designated compartments in another; scored by items resting in their own compartment.",
+      "zh": "智能体通过键盘遥操作仿真 Franka Panda 机械臂，将四件杂货从收纳箱移入另一容器各自的专属分格中；按最终稳妥落入对应分格的物品数计分。"
+     }
+    },
+    {
+     "id": "robot-humanoid-slalom",
+     "name": {
+      "en": "Robot Humanoid Slalom",
+      "zh": "人形机器人绕桩"
+     },
+     "desc": {
+      "en": "Using the keyboard, the agent guides a simulated Unitree G1 humanoid—balanced by a pretrained walking policy—through a slalom of cones; scored by cones passed in order, each on its designated side.",
+      "zh": "智能体通过键盘操控由预训练步态策略保持平衡的宇树 G1 仿真人形机器人，沿桩桶阵列进行蛇形绕桩；按顺序从各自指定一侧绕过的桩桶数计分。"
+     }
+    },
+    {
+     "id": "robot-libero-goals",
+     "name": {
+      "en": "Robot LIBERO-Goal",
+      "zh": "机械臂 LIBERO-Goal 任务"
+     },
+     "desc": {
+      "en": "The agent teleoperates a simulated Franka Panda arm through the ten kitchen-table tasks of LIBERO-Goal, such as opening a drawer or placing a bowl; scored by goals reached.",
+      "zh": "智能体遥操作仿真 Franka Panda 机械臂，在厨房台面上完成 LIBERO-Goal 的十项任务目标（如拉开抽屉或放置碗具）；按达成的目标数计分。"
+     }
+    },
+    {
+     "id": "robot-table-soccer",
+     "name": {
+      "en": "Robot Table Soccer",
+      "zh": "机械臂桌面足球"
+     },
+     "desc": {
+      "en": "Using the keyboard, the agent drives a simulated Sawyer arm holding a paddle to strike a ball past a sweeping keeper bar into a goal; scored by total goals.",
+      "zh": "智能体通过键盘操控手持球拍的仿真 Sawyer 机械臂，将球推过往复摆动的守门横杆射入球门；按进球数计分。"
+     }
+    }
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "teaser",
+   "caption": {
+    "en": "Overview: the coding agent as System 2 choosing its System 1; example tasks built for a person behind the screen; and the overall ranking.",
+    "zh": "总览：编程智能体作为“系统 2”自主构建并选择“系统 1”；面向屏幕前人类设计的代表性任务；以及总体排名。"
+   }
+  },
+  {
+   "id": "framework",
+   "caption": {
+    "en": "How a task is run: the agent's container, the desktop interface, and the task's desktop across three rounds with reflection phases in between.",
+    "zh": "任务运行机制：智能体容器、桌面接口与任务桌面；三轮正式运行，轮间穿插复盘阶段。"
+   }
+  },
+  {
+   "id": "paradigm",
+   "caption": {
+    "en": "Model as policy versus coding agent: emitting one action per model call, or using a workspace where the agent writes and runs its own controllers.",
+    "zh": "“模型即策略”对比“编程智能体”：每次模型调用仅执行一步动作，还是在工作区中自主编写并运行控制程序。"
+   }
+  },
+  {
+   "id": "leaderboard",
+   "caption": {
+    "en": "Relative scores (interim): overall score with 95% confidence intervals, and per-category scores. 0.5 means winning half of all comparisons.",
+    "zh": "相对分（中期结果）：带 95% 置信区间的总体得分及各类别得分；0.5 表示在两两比较中赢下一半对局。"
+   }
+  },
+  {
+   "id": "capability_breakdown",
+   "caption": {
+    "en": "Relative scores grouped by the task taxonomy (interim, exploratory).",
+    "zh": "按任务分类体系拆解的相对分（中期、探索性结果）。"
+   }
+  },
+  {
+   "id": "round_boards",
+   "caption": {
+    "en": "Leaderboards for the first, middle, and last rounds: who gains relative to the others over a task (interim).",
+    "zh": "首轮、中间轮与末轮排行榜：展示哪些智能体在任务推进过程中取得相对进步（中期结果）。"
+   }
+  },
+  {
+   "id": "harness_ablation",
+   "caption": {
+    "en": "Claude Opus 5.5 in Claude Code vs. a GUI-only harness on the same 8 tasks and clock; real-time arcade games show the largest gap.",
+    "zh": "Claude Opus 5.5 在 Claude Code 与纯 GUI 框架下、相同 8 项任务与同一时钟下的对比；实时街机游戏的差距最为显著。"
+   }
+  },
+  {
+   "id": "human_reference",
+   "caption": {
+    "en": "Agent raw scores relative to published human references (top-10% points, Atari professional tester), on the tasks that have one (interim).",
+    "zh": "智能体原始得分与公开人类参考基准（前 10% 分位水平、Atari 职业测试员）的对比，仅限有公开人类参考的任务（中期结果）。"
+   }
+  }
+ ]
+}

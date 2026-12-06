@@ -1,0 +1,921 @@
+{
+ "tasks_summed": 114,
+ "families": 103,
+ "snapshot": "2026-12-04 (interim, run in progress)",
+ "metric": "relative score = expected win rate vs the field (0-1)",
+ "rows": [
+  {
+   "key": "soltwo",
+   "agent": "GPT-6.2 Sol",
+   "harness": "Codex",
+   "rank": 1,
+   "score": 0.81,
+   "lo": 0.77,
+   "hi": 0.85,
+   "round1": 0.8,
+   "last_round": 0.81,
+   "cats": {
+    "reflex2d": 0.86,
+    "game3d": 0.89,
+    "planning": 0.83,
+    "work": 0.74,
+    "conversation": 0.86,
+    "money": 0.66,
+    "multiagent": 0.89,
+    "tests": 0.78,
+    "robot": 0.89
+   }
+  },
+  {
+   "key": "sol",
+   "agent": "GPT-6.1 Sol",
+   "harness": "Codex",
+   "rank": 2,
+   "score": 0.74,
+   "lo": 0.71,
+   "hi": 0.77,
+   "round1": 0.73,
+   "last_round": 0.73,
+   "cats": {
+    "reflex2d": 0.78,
+    "game3d": 0.71,
+    "planning": 0.78,
+    "work": 0.73,
+    "conversation": 0.77,
+    "money": 0.65,
+    "multiagent": 0.75,
+    "tests": 0.75,
+    "robot": 0.72
+   }
+  },
+  {
+   "key": "opus",
+   "agent": "Claude Opus 5.5",
+   "harness": "Claude Code",
+   "rank": 3,
+   "score": 0.69,
+   "lo": 0.66,
+   "hi": 0.71,
+   "round1": 0.66,
+   "last_round": 0.73,
+   "cats": {
+    "reflex2d": 0.74,
+    "game3d": 0.71,
+    "planning": 0.68,
+    "work": 0.71,
+    "conversation": 0.7,
+    "money": 0.62,
+    "multiagent": 0.69,
+    "tests": 0.65,
+    "robot": 0.7
+   }
+  },
+  {
+   "key": "sonnet",
+   "agent": "Claude Sonnet 5.5",
+   "harness": "Claude Code",
+   "rank": 4,
+   "score": 0.59,
+   "lo": 0.56,
+   "hi": 0.62,
+   "round1": 0.5,
+   "last_round": 0.67,
+   "cats": {
+    "reflex2d": 0.47,
+    "game3d": 0.48,
+    "planning": 0.61,
+    "work": 0.73,
+    "conversation": 0.69,
+    "money": 0.57,
+    "multiagent": 0.5,
+    "tests": 0.59,
+    "robot": 0.61
+   }
+  },
+  {
+   "key": "glm",
+   "agent": "GLM-5.3-Flash",
+   "harness": "Claude Code",
+   "rank": 5,
+   "score": 0.37,
+   "lo": 0.34,
+   "hi": 0.41,
+   "round1": 0.45,
+   "last_round": 0.29,
+   "cats": {
+    "reflex2d": 0.27,
+    "game3d": 0.36,
+    "planning": 0.38,
+    "work": 0.48,
+    "conversation": 0.43,
+    "money": 0.39,
+    "multiagent": 0.3,
+    "tests": 0.4,
+    "robot": 0.29
+   }
+  },
+  {
+   "key": "luna",
+   "agent": "GPT-6 Luna",
+   "harness": "Codex",
+   "rank": 6,
+   "score": 0.36,
+   "lo": 0.32,
+   "hi": 0.39,
+   "round1": 0.38,
+   "last_round": 0.33,
+   "cats": {
+    "reflex2d": 0.41,
+    "game3d": 0.35,
+    "planning": 0.37,
+    "work": 0.28,
+    "conversation": 0.24,
+    "money": 0.47,
+    "multiagent": 0.45,
+    "tests": 0.34,
+    "robot": 0.3
+   }
+  },
+  {
+   "key": "deepseek",
+   "agent": "DeepSeek-V4.1-Flash",
+   "harness": "Claude Code",
+   "rank": 7,
+   "score": 0.35,
+   "lo": 0.33,
+   "hi": 0.38,
+   "round1": 0.3,
+   "last_round": 0.4,
+   "cats": {
+    "reflex2d": 0.35,
+    "game3d": 0.35,
+    "planning": 0.29,
+    "work": 0.35,
+    "conversation": 0.36,
+    "money": 0.42,
+    "multiagent": 0.33,
+    "tests": 0.37,
+    "robot": 0.37
+   }
+  },
+  {
+   "key": "qwen",
+   "agent": "Qwen3.8-Flash-Next",
+   "harness": "Claude Code",
+   "rank": 8,
+   "score": 0.33,
+   "lo": 0.3,
+   "hi": 0.37,
+   "round1": 0.39,
+   "last_round": 0.32,
+   "cats": {
+    "reflex2d": 0.25,
+    "game3d": 0.38,
+    "planning": 0.26,
+    "work": 0.37,
+    "conversation": 0.32,
+    "money": 0.46,
+    "multiagent": 0.26,
+    "tests": 0.39,
+    "robot": 0.34
+   }
+  },
+  {
+   "key": "muse",
+   "agent": "Muse Spark 1.3",
+   "harness": "Claude Code",
+   "rank": 9,
+   "score": 0.25,
+   "lo": 0.22,
+   "hi": 0.28,
+   "round1": 0.28,
+   "last_round": 0.22,
+   "cats": {
+    "reflex2d": 0.37,
+    "game3d": 0.27,
+    "planning": 0.31,
+    "work": 0.1,
+    "conversation": 0.14,
+    "money": 0.26,
+    "multiagent": 0.32,
+    "tests": 0.23,
+    "robot": 0.28
+   }
+  }
+ ],
+ "categories": {
+  "reflex2d": {
+   "tasks": 19,
+   "families": 18,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.863,
+     "lo": 0.782,
+     "hi": 0.928,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.782,
+     "lo": 0.727,
+     "hi": 0.837,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.736,
+     "lo": 0.686,
+     "hi": 0.786,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.473,
+     "lo": 0.404,
+     "hi": 0.543,
+     "rank": 4,
+     "tied": false
+    },
+    {
+     "key": "glm",
+     "score": 0.266,
+     "lo": 0.184,
+     "hi": 0.351,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "luna",
+     "score": 0.409,
+     "lo": 0.311,
+     "hi": 0.516,
+     "rank": 5,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.355,
+     "lo": 0.31,
+     "hi": 0.396,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.246,
+     "lo": 0.181,
+     "hi": 0.317,
+     "rank": 9,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.37,
+     "lo": 0.299,
+     "hi": 0.438,
+     "rank": 6,
+     "tied": true
+    }
+   ]
+  },
+  "game3d": {
+   "tasks": 7,
+   "families": 7,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.887,
+     "lo": 0.795,
+     "hi": 0.955,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.708,
+     "lo": 0.637,
+     "hi": 0.789,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.714,
+     "lo": 0.545,
+     "hi": 0.854,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.476,
+     "lo": 0.378,
+     "hi": 0.58,
+     "rank": 4,
+     "tied": false
+    },
+    {
+     "key": "glm",
+     "score": 0.363,
+     "lo": 0.217,
+     "hi": 0.536,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "luna",
+     "score": 0.348,
+     "lo": 0.182,
+     "hi": 0.518,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.348,
+     "lo": 0.265,
+     "hi": 0.429,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.384,
+     "lo": 0.274,
+     "hi": 0.515,
+     "rank": 5,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.271,
+     "lo": 0.113,
+     "hi": 0.464,
+     "rank": 9,
+     "tied": true
+    }
+   ]
+  },
+  "planning": {
+   "tasks": 16,
+   "families": 15,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.832,
+     "lo": 0.743,
+     "hi": 0.912,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.775,
+     "lo": 0.718,
+     "hi": 0.828,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.682,
+     "lo": 0.614,
+     "hi": 0.757,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.614,
+     "lo": 0.544,
+     "hi": 0.685,
+     "rank": 4,
+     "tied": true
+    },
+    {
+     "key": "glm",
+     "score": 0.381,
+     "lo": 0.308,
+     "hi": 0.447,
+     "rank": 5,
+     "tied": false
+    },
+    {
+     "key": "luna",
+     "score": 0.368,
+     "lo": 0.279,
+     "hi": 0.456,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.285,
+     "lo": 0.239,
+     "hi": 0.331,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.257,
+     "lo": 0.201,
+     "hi": 0.319,
+     "rank": 9,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.306,
+     "lo": 0.258,
+     "hi": 0.358,
+     "rank": 7,
+     "tied": true
+    }
+   ]
+  },
+  "multiagent": {
+   "tasks": 5,
+   "families": 5,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.887,
+     "lo": 0.692,
+     "hi": 0.996,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.746,
+     "lo": 0.583,
+     "hi": 0.871,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.688,
+     "lo": 0.604,
+     "hi": 0.758,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.504,
+     "lo": 0.35,
+     "hi": 0.658,
+     "rank": 4,
+     "tied": true
+    },
+    {
+     "key": "glm",
+     "score": 0.3,
+     "lo": 0.212,
+     "hi": 0.379,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "luna",
+     "score": 0.447,
+     "lo": 0.322,
+     "hi": 0.583,
+     "rank": 5,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.333,
+     "lo": 0.208,
+     "hi": 0.508,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.264,
+     "lo": 0.158,
+     "hi": 0.375,
+     "rank": 9,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.317,
+     "lo": 0.189,
+     "hi": 0.467,
+     "rank": 7,
+     "tied": true
+    }
+   ]
+  },
+  "money": {
+   "tasks": 13,
+   "families": 13,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.659,
+     "lo": 0.5,
+     "hi": 0.8,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.652,
+     "lo": 0.543,
+     "hi": 0.758,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.619,
+     "lo": 0.548,
+     "hi": 0.686,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.569,
+     "lo": 0.503,
+     "hi": 0.644,
+     "rank": 4,
+     "tied": true
+    },
+    {
+     "key": "glm",
+     "score": 0.388,
+     "lo": 0.272,
+     "hi": 0.514,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "luna",
+     "score": 0.473,
+     "lo": 0.354,
+     "hi": 0.577,
+     "rank": 5,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.421,
+     "lo": 0.319,
+     "hi": 0.535,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.462,
+     "lo": 0.343,
+     "hi": 0.58,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.258,
+     "lo": 0.138,
+     "hi": 0.385,
+     "rank": 9,
+     "tied": true
+    }
+   ]
+  },
+  "conversation": {
+   "tasks": 12,
+   "families": 10,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.855,
+     "lo": 0.769,
+     "hi": 0.922,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.767,
+     "lo": 0.716,
+     "hi": 0.81,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.697,
+     "lo": 0.649,
+     "hi": 0.738,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.685,
+     "lo": 0.637,
+     "hi": 0.735,
+     "rank": 4,
+     "tied": true
+    },
+    {
+     "key": "glm",
+     "score": 0.433,
+     "lo": 0.35,
+     "hi": 0.504,
+     "rank": 5,
+     "tied": false
+    },
+    {
+     "key": "luna",
+     "score": 0.242,
+     "lo": 0.166,
+     "hi": 0.333,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.356,
+     "lo": 0.266,
+     "hi": 0.45,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.321,
+     "lo": 0.242,
+     "hi": 0.408,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.144,
+     "lo": 0.098,
+     "hi": 0.188,
+     "rank": 9,
+     "tied": true
+    }
+   ]
+  },
+  "work": {
+   "tasks": 18,
+   "families": 16,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.745,
+     "lo": 0.624,
+     "hi": 0.858,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.73,
+     "lo": 0.674,
+     "hi": 0.779,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.71,
+     "lo": 0.633,
+     "hi": 0.782,
+     "rank": 4,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.727,
+     "lo": 0.686,
+     "hi": 0.771,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "glm",
+     "score": 0.478,
+     "lo": 0.393,
+     "hi": 0.551,
+     "rank": 5,
+     "tied": false
+    },
+    {
+     "key": "luna",
+     "score": 0.281,
+     "lo": 0.217,
+     "hi": 0.344,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.349,
+     "lo": 0.294,
+     "hi": 0.411,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.374,
+     "lo": 0.289,
+     "hi": 0.46,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.105,
+     "lo": 0.059,
+     "hi": 0.156,
+     "rank": 9,
+     "tied": false
+    }
+   ]
+  },
+  "tests": {
+   "tasks": 16,
+   "families": 11,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.783,
+     "lo": 0.692,
+     "hi": 0.874,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.746,
+     "lo": 0.678,
+     "hi": 0.812,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.65,
+     "lo": 0.586,
+     "hi": 0.723,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.589,
+     "lo": 0.529,
+     "hi": 0.655,
+     "rank": 4,
+     "tied": true
+    },
+    {
+     "key": "glm",
+     "score": 0.401,
+     "lo": 0.317,
+     "hi": 0.477,
+     "rank": 5,
+     "tied": false
+    },
+    {
+     "key": "luna",
+     "score": 0.343,
+     "lo": 0.231,
+     "hi": 0.436,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.373,
+     "lo": 0.278,
+     "hi": 0.462,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "qwen",
+     "score": 0.389,
+     "lo": 0.274,
+     "hi": 0.501,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.226,
+     "lo": 0.121,
+     "hi": 0.341,
+     "rank": 9,
+     "tied": true
+    }
+   ]
+  },
+  "robot": {
+   "tasks": 8,
+   "families": 8,
+   "rows": [
+    {
+     "key": "soltwo",
+     "score": 0.893,
+     "lo": 0.745,
+     "hi": 0.982,
+     "rank": 1,
+     "tied": false
+    },
+    {
+     "key": "sol",
+     "score": 0.716,
+     "lo": 0.568,
+     "hi": 0.846,
+     "rank": 2,
+     "tied": true
+    },
+    {
+     "key": "opus",
+     "score": 0.698,
+     "lo": 0.581,
+     "hi": 0.805,
+     "rank": 3,
+     "tied": true
+    },
+    {
+     "key": "sonnet",
+     "score": 0.615,
+     "lo": 0.518,
+     "hi": 0.701,
+     "rank": 4,
+     "tied": true
+    },
+    {
+     "key": "glm",
+     "score": 0.292,
+     "lo": 0.182,
+     "hi": 0.401,
+     "rank": 8,
+     "tied": true
+    },
+    {
+     "key": "luna",
+     "score": 0.302,
+     "lo": 0.216,
+     "hi": 0.422,
+     "rank": 7,
+     "tied": true
+    },
+    {
+     "key": "deepseek",
+     "score": 0.367,
+     "lo": 0.268,
+     "hi": 0.479,
+     "rank": 5,
+     "tied": false
+    },
+    {
+     "key": "qwen",
+     "score": 0.339,
+     "lo": 0.24,
+     "hi": 0.458,
+     "rank": 6,
+     "tied": true
+    },
+    {
+     "key": "muse",
+     "score": 0.279,
+     "lo": 0.167,
+     "hi": 0.393,
+     "rank": 9,
+     "tied": true
+    }
+   ]
+  }
+ },
+ "agent_ids": {
+  "soltwo": "codex-gpt6_2_sol-max",
+  "sol": "codex-gpt6_1_sol-max",
+  "opus": "claude_code-opus_5_5-max",
+  "sonnet": "claude_code-sonnet_5_5-max",
+  "glm": "claude_code-glm_5_3_flash-max",
+  "luna": "codex-gpt6_luna-max",
+  "deepseek": "claude_code-deepseek_v4_1_flash-max",
+  "qwen": "claude_code-qwen3_8_flash_next-max",
+  "muse": "claude_code-muse_spark_1_3-max"
+ }
+}

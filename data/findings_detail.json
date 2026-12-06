@@ -1,0 +1,76 @@
+{
+ "findings": [
+  {
+   "id": "leader",
+   "value": "0.81",
+   "label": {
+    "en": "GPT-6.2 Sol relative score, ranked 1 of 9",
+    "zh": "GPT-6.2 Sol 的相对得分，在 9 个模型中排名第 1"
+   },
+   "detail": {
+    "en": "Leads GPT-6.1 Sol (0.74), Claude Opus 5.5 (0.69), and Claude Sonnet 5.5 (0.59), with a significant margin over #2 (paired bootstrap, Holm p = 0.011).",
+    "zh": "GPT-6.1 Sol 得分为 0.74，Claude Opus 5.5 为 0.69，Claude Sonnet 5.5 为 0.59；其领先第 2 名的优势在统计上达到显著水平（配对 bootstrap 检验，Holm p = 0.011）。"
+   }
+  },
+  {
+   "id": "allcats",
+   "value": "9 / 9",
+   "label": {
+    "en": "categories led by GPT-6.2 Sol",
+    "zh": "GPT-6.2 Sol 位居榜首的任务类别数量"
+   },
+   "detail": {
+    "en": "Across categories its scores range from 0.66 (trading) to 0.89 (robots, multi-agent play, and 3D aiming).",
+    "zh": "其在各类别中的相对得分介于交易类的 0.66 与机器人、多智能体及 3D 瞄准类的 0.89 之间。"
+   }
+  },
+  {
+   "id": "slow",
+   "value": "+0.15",
+   "label": {
+    "en": "Opus gain when the world runs 4× slower",
+    "zh": "当环境运行速度放慢 4 倍时 Opus 获得的得分提升"
+   },
+   "detail": {
+    "en": "95% CI [0.08, 0.23]; GPT-6.1 Sol gains +0.10 [0.03, 0.19]. Real-time pressure, not just skill, limits agents.",
+    "zh": "该提升的 95% 置信区间为 [0.08, 0.23]，而 GPT-6.1 Sol 也取得了 +0.10 的提升（置信区间为 [0.03, 0.19]）。这表明限制智能体表现的不只是自身能力，还有实时交互带来的时间压力。"
+   }
+  },
+  {
+   "id": "gui",
+   "value": "−0.18",
+   "label": {
+    "en": "Opus with GUI actions only, no code",
+    "zh": "Opus 在仅使用图形界面操作且不编写代码时的表现变化"
+   },
+   "detail": {
+    "en": "95% CI [−0.35, −0.01] across 20 tasks: writing code is key to how coding agents act fast.",
+    "zh": "在 20 个任务上的 95% 置信区间为 [−0.35, −0.01]，这说明编写代码是编程智能体实现快速行动的重要方式。"
+   }
+  },
+  {
+   "id": "cash",
+   "value": "1st / 10",
+   "label": {
+    "en": "holding cash on the trading tasks",
+    "zh": "在交易任务中采取“只持有现金”策略的最终排名"
+   },
+   "detail": {
+    "en": "An idle seat beats every agent (win share 0.67–0.92): no agent makes money reliably.",
+    "zh": "什么都不做的空席位击败了所有智能体（胜率为 0.67–0.92），没有任何智能体能够实现稳定盈利。"
+   }
+  },
+  {
+   "id": "rounds",
+   "value": "0.66 → 0.73",
+   "label": {
+    "en": "Opus from round 1 to the last round",
+    "zh": "Opus 从第 1 轮到最后一轮的得分提升"
+   },
+   "detail": {
+    "en": "Agents prepare between rounds; GPT-6.2 Sol leads both cold-start and prepared play by +0.07 (Holm p = 0.012).",
+    "zh": "智能体会在轮次之间进行准备；无论是在首轮冷启动还是经过准备后的对局中，GPT-6.2 Sol 均以 +0.07 的优势保持领先（Holm p = 0.012）。"
+   }
+  }
+ ]
+}

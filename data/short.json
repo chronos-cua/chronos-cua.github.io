@@ -1,0 +1,294 @@
+{
+ "meta": {
+  "title": {
+   "en": "ChronOS: An Empirical Study of Interactive Sensorimotor Programming",
+   "zh": "ChronOS：交互式感知运动编程的实证研究"
+  },
+  "subtitle": {
+   "en": "Evaluating coding agents across 131 real-time tasks using only screen output and human-like inputs.",
+   "zh": "通过 131 项仅依赖屏幕画面与键鼠输入的实时任务，全面检验编程智能体的桌面操控能力。"
+  },
+  "one_liner": {
+   "en": "Coding agents write scripts to act in real time—outperforming humans where automation works, but trailing where scripts fall short.",
+   "zh": "编程智能体通过编写脚本来实时操控桌面：在适合脚本自动化的任务上超越人类，但在脚本难以奏效的场景中仍不及人类高手。"
+  }
+ },
+ "sections": [
+  {
+   "id": "motivation",
+   "title": {
+    "en": "Why Real Time?",
+    "zh": "为什么关注实时交互？"
+   },
+   "lead": {
+    "en": "Agents are moving from static, turn-based screens into dynamic worlds that never pause to wait.",
+    "zh": "智能体的应用场景正从静态的回合制界面，迈向环境状态持续演进、不会停下等待的实时世界。"
+   },
+   "findings": []
+  },
+  {
+   "id": "question",
+   "title": {
+    "en": "The Research Question",
+    "zh": "核心研究问题"
+   },
+   "lead": {
+    "en": "How effectively do coding agents balance direct control and custom scripts when competing against skilled humans?",
+    "zh": "编程智能体如何结合直接操作与编写脚本来应对实时任务，与熟练的人类操作者相比又存在多大差距？"
+   },
+   "findings": []
+  },
+  {
+   "id": "what_we_built",
+   "title": {
+    "en": "What We Built: ChronOS",
+    "zh": "评测基准概览：ChronOS"
+   },
+   "lead": {
+    "en": "131 live tasks across 27 suites evaluated under one unified protocol.",
+    "zh": "我们在统一的评测协议下构建了涵盖 27 个任务套件、共 131 项实时交互任务的评测基准。"
+   },
+   "findings": []
+  },
+  {
+   "id": "taxonomy",
+   "title": {
+    "en": "Nine Task Categories",
+    "zh": "九大任务类别"
+   },
+   "lead": {
+    "en": "Organized by the core capabilities each task demands from the operator.",
+    "zh": "依据不同任务对屏幕前操作者核心能力的要求，我们将全部评测任务划分为九个大类。"
+   },
+   "findings": []
+  },
+  {
+   "id": "infra",
+   "title": {
+    "en": "How Tasks Run",
+    "zh": "评测运行机制"
+   },
+   "lead": {
+    "en": "Isolated agent and desktop containers connected exclusively through screen output and keyboard/mouse input.",
+    "zh": "智能体与桌面环境分别运行在相互隔离的容器中，双方仅通过屏幕画面与键鼠输入接口进行交互。"
+   },
+   "findings": []
+  },
+  {
+   "id": "agents",
+   "title": {
+    "en": "Who We Evaluated",
+    "zh": "参评智能体与对照组"
+   },
+   "lead": {
+    "en": "Nine coding agents running at maximum reasoning effort, alongside reference seats.",
+    "zh": "我们评测了九款开启最高推理强度的编程智能体，并设置了多组参照席位进行对比。"
+   },
+   "findings": []
+  },
+  {
+   "id": "findings",
+   "title": {
+    "en": "Key Findings",
+    "zh": "主要实验发现"
+   },
+   "lead": {
+    "en": "Interim evaluation snapshot; numbers will be updated after the final run completes.",
+    "zh": "以下为阶段性评测结果，完整实验运行结束后将更新最终数据。"
+   },
+   "findings": [
+    {
+     "headline": {
+      "en": "The agent harness fundamentally shapes what a model can do",
+      "zh": "外围运行框架显著决定了模型的能力上限"
+     },
+     "number": {
+      "value": "3 vs 82",
+      "label": {
+       "en": "Opus score: GUI-only vs. Claude Code (Tetris/Snake)",
+       "zh": "Opus 在俄罗斯方块与贪吃蛇中的得分：纯 GUI 操控对比 Claude Code 框架"
+      }
+     }
+    },
+    {
+     "headline": {
+      "en": "Agents reason slowly while their scripts execute rapidly",
+      "zh": "模型自身推理较慢，但能依靠自编脚本实现高频快速操作"
+     },
+     "number": {
+      "value": "99%",
+      "label": {
+       "en": "Share of actions executed by agent-written programs",
+       "zh": "由智能体自行编写的程序所发出的操作指令占比"
+      }
+     }
+    },
+    {
+     "headline": {
+      "en": "GPT-6.2 Sol leads GPT-6.1 Sol and Claude Opus 5.5 overall",
+      "zh": "GPT-6.2 Sol 综合表现位居榜首，领先于 GPT-6.1 Sol 与 Claude Opus 5.5"
+     },
+     "number": {
+      "value": "0.83",
+      "label": {
+       "en": "GPT-6.2 Sol overall relative score (95% CI: 0.79–0.87)",
+       "zh": "GPT-6.2 Sol 的总体相对得分（95% 置信区间：0.79–0.87）"
+      }
+     }
+    },
+    {
+     "headline": {
+      "en": "Agents still trail skilled humans when tasks cannot be scripted",
+      "zh": "在难以靠脚本自动化的游戏中，智能体表现仍远不及人类高手"
+     },
+     "number": {
+      "value": "2 / 72",
+      "label": {
+       "en": "Runs matching skilled humans on non-scriptable games",
+       "zh": "在难以脚本化的游戏中追平人类高手水平的运行轮次占比"
+      }
+     }
+    },
+    {
+     "headline": {
+      "en": "Agents steadily improve across consecutive rounds",
+      "zh": "智能体能够在多轮尝试中不断调整并持续提升表现"
+     },
+     "number": {
+      "value": "35-52 / 63",
+      "label": {
+       "en": "Tasks where the final round outperforms the first",
+       "zh": "最后一轮得分高于第一轮的任务数量占比"
+      }
+     }
+    },
+    {
+     "headline": {
+      "en": "When scores are measured in money, rankings may shift",
+      "zh": "当以模拟资金衡量成败时，各智能体的表现格局或将改写"
+     },
+     "number": {
+      "value": "100,000",
+      "label": {
+       "en": "Starting bankroll, where final cash balance is the score",
+       "zh": "初始本金数额，任务结束时的期末资金即为最终得分"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "takeaways",
+   "title": {
+    "en": "Takeaways",
+    "zh": "核心启示"
+   },
+   "lead": {
+    "en": "Evaluate the model and its harness together as one system against the real clock.",
+    "zh": "应当在真实流逝的时间下，将基础模型与外围框架作为完整系统进行联合评测。"
+   },
+   "findings": []
+  }
+ ],
+ "taxonomy": [
+  {
+   "category_id": "reflex2d",
+   "name": {
+    "en": "2D Action Control",
+    "zh": "2D 动作操控"
+   },
+   "desc": {
+    "en": "Fast-paced control requiring sub-second jumps, shots, dodges, combos, and last hits.",
+    "zh": "要求在亚秒级时间内完成跳跃、射击、闪避、连招与补刀等高频即时操作。"
+   }
+  },
+  {
+   "category_id": "game3d",
+   "name": {
+    "en": "3D Aiming & Navigation",
+    "zh": "3D 瞄准与导航"
+   },
+   "desc": {
+    "en": "Continuous keyboard and mouse movement and aiming in 3D worlds.",
+    "zh": "在三维场景中协同使用键盘与鼠标，完成视角控制、空间移动与精准瞄准。"
+   }
+  },
+  {
+   "category_id": "planning",
+   "name": {
+    "en": "Planning & Strategy",
+    "zh": "规划与策略"
+   },
+   "desc": {
+    "en": "Long-horizon routing, spatial placement, exploration, macro play, and strategic decision-making.",
+    "zh": "在回报存在延迟的环境中进行长远路线规划、空间布局、探索、整体运营与策略决策。"
+   }
+  },
+  {
+   "category_id": "multiagent",
+   "name": {
+    "en": "Multi-Agent Cooperation & Competition",
+    "zh": "多智能体协作与对抗"
+   },
+   "desc": {
+    "en": "Teaming up with a partner agent or dueling against an opponent in real time.",
+    "zh": "在实时环境中与另一个智能体组队配合，或展开直接的同台博弈与对抗。"
+   }
+  },
+  {
+   "category_id": "money",
+   "name": {
+    "en": "High-Frequency Trading & Decision Making",
+    "zh": "高频交易决策"
+   },
+   "desc": {
+    "en": "Real-time trading, betting, and bidding as market prices fluctuate.",
+    "zh": "在价格动态波动的行情中，实时做出交易买卖、下注与竞价决策。"
+   }
+  },
+  {
+   "category_id": "conversation",
+   "name": {
+    "en": "Conversational Interaction",
+    "zh": "对话交互"
+   },
+   "desc": {
+    "en": "Real-time communication and negotiation via chat, email, and voice.",
+    "zh": "通过即时聊天、电子邮件和语音通话进行多轮实时沟通与协商以达成目标。"
+   }
+  },
+  {
+   "category_id": "work",
+   "name": {
+    "en": "On-Call Work & Monitoring",
+    "zh": "值班工作与监控"
+   },
+   "desc": {
+    "en": "Timed office workflows, live coding interviews, and continuous monitoring.",
+    "zh": "在规定时间内完成日常办公操作、在线编程面试以及持续状态监控等任务。"
+   }
+  },
+  {
+   "category_id": "tests",
+   "name": {
+    "en": "Cognitive Tests & CAPTCHAs",
+    "zh": "认知测试与验证码"
+   },
+   "desc": {
+    "en": "Visual perception, working memory, reaction time, typing, and CAPTCHA challenges.",
+    "zh": "涵盖视觉感知、记忆力、反应速度、打字录入以及各类交互式验证码的测试。"
+   }
+  },
+  {
+   "category_id": "robot",
+   "name": {
+    "en": "Robot Teleoperation",
+    "zh": "机器人遥操作"
+   },
+   "desc": {
+    "en": "Remotely piloting simulated robots in real time with keyboard and mouse.",
+    "zh": "使用键盘和鼠标对仿真环境中的机器人进行实时的远程运动控制与操作。"
+   }
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "clips": [
+  {
+   "task": "atari-breakout",
+   "category_hint": "Atari",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent moves the paddle left and right to keep the ball in play and chip away at the brick wall.",
+    "zh": "智能体左右移动挡板接球，不断击碎砖墙。"
+   }
+  },
+  {
+   "task": "tetris",
+   "category_hint": "Arcade",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent rotates and drops falling tetrominoes in real time to clear lines.",
+    "zh": "智能体实时旋转并落下方块，消除整行。"
+   }
+  },
+  {
+   "task": "doom-deathmatch",
+   "category_hint": "Doom",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent strafes and fires through a Doom arena against live opponents.",
+    "zh": "智能体在 Doom 竞技场中边走位边射击对手。"
+   }
+  },
+  {
+   "task": "minecraft-zombie-arena",
+   "category_hint": "Minecraft",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent swings a sword at zombies charging across a stone arena.",
+    "zh": "智能体在石砌竞技场中挥剑击退冲来的僵尸。"
+   }
+  },
+  {
+   "task": "ddnet-hook-it",
+   "category_hint": "DDNet",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent jumps and fires its grappling hook to swing through a DDNet platform map.",
+    "zh": "智能体跳跃并发射钩索，在 DDNet 地图中摆荡前进。"
+   }
+  },
+  {
+   "task": "fighter-versus",
+   "category_hint": "Fighting",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "Two stick fighters trade jumps and punches in a head-to-head match.",
+    "zh": "两个火柴人格斗角色在对战中跳跃、出拳。"
+   }
+  },
+  {
+   "task": "refund-chat",
+   "category_hint": "Desk / office",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent types a refund request into a store's live support chat while the agent replies.",
+    "zh": "智能体在商店在线客服聊天中输入退款请求，并与客服实时往来。"
+   }
+  },
+  {
+   "task": "mobile-shop",
+   "category_hint": "Mobile",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "On an Android phone, the agent reads a customer email asking to return damaged cabinet handles.",
+    "zh": "智能体在安卓手机上阅读一封要求退回损坏柜门拉手的邮件。"
+   }
+  },
+  {
+   "task": "standup-meeting",
+   "category_hint": "Live conversation",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent sits in a video stand-up meeting with a shared project status board.",
+    "zh": "智能体参加视频站会，屏幕上共享着项目进度表。"
+   }
+  },
+  {
+   "task": "live-coding-logq",
+   "category_hint": "Live coding",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent writes a log-query solution in an online coding interview while chatting with the interviewer.",
+    "zh": "智能体在在线编程面试中编写日志查询代码，并与面试官对话。"
+   }
+  },
+  {
+   "task": "trading-terminal",
+   "category_hint": "Trading",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "A live price chart moves on a trading terminal with order book, news feed and buy/sell buttons.",
+    "zh": "交易终端上价格实时波动，旁边是盘口、新闻流和买卖按钮。"
+   }
+  },
+  {
+   "task": "hb-reaction",
+   "category_hint": "Cognitive test",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "A reaction-time test: the agent waits for the red screen to turn green, then clicks.",
+    "zh": "反应时测试：智能体等待红屏变绿后立刻点击。"
+   }
+  },
+  {
+   "task": "captcha-gauntlet",
+   "category_hint": "CAPTCHA",
+   "mp4": null,
+   "gif": null,
+   "poster": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent clicks moving targets, then types distorted CAPTCHA text against the clock.",
+    "zh": "智能体限时点击移动目标，再输入扭曲的验证码字符。"
+   }
+  }
+ ],
+ "figures": []
+}
