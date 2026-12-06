@@ -134,6 +134,8 @@
       var cx = S.byTask && S.byTask[x];
       return '<a class="ss" href="#/task/' + esc(x) + '">' + (cx && cx.poster ? '<img loading="lazy" alt="" src="' + esc(asset(cx.poster)) + '">' : '<span class="noimg"></span>') +
         '<span class="ssn">' + esc(tdName(x)) + '</span><span class="ssc">' + esc(catName(TD[x].category)) + "</span></a>";
+    }).join("") + ((SU(su) || {}).upcoming || []).map(function (u) {
+      return '<span class="ss up"><span class="noimg"></span><span class="ssn">' + esc(t(u.name)) + '</span><span class="ssc">' + esc(L("vw_upcoming")) + "</span></span>";
     }).join("");
     var lb = $("#lightbox"); lb.className = "tzlb sulb";
     $(".lb-body", lb).innerHTML = '<video class="native" controls autoplay muted loop playsinline preload="auto" poster="' + esc(asset(clip.poster)) + '" src="' + esc(asset(clip.mp4)) + '"></video>' +

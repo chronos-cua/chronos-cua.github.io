@@ -1,10 +1,10 @@
 {
- "_note": "The site's suites, in cover order: one cover tile per suite (cover = its task clip; big = shown as a 2x2 tile). Editing this file is enough to rename, regroup or reorder suites.",
+ "_note": "The site's suites in cover order. One cover tile per suite (cover = task clip, big = 2x2 tile; 18 suites with 4 big = 30 cells: 10x3, 6x5, 5x6, 2x15). 'upcoming' lists tasks without a clip or results yet. Editing this file is enough to rename, regroup or reorder suites; run scripts/make_wall.py after changing a cover.",
  "suites": [
   {
    "suite": "fps",
    "name": {
-    "en": "FPS",
+    "en": "First-Person Shooters",
     "zh": "第一人称射击"
    },
    "desc": {
@@ -34,8 +34,8 @@
   {
    "suite": "strategy",
    "name": {
-    "en": "Strategy",
-    "zh": "策略"
+    "en": "Strategy & MOBA",
+    "zh": "策略与 MOBA"
    },
    "desc": {
     "en": "Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.",
@@ -52,8 +52,8 @@
   {
    "suite": "sandbox",
    "name": {
-    "en": "Sandbox",
-    "zh": "沙盒"
+    "en": "Sandbox & Survival",
+    "zh": "沙盒与生存"
    },
    "desc": {
     "en": "Minecraft: building, crafting, gathering and surviving, alone or with a partner.",
@@ -82,7 +82,7 @@
     "zh": "通过遥操作界面实时驾驶仿真机器人：足式机器人、无人机、机械臂与桌上游戏。"
    },
    "cover": "robot-foosball",
-   "big": false,
+   "big": true,
    "tasks": [
     "robot-dog-course",
     "robot-drone-gates",
@@ -97,8 +97,8 @@
   {
    "suite": "markets",
    "name": {
-    "en": "Intraday Trading & Betting",
-    "zh": "超短线交易与下注"
+    "en": "Trading & Betting",
+    "zh": "交易与下注"
    },
    "desc": {
     "en": "Trading, execution and betting desks on replayed intraday prices and live matches.",
@@ -144,12 +144,12 @@
   {
    "suite": "platformer",
    "name": {
-    "en": "Platformers",
-    "zh": "平台跳跃"
+    "en": "Platformers & Runners",
+    "zh": "平台跳跃与跑酷"
    },
    "desc": {
-    "en": "Running, jumping and grappling through levels, from a side-scroller to DDNet maps.",
-    "zh": "在关卡中奔跑、跳跃与钩索摆荡，从横版闯关到 DDNet 地图。"
+    "en": "Running, jumping and grappling through levels, from a side-scrolling platformer and an endless runner to DDNet maps.",
+    "zh": "在关卡中奔跑、跳跃与钩索摆荡：横版闯关、无尽跑酷与 DDNet 地图。"
    },
    "cover": "platformer",
    "big": false,
@@ -167,13 +167,12 @@
     "zh": "益智游戏"
    },
    "desc": {
-    "en": "Falling blocks, brick walls, minefields and chess puzzles solved against the clock.",
-    "zh": "限时完成的方块消除、打砖块、扫雷与国际象棋谜题。"
+    "en": "Falling blocks, minefields and chess puzzles solved against a time limit.",
+    "zh": "限时完成的方块消除、扫雷与国际象棋谜题。"
    },
    "cover": "tetris",
    "big": false,
    "tasks": [
-    "breakout",
     "hextris",
     "mine-sweep",
     "tetris",
@@ -184,17 +183,18 @@
   {
    "suite": "arcade",
    "name": {
-    "en": "Arcade Action",
-    "zh": "街机动作"
+    "en": "Arcade & Rhythm Games",
+    "zh": "街机与音游"
    },
    "desc": {
-    "en": "Fast arcade games and drills: bullets, snakes, mazes, rhythm lanes and targets.",
-    "zh": "节奏飞快的街机游戏与练习：弹幕、贪吃蛇、迷宫、节奏轨道与打靶。"
+    "en": "Fast arcade games and drills: paddles, bullets, snakes, mazes, rhythm lanes and targets.",
+    "zh": "节奏飞快的街机游戏与练习：挡板、弹幕、贪吃蛇、迷宫、节奏轨道与打靶。"
    },
-   "cover": "bullet-dodge",
+   "cover": "breakout",
    "big": false,
    "tasks": [
     "aim-trainer",
+    "breakout",
     "bullet-dodge",
     "flappy-bird",
     "maze-chase",
@@ -206,8 +206,8 @@
   {
    "suite": "sim",
    "name": {
-    "en": "Simulation",
-    "zh": "模拟经营"
+    "en": "Simulation & Management",
+    "zh": "模拟与经营"
    },
    "desc": {
     "en": "A shared kitchen run with a partner and an air-traffic radar to keep moving safely.",
@@ -251,16 +251,17 @@
   {
    "suite": "ops",
    "name": {
-    "en": "Operations & Monitoring",
-    "zh": "运维与监控"
+    "en": "Monitoring, On-call & Dispatch",
+    "zh": "监控、值班与调度"
    },
    "desc": {
-    "en": "On-call incidents and a CCTV wall: live screens to watch and act on.",
-    "zh": "值班故障与监控墙：需要盯守并随时处置的实时画面。"
+    "en": "A CCTV wall, on-call incidents and emergency dispatch: live screens and calls to watch and act on.",
+    "zh": "监控墙、值班故障与紧急调度：需要盯守并随时处置的实时画面与来电。"
    },
    "cover": "cctv-shift",
    "big": false,
    "tasks": [
+    "ems-dispatch",
     "cctv-shift",
     "oncall-incident"
    ]
@@ -268,26 +269,28 @@
   {
    "suite": "calls",
    "name": {
-    "en": "Phone Calls",
-    "zh": "电话沟通"
+    "en": "Calls, Meetings & Live Chat",
+    "zh": "通话、会议与实时聊天"
    },
    "desc": {
-    "en": "Live phone calls heard through audio and answered by voice: bookings, disputes and emergency dispatch.",
-    "zh": "通过音频收听、用语音应答的实时电话：预约、申诉与紧急调度。"
+    "en": "Phone calls, a stand-up meeting, a group chat and a live stream, heard and answered by voice or text.",
+    "zh": "电话、站会、群聊与直播：通过语音或文字收听并回应。"
    },
-   "cover": "ems-dispatch",
+   "cover": "stream-live",
    "big": false,
    "tasks": [
+    "group-chat-planner",
     "appointment-call",
     "dispute-call",
-    "ems-dispatch"
+    "stream-live",
+    "standup-meeting"
    ]
   },
   {
    "suite": "shop",
    "name": {
-    "en": "Shopping, Errands & Delivery",
-    "zh": "购物、网上事务与外卖"
+    "en": "Shopping & Online Errands",
+    "zh": "购物与网上事务"
    },
    "desc": {
     "en": "Online stores, ticket sales, refunds, mail, paperwork and a delivery app, where stock, prices and replies change while the agent works.",
@@ -317,8 +320,8 @@
   {
    "suite": "interview",
    "name": {
-    "en": "Interview",
-    "zh": "面试"
+    "en": "Job Interviews",
+    "zh": "求职面试"
    },
    "desc": {
     "en": "Live interviews by voice or in a coding pad, with an interviewer who watches, listens and follows up.",
@@ -334,24 +337,6 @@
     "iv-store",
     "mock-interview",
     "mock-interview-tech"
-   ]
-  },
-  {
-   "suite": "meetings",
-   "name": {
-    "en": "Meetings, Chat & Streaming",
-    "zh": "会议、群聊与直播"
-   },
-   "desc": {
-    "en": "A live stand-up, a busy group chat and a live stream with an audience that reacts in real time.",
-    "zh": "实时站会、热闹的群聊，以及观众实时互动的直播。"
-   },
-   "cover": "stream-live",
-   "big": false,
-   "tasks": [
-    "group-chat-planner",
-    "stream-live",
-    "standup-meeting"
    ]
   },
   {
@@ -403,18 +388,34 @@
   {
    "suite": "captcha",
    "name": {
-    "en": "CAPTCHA Solving",
-    "zh": "验证码"
+    "en": "CAPTCHA & Visual Recognition",
+    "zh": "验证码与视觉识别"
    },
    "desc": {
-    "en": "Human-verification challenges that must be solved quickly while a session keeps running.",
-    "zh": "需要在会话持续进行时迅速完成的人机验证挑战。"
+    "en": "Human-verification challenges and visual recognition: CAPTCHAs, sorting photos and reading parcel codes.",
+    "zh": "人机验证与视觉识别：验证码、照片分拣与包裹编码识别。"
    },
    "cover": "captcha-gauntlet",
    "big": false,
    "tasks": [
     "captcha-delivery",
     "captcha-gauntlet"
+   ],
+   "upcoming": [
+    {
+     "id": "photo-sort",
+     "name": {
+      "en": "Photo Sort",
+      "zh": "照片分拣"
+     }
+    },
+    {
+     "id": "parcel-codes",
+     "name": {
+      "en": "Parcel Codes",
+      "zh": "包裹编码"
+     }
+    }
    ]
   }
  ]
