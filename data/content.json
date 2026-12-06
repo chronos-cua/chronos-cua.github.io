@@ -5,30 +5,26 @@
    "zh": "ChronOS：通过人机接口设备的实时编程"
   },
   "subtitle": {
-   "en": "A benchmark of 131 real-time computer-use tasks where coding agents work strictly through a human screen and input devices",
-   "zh": "面向编程智能体的实时计算机操作基准：涵盖 131 项任务，完全通过人类的屏幕与输入设备交互"
+   "en": "A benchmark of 131 computer-use tasks where coding agents work strictly through a human screen and input devices",
+   "zh": "面向编程智能体的计算机操作基准：涵盖 131 项任务，完全通过人类的屏幕与输入设备交互"
   },
   "one_liner": {
-   "en": "Put a coding agent in front of a live desktop whose screen changes while the model is still thinking: it writes its own bots to keep pace, outperforms humans wherever a script suffices, and still trails skilled humans where scripting falls short.",
-   "zh": "把编程智能体放到一个在模型思考时画面仍在变化的桌面前：它会自己写脚本跟上节奏，在脚本能胜任的地方超越人类，但在脚本鞭长莫及之处仍远不及人类高手。"
+   "en": "Put a coding agent in front of a desktop it can reach only through a screen, speakers, mouse and keyboard: it writes its own bots to keep pace, outperforms humans wherever a script suffices, and still falls far short of skilled players where it does not.",
+   "zh": "把编程智能体放到一个只能通过屏幕、扬声器、鼠标和键盘接触的桌面前：它会自己写脚本跟上节奏，在脚本能胜任的地方超越人类，但在脚本鞭长莫及之处仍远不及人类高手。"
   }
  },
  "sections": [
   {
    "id": "motivation",
    "title": {
-    "en": "Why Real Time?",
-    "zh": "为什么聚焦“实时”交互？"
+    "en": "Why human interface devices?",
+    "zh": "为什么是人机接口设备？"
    },
    "lead": {
-    "en": "Computer-use agents are shifting from turn-based tasks, where the screen holds still until the next action, to real-time tasks, where new events arrive while the agent is still thinking.",
-    "zh": "计算机操作智能体正从“回合制”迈向“实时交互”：过去屏幕会定格到下一步操作为止，如今智能体还在思考，新的事件就已经发生。"
+    "en": "Computer-use agents increasingly work in software built for people: games, trading terminals, online shops and phone calls.",
+    "zh": "计算机操作智能体越来越多地在为人设计的软件中工作：游戏、交易终端、网店与电话。"
    },
    "bullets": [
-    {
-     "en": "In real time, the screen updates on its own, new events arrive mid-thought, and every second spent deliberating comes straight off the task clock.",
-     "zh": "在实时任务中，画面会自行变化，新事件在思考过程中随时到来，每多琢磨一秒，任务时间就流逝一秒。"
-    },
     {
      "en": "Much of everyday software—from competitive games and trading terminals to shopping and ticketing sites—is built for a human at the screen and exposes no API for what that person does.",
      "zh": "从竞技游戏、交易终端到电商购物与抢票网站，大量日常软件专为屏幕前的人类设计，并不提供可供程序直接调用的接口。"
@@ -38,8 +34,8 @@
      "zh": "只要智能体能像人一样使用屏幕、扬声器、键盘、鼠标、触屏和麦克风，人类能操作的场景它就都能胜任。"
     },
     {
-     "en": "Existing benchmarks mostly pause the task while the model thinks—or count time in tokens—and treat the model itself as a step-by-step policy.",
-     "zh": "现有评测基准大多在模型思考时暂停任务，或仅以 token 数量折算时间，并将模型本身视为逐步执行的控制策略。"
+     "en": "Existing benchmarks mostly treat the model itself as a step-by-step policy that issues one action per call.",
+     "zh": "现有评测基准大多把模型本身当作逐步执行的控制策略，每次调用只发出一个动作。"
     }
    ]
   },
@@ -79,8 +75,8 @@
     "zh": "基准构建：ChronOS"
    },
    "lead": {
-    "en": "131 real-time computer-use tasks across 19 suites, all built for a person behind the screen and evaluated under a single unified protocol.",
-    "zh": "涵盖 19 个套件、共 131 项实时计算机操作任务，全部面向屏幕前的人类设计，并在同一套统一规程下运行。"
+    "en": "131 computer-use tasks across 19 suites, all built for a person behind the screen and evaluated under a single unified protocol.",
+    "zh": "涵盖 19 个套件、共 131 项计算机操作任务，全部面向屏幕前的人类设计，并在同一套统一规程下运行。"
    },
    "bullets": [
     {
@@ -92,8 +88,8 @@
      "zh": "智能体只能看到和听到人类所接收的信息（1280x720 的桌面画面及系统音频），且只能通过键盘、鼠标、触屏或语音进行操作。"
     },
     {
-     "en": "Everything runs on the wall clock: the environment advances during inference, and model or network latency is never compensated.",
-     "zh": "全程按真实物理时钟推进：模型推理期间环境照常运行，推理与网络延迟也完全不做补偿。"
+     "en": "The agent and the task's desktop share nothing but screen frames, audio and input events.",
+     "zh": "智能体与任务桌面之间，只有画面、音频与输入事件相通。"
     },
     {
      "en": "Each task runs for three rounds (two for interviews), each with a new seed shared by all agents. Round 1 is played cold; before each subsequent round comes a reflection phase of up to 300 s, with all files and programs persisting.",
@@ -141,7 +137,7 @@
      "zh": "对话交互（12 项任务）：通过聊天、邮件与语音的多轮实时互动争取目标结果，涵盖退款聊天与邮件、电话申诉、紧急呼叫、语音面试及直播互动。"
     },
     {
-     "en": "On-Call Work & Monitoring (22 tasks): running jobs and errands accurately in realistic apps under a clock while watching for changes—calendar and expenses, live-coding interviews, flash sales, and a CCTV wall.",
+     "en": "On-Call Work & Monitoring (22 tasks): running jobs and errands accurately in realistic apps while watching for changes—calendar and expenses, live-coding interviews, flash sales, and a CCTV wall.",
      "zh": "值班工作与监控（22 项任务）：在逼真的应用中限时办妥各类事务并持续盯守变化，涵盖日程与报销、现场编程面试、限时抢购及监控墙值守。"
     },
     {
@@ -170,8 +166,8 @@
      "zh": "智能体工作区：运行智能体框架与模型，配备 4 核 CPU、8 GiB 内存、无 GPU，支持联网；可安装依赖包、下载模型并在后台运行脚本。"
     },
     {
-     "en": "Task desktop: runs the game or app and owns the clock, phases, and score. During play, pixels and sound are the only output, and input events the only way in.",
-     "zh": "任务桌面：运行目标游戏或应用，掌管时钟、赛程阶段与计分。任务进行期间，像素画面和声音是唯一输出，外设输入事件是唯一入口。"
+     "en": "Task desktop: runs the game or app and owns its phases and score. During play, pixels and sound are the only output, and input events the only way in.",
+     "zh": "任务桌面：运行目标游戏或应用，掌管赛程阶段与计分。任务进行期间，像素画面和声音是唯一输出，外设输入事件是唯一入口。"
     },
     {
      "en": "Observation on request: a screenshot, a burst of frames, a video clip of a region, or audio. Input enters beneath the apps along the exact path a human player uses.",
@@ -250,8 +246,8 @@
       "zh": "外围框架决定了模型的能力边界"
      },
      "detail": {
-      "en": "Same model, same tasks, same clock. Claude Opus 5.5 acting one GUI call at a time scored at most 3 points in a round of Tetris or Snake; in Claude Code, with a shell and workspace, it scored at least 82. The gap narrows on tasks that wait for the agent, such as a claims mailbox or a CCTV shift.",
-      "zh": "同样的模型、同样的任务、同样的时钟：当 Claude Opus 5.5 每次只发一步 GUI 操作时，在俄罗斯方块或贪吃蛇中单轮最高仅得 3 分；而在拥有命令行与工作区的 Claude Code 中，单轮最低也能拿到 82 分。在会等待智能体操作的慢节奏任务（如处理理赔邮箱、监控室值班）上，两者的差距则明显缩小。"
+      "en": "Same model, same tasks: Claude Opus 5.5 acting one GUI call at a time scored at most 3 points in a round of Tetris or Snake; in Claude Code, with a shell and workspace, it scored at least 82. The gap narrows on tasks that wait for the agent, such as a claims mailbox or a CCTV shift.",
+      "zh": "同样的模型、同样的任务：当 Claude Opus 5.5 每次只发一步 GUI 操作时，在俄罗斯方块或贪吃蛇中单轮最高仅得 3 分；而在拥有命令行与工作区的 Claude Code 中，单轮最低也能拿到 82 分。在会等待智能体操作的慢节奏任务（如处理理赔邮箱、监控室值班）上，两者的差距则明显缩小。"
      },
      "number": {
       "value": "3 vs 82",
@@ -361,8 +357,8 @@
     "zh": "核心启示"
    },
    "lead": {
-    "en": "To judge a computer-use agent, judge the whole system—model plus harness—on the real clock.",
-    "zh": "评估计算机操作智能体，必须在真实时钟下评估“模型 + 框架”的完整系统。"
+    "en": "To judge a computer-use agent, judge the whole system: the model together with its harness.",
+    "zh": "评估计算机操作智能体，应当评估“模型 + 框架”的完整系统。"
    },
    "bullets": [
     {
@@ -370,8 +366,8 @@
      "zh": "编程智能体不只是一个逐步策略：给它一个工作区，它就会像工程师一样为自己打造高速控制器。"
     },
     {
-     "en": "Benchmarks that freeze the environment during inference or force one action per call measure something fundamentally different from what users actually run.",
-     "zh": "那些在推理期间冻结环境、或强制每次调用只执行一步动作的基准，测量的内容与用户实际运行的系统并不相同。"
+     "en": "Benchmarks that force one action per model call measure something different from what users actually run.",
+     "zh": "强制每次模型调用只执行一步动作的基准，测量的内容与用户实际运行的系统并不相同。"
     },
     {
      "en": "Beating humans on reaction tests says little; where judgment and skill can't be scripted, agents remain well below skilled people.",
@@ -1400,7 +1396,7 @@
     "zh": "值班工作与监控"
    },
    "desc": {
-    "en": "Completing realistic jobs and errands in apps against the clock: calendars and expenses, live-coding interviews, flash sales, and a CCTV wall.",
+    "en": "Completing realistic jobs and errands in apps: calendars and expenses, live-coding interviews, flash sales, and a CCTV wall.",
     "zh": "在仿真应用中限时完成各类工作与日常事务：日程与报销、现场编程面试、限时抢购，以及监控墙值班。"
    },
    "n_tasks": 22,
@@ -1999,8 +1995,8 @@
   {
    "id": "harness_ablation",
    "caption": {
-    "en": "Claude Opus 5.5 in Claude Code vs. a GUI-only harness on the same 8 tasks and clock; real-time arcade games show the largest gap.",
-    "zh": "Claude Opus 5.5 在 Claude Code 与纯 GUI 框架下、相同 8 项任务与同一时钟下的对比；实时街机游戏的差距最为显著。"
+    "en": "Claude Opus 5.5 in Claude Code vs. a GUI-only harness on the same 8 tasks; real-time arcade games show the largest gap.",
+    "zh": "Claude Opus 5.5 在 Claude Code 与纯 GUI 框架下、相同 8 项任务下的对比；实时街机游戏的差距最为显著。"
    }
   },
   {

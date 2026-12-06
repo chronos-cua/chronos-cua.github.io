@@ -98,7 +98,7 @@
       '<div class="motiv">' + (a && a.lead ? '<p class="m1">' + esc(t(a.lead)) + "</p>" : "") + (q && q.lead ? '<p class="m2">' + esc(t(q.lead)) + "</p>" : "") + "</div>" +
       (function () { var b = linkBtns(true); return b ? '<div class="btns">' + b + "</div>" : ""; })() + "</div>" +
       '<div class="wall cover">' + tiles.join("") + "</div></div>" +
-      '<div class="clock" aria-hidden="true"><span class="lbl">' + esc(L("clock")) + '</span><span class="track"><span class="fill"></span><span class="head"></span></span><span class="tc" id="tc">00:00:00.00</span></div></section>';
+      '</section>';
   }
 
   /* ---------- suites (one tile per suite; suites and the 9 categories are separate dimensions) ---------- */
@@ -147,7 +147,7 @@
     var total = 0; tax().forEach(function (c) { total += c.n_tasks || (c.tasks || []).length; });
     var nAg = (S.D.leaderboard && S.D.leaderboard.rows || []).length;
     function st(v, k) { return '<div class="stat"><b>' + v + "</b><span>" + esc(L(k)) + "</span></div>"; }
-    return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="in stats rv">' + st(total || Object.keys((S.D.tasks && S.D.tasks.tasks) || {}).length, "stat_tasks") + st(tax().length || 9, "stat_cats") + st(nAg || 9, "stat_agents") + st(0, "stat_pauses") + "</div></div>";
+    return '<div class="sec" style="padding-top:0;padding-bottom:0"><div class="in stats rv">' + st(total || Object.keys((S.D.tasks && S.D.tasks.tasks) || {}).length, "stat_tasks") + st(tax().length || 9, "stat_cats") + st(nAg || 9, "stat_agents") + "</div></div>";
   }
   function overview() {
     var wb = sec("what_we_built");
@@ -519,19 +519,6 @@
   function closeLB() { var lb = $("#lightbox"); if (lb.hidden) return; lb.hidden = true; $(".lb-body", lb).innerHTML = ""; var f = S.lbFrom; S.lbFrom = null; if (f && f.focus && document.contains(f)) f.focus(); }
   function setLang(l) { S.lang = l; if (store) store.setItem("ldb-lang", l); render(); }
 
-  // ---------- signature clock: 60 s sweep, timecode since page open ----------
-  var t0 = performance.now();
-  function tick() {
-    var ms = performance.now() - t0, el = document.getElementById("tc");
-    if (el) {
-      var cs = Math.floor(ms / 10) % 100, s = Math.floor(ms / 1000), h = Math.floor(s / 3600), mi = Math.floor(s / 60) % 60;
-      el.textContent = [h, mi, s % 60].map(function (x) { return (x < 10 ? "0" : "") + x; }).join(":") + "." + (cs < 10 ? "0" : "") + cs;
-      var f = (ms % 60000) / 60000 * 100, hd = $(".clock .head"), fl = $(".clock .fill");
-      if (hd) hd.style.left = f + "%"; if (fl) fl.style.width = f + "%";
-    }
-    requestAnimationFrame(tick);
-  }
-
   function boot() {
     document.documentElement.lang = S.lang;
     $("#btn-lang").addEventListener("click", function () { setLang(S.lang === "zh" ? "en" : "zh"); });
@@ -554,7 +541,6 @@
       var h = location.hash && location.hash.indexOf("#/") !== 0 && document.getElementById(location.hash.slice(1));
       if (h) h.scrollIntoView();
       window.addEventListener("hashchange", function () { if (!S.sub && (location.hash || "").indexOf("#/") !== 0) return; closeLB(); route(); });
-      requestAnimationFrame(tick);
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();

@@ -15,8 +15,6 @@
       cursor: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 8.2-6.2 1.4 3.6 6.6-2.6 1.4-3.6-6.6L5 19z"/></svg>',
       code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>',
       net: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="6" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="12" r="2.2"/><path d="M7 7l10 4.2M7 17l10-4.2M5 8.2v7.6"/></svg>',
-      clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
-      nolat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12M9 8h6l-6 8h6"/></svg>',
       keys: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="15" height="12" rx="2"/><path d="M5 10h1M8 10h1M11 10h1M14 10h0M5 14h9"/><rect x="18.5" y="7" width="4" height="7" rx="2"/></svg>'
     };
 
@@ -61,7 +59,7 @@
           '<p class="own">' + f("own", { cpus: tz.cpus, mem: tz.mem_gib }) + "</p>" +
         "</div>" +
         '<div class="tz-io" aria-hidden="true"><div class="io in"><span>' + f("frames") + '</span><i></i></div><div class="io out"><span>' + f("inputs") + "</span><i></i></div></div>" +
-        '<div class="tz-b"><div class="tgs">' + games + '</div><div class="props"><span>' + ICON.clock + f("p_clock") + "</span><span>" + ICON.nolat + f("p_lat") + "</span><span>" + ICON.keys + f("p_input") + "</span></div></div>" +
+        '<div class="tz-b"><div class="tgs">' + games + "</div></div>" +
         '<div class="tz-c"><div class="mini">' + mini + '</div><div class="mini-ax"><span></span><span></span>' + axisTicks(T01) + '<span></span></div><p class="mcap">' + f("rel_over", { n: tz.tasks }) + "</p></div>" +
         '<div class="tz-d">' + strip + "</div>" +
       "</div>";
@@ -152,7 +150,7 @@
     /* ---------- framework diagram ---------- */
     function framework() {
       var p = FD.framework || { cpus: 4, mem_gib: 8, disk_gib: 20, screen_w: 1280, screen_h: 720, reflect_s: 300 };
-      var a = '<div class="fw rv"><p class="fwh">' + f("fw_a") + '</p><div class="fwa">' +
+      var a = '<div class="fw rv"><div class="fwa">' +
         '<div class="fw-l"><div class="fw-top"><div class="bx sm"><b>' + f("fw_endpoints") + "</b><span>" + f("fw_endpoints_s") + '</span></div><div class="bx sm"><b>' + f("fw_internet") + "</b><span>" + f("fw_internet_s") + "</span></div></div>" +
           '<div class="vlinks" aria-hidden="true"><i></i><i></i></div>' +
           '<div class="bx ct"><b>' + f("fw_container") + '</b><div class="pill s2p">' + f("fw_s2") + '</div><div class="pill s1p">' + f("fw_s1") + "</div><span>" + f("fw_persist") + '</span><span class="mono">' + f("fw_res", { cpus: p.cpus, mem: p.mem_gib, disk: p.disk_gib }) + "</span></div></div>" +
@@ -162,15 +160,7 @@
           '<div class="ar l dim"><span>' + f("fw_meta") + "</span><i></i></div></div>" +
         '<div class="fw-r bx"><b>' + f("fw_desk") + '</b><img loading="lazy" src="assets/thumbs/desktop.jpg" alt=""><span>' + f("fw_desk_1") + '</span><span class="mute">' + f("fw_desk_2") + "</span></div>" +
       "</div>";
-      var seg = function (cls, top, sub) { return '<div class="seg ' + cls + '"><b>' + top + "</b>" + (sub ? "<span>" + sub + "</span>" : "") + "</div>"; };
-      var b = '<p class="fwh">' + f("fw_b") + '</p><div class="fwb"><div class="tl">' +
-        seg("setup", f("fw_setup"), f("fw_setup_s")) + '<div class="start"><span>' + f("fw_start") + "</span></div>" +
-        seg("rnd", f("fw_round", { n: 1 }), f("fw_seed", { n: 1 })) + seg("rf", f("fw_reflect"), f("fw_reflect_s", { s: p.reflect_s })) +
-        seg("rnd", f("fw_round", { n: 2 }), f("fw_seed", { n: 2 })) + seg("rf", f("fw_reflect"), f("fw_reflect_s", { s: p.reflect_s })) +
-        seg("rnd", f("fw_round", { n: 3 }), f("fw_seed", { n: 3 })) + "</div>" +
-        '<div class="tln"><span class="br">' + f("fw_same") + '</span><span class="keep">' + f("fw_keep") + "</span></div>" +
-        '<p class="cmp">' + f("fw_cmp") + "</p></div></div>";
-      return a + b;
+      return a + "</div>";
     }
 
     /* ---------- paradigm diagram ---------- */
