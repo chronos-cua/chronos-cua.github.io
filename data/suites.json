@@ -290,8 +290,8 @@
   {
    "suite": "shop",
    "name": {
-    "en": "Online Shopping",
-    "zh": "网购"
+    "en": "Shopping Apps",
+    "zh": "购物应用"
    },
    "desc": {
     "en": "Online stores, ticket sales, auctions, refunds and returns, where stock, prices and replies change while the agent works.",
