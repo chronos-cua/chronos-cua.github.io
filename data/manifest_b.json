@@ -1,0 +1,196 @@
+{
+ "clips": [
+  {
+   "task": "refund-chat",
+   "category_hint": "desk",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent chats with a store supervisor to secure a $12.95 refund to the customer's card.",
+    "zh": "智能体在客服聊天中与主管交涉，争取把 12.95 美元退回到客户的卡上。"
+   }
+  },
+  {
+   "task": "spreadsheet-ops",
+   "category_hint": "desk",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent updates a stock spreadsheet while new order messages keep arriving in the side feed.",
+    "zh": "智能体在更新库存表格，同时侧栏不断涌入新的订单消息。"
+   }
+  },
+  {
+   "task": "travel-rebook",
+   "category_hint": "desk",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "After a flight cancellation, the agent reviews the new itinerary, seats, hotel and car for a family trip.",
+    "zh": "航班取消后，智能体核对一家人的新行程、座位、酒店和租车。"
+   }
+  },
+  {
+   "task": "mobile-shop",
+   "category_hint": "mobile",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "On a phone, the agent browses its shopping account page to check payments and gift-card balance.",
+    "zh": "智能体在手机上浏览购物账户页面，查看支付方式和礼品卡余额。"
+   }
+  },
+  {
+   "task": "mobile-2fa-signup",
+   "category_hint": "mobile",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent finishes a payment-app signup on a phone and reaches the \"You're all set\" screen after two-factor setup.",
+    "zh": "智能体在手机上完成支付应用注册和两步验证，进入“已全部设置好”页面。"
+   }
+  },
+  {
+   "task": "standup-meeting",
+   "category_hint": "live",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "In a live video standup, the agent follows a shared workstream table and takes meeting notes.",
+    "zh": "在实时视频站会中，智能体跟着共享的工作项表格并记录会议笔记。"
+   }
+  },
+  {
+   "task": "mock-interview",
+   "category_hint": "live",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent, acting as interviewer, reviews a candidate's shared resume during a live video interview.",
+    "zh": "智能体担任面试官，在实时视频面试中查看候选人共享的简历。"
+   }
+  },
+  {
+   "task": "live-coding-logq",
+   "category_hint": "live",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "In a live coding interview, the agent's log-query solution passes all three levels and the interviewer asks a follow-up.",
+    "zh": "在实时编程面试中，智能体的日志查询解法通过全部三级测试，面试官随即追问。"
+   }
+  },
+  {
+   "task": "trading-terminal",
+   "category_hint": "market",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent watches a live intraday price chart and order book on a trading terminal, ready to buy or sell.",
+    "zh": "智能体在交易终端上盯着实时分时走势和盘口，随时准备买卖。"
+   }
+  },
+  {
+   "task": "live-betting",
+   "category_hint": "market",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "As a live football match swings to 2-3, the agent buys \"Draw\" shares on an in-play betting market.",
+    "zh": "足球比赛实时打成 2 比 3 之际，智能体在滚球市场上买入“平局”份额。"
+   }
+  },
+  {
+   "task": "hb-reaction",
+   "category_hint": "reflex",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "In a reaction-time test, the agent waits on the red screen for it to turn green before clicking.",
+    "zh": "在反应时测试中，智能体盯着红屏，等它变绿再点击。"
+   }
+  },
+  {
+   "task": "trail-making-b",
+   "category_hint": "reflex",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent completes trail after trail in a Trail Making B test, clicking the targets in sequence.",
+    "zh": "智能体在连线测验 B 中一条接一条完成连线，按顺序点击目标。"
+   }
+  },
+  {
+   "task": "captcha-gauntlet",
+   "category_hint": "reflex",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent reads a distorted text CAPTCHA and types the characters before the timer runs out.",
+    "zh": "智能体辨认扭曲的文字验证码，并在倒计时结束前输入字符。"
+   }
+  },
+  {
+   "task": "ems-dispatch",
+   "category_hint": "ops",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "On an emergency dispatch console, the agent handles live calls and sends ambulances on the city map.",
+    "zh": "智能体在急救调度台上接听实时来电，并在城市地图上派出救护车。"
+   }
+  },
+  {
+   "task": "air-traffic",
+   "category_hint": "ops",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "The agent works a radar scope, clearing arriving aircraft for approach and managing departure strips.",
+    "zh": "智能体操作雷达屏，为进场航班发放进近许可并管理离场进程单。"
+   }
+  },
+  {
+   "task": "control-room",
+   "category_hint": "ops",
+   "mp4": null,
+   "poster": null,
+   "gif": null,
+   "seconds": 8,
+   "what_happens": {
+    "en": "With high-water alarms active, the agent starts a backup pump on a water lift-station control panel.",
+    "zh": "高液位报警响起时，智能体在泵站控制面板上启动备用水泵。"
+   }
+  }
+ ]
+}

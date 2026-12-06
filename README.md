@@ -1,0 +1,12 @@
+# ChronOS project site
+
+Static project page for *ChronOS: An Empirical Study of Interactive Sensorimotor Programming*.
+Live at https://chronos-cua.github.io. Code: https://github.com/chronos-cua/chronos-cua.
+Plain HTML, CSS and JS with no build step and no external requests; served as-is by GitHub Pages.
+
+- `index.html`, `css/site.css`, `js/site.js`: the page. `js/i18n.js` holds UI labels (English / Chinese).
+- `data/*.json`: page content, leaderboard and findings. After editing, run `python3 scripts/make_inline.py`
+  to refresh `data/inline.js` (used when the page is opened from disk).
+- `assets/`: figures, video clips with posters, and self-hosted fonts (SIL Open Font License, see `assets/fonts/`).
+
+Preview locally: `python3 -m http.server` in this folder, then open http://localhost:8000/.
