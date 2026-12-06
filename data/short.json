@@ -5,24 +5,24 @@
    "zh": "ChronOS：通过人机接口设备的实时编程"
   },
   "subtitle": {
-   "en": "Evaluating coding agents across 131 real-time tasks using only screen output and human-like inputs.",
-   "zh": "通过 131 项仅依赖屏幕画面与键鼠输入的实时任务，全面检验编程智能体的桌面操控能力。"
+   "en": "Evaluating coding agents on 131 tasks they can reach only through screen output and human-like inputs.",
+   "zh": "通过 131 项仅依赖屏幕画面与键鼠输入的任务，全面检验编程智能体的桌面操控能力。"
   },
   "one_liner": {
-   "en": "Coding agents write scripts to act in real time—outperforming humans where automation works, but trailing where scripts fall short.",
-   "zh": "编程智能体通过编写脚本来实时操控桌面：在适合脚本自动化的任务上超越人类，但在脚本难以奏效的场景中仍不及人类高手。"
+   "en": "Coding agents write scripts to operate the desktop, outperforming humans where automation works but trailing where scripts fall short.",
+   "zh": "编程智能体通过编写脚本来操控桌面：在适合脚本自动化的任务上超越人类，但在脚本难以奏效的场景中仍不及人类高手。"
   }
  },
  "sections": [
   {
    "id": "motivation",
    "title": {
-    "en": "Why Real Time?",
-    "zh": "为什么关注实时交互？"
+    "en": "Why human interface devices?",
+    "zh": "为什么是人机接口设备？"
    },
    "lead": {
-    "en": "Humans operate computers through sight, sound, mouse and keyboard, in a world that keeps moving while they think. ChronOS places coding agents in the same loop, behind the same human interface devices, to measure how far they are from fully replacing humans.",
-    "zh": "人类通过视觉、听觉、鼠标和键盘操作电脑，而世界在他们思考时也在不断变化。ChronOS 让编程智能体通过同样的人机接口进入这一闭环，衡量它们距离彻底取代人类还有多远。"
+    "en": "Humans operate computers through sight, sound, mouse and keyboard. ChronOS gives coding agents only these human interface devices and measures how they program their way through real-time tasks.",
+    "zh": "人类通过视觉、听觉、鼠标和键盘操作电脑。ChronOS 只给编程智能体这些人机接口设备，衡量它们如何通过编程完成实时任务。"
    },
    "findings": []
   },
@@ -45,8 +45,8 @@
     "zh": "评测基准概览：ChronOS"
    },
    "lead": {
-    "en": "131 live tasks across 19 suites evaluated under one unified protocol.",
-    "zh": "我们在统一的评测协议下构建了涵盖 19 个任务套件、共 131 项实时交互任务的评测基准。"
+    "en": "131 tasks across 19 suites, evaluated under one unified protocol.",
+    "zh": "我们在统一的评测协议下构建了涵盖 19 个任务套件、共 131 项任务的评测基准。"
    },
    "findings": []
   },
@@ -184,8 +184,8 @@
     "zh": "核心启示"
    },
    "lead": {
-    "en": "Evaluate the model and its harness together as one system against the real clock.",
-    "zh": "应当在真实流逝的时间下，将基础模型与外围框架作为完整系统进行联合评测。"
+    "en": "Evaluate the model and its harness together as one system.",
+    "zh": "应当将基础模型与外围框架作为完整系统进行联合评测。"
    },
    "findings": []
   }
@@ -231,8 +231,8 @@
     "zh": "多智能体协作与对抗"
    },
    "desc": {
-    "en": "Teaming up with a partner agent or dueling against an opponent in real time.",
-    "zh": "在实时环境中与另一个智能体组队配合，或展开直接的同台博弈与对抗。"
+    "en": "Teaming up with a partner agent or dueling against an opponent.",
+    "zh": "与另一个智能体组队配合，或展开直接的同台博弈与对抗。"
    }
   },
   {
@@ -286,8 +286,8 @@
     "zh": "机器人遥操作"
    },
    "desc": {
-    "en": "Remotely piloting simulated robots in real time with keyboard and mouse.",
-    "zh": "使用键盘和鼠标对仿真环境中的机器人进行实时的远程运动控制与操作。"
+    "en": "Remotely piloting simulated robots with keyboard and mouse.",
+    "zh": "使用键盘和鼠标对仿真环境中的机器人进行远程运动控制与操作。"
    }
   }
  ]

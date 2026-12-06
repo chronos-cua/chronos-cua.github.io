@@ -20,7 +20,7 @@
    "poster": null,
    "seconds": 8,
    "what_happens": {
-    "en": "The agent rotates and drops falling tetrominoes in real time to clear lines.",
+    "en": "The agent rotates and drops falling tetrominoes to clear lines.",
     "zh": "智能体实时旋转并落下方块，消除整行。"
    }
   },
@@ -152,7 +152,7 @@
    "poster": null,
    "seconds": 8,
    "what_happens": {
-    "en": "The agent clicks moving targets, then types distorted CAPTCHA text against the clock.",
+    "en": "The agent clicks moving targets, then types distorted CAPTCHA text.",
     "zh": "智能体限时点击移动目标，再输入扭曲的验证码字符。"
    }
   }
