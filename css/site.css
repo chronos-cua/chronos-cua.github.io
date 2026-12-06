@@ -74,21 +74,14 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--gx) 110px; overflow: hidden; isolation: isolate; }
-.wall { position: absolute; inset: -4% -4%; z-index: -2; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; transform: rotate(-4deg) scale(1.08); opacity: .9; filter: saturate(.95); }
-.wall .tile { aspect-ratio: 16/10; overflow: hidden; border-radius: 4px; background: var(--ink-3); }
-.wall .tile video, .wall .tile img { width: 100%; height: 100%; object-fit: cover; }
-.wall .col-drift { animation: drift 60s linear infinite alternate; }
-@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-3%); } }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(180deg, rgba(11, 12, 16, .8) 0%, rgba(11, 12, 16, .35) 9%, transparent 16%, transparent 82%, var(--ink) 100%); }
 /* intrinsically dark clips (U.hero_dark) get a mild lift */
-.wall .tile.lift video, .wall .tile.lift img { filter: brightness(1.45) contrast(1.08); }
+.wall .tile.lift video, .wall .tile.lift img { filter: brightness(1.5) contrast(1.08); }
 /* a scrim behind the title block only, instead of dimming the whole wall */
-.hero .in { width: 100%; position: relative; }
-.hero .in::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: calc(-1 * var(--gx)); top: -70px; bottom: -80px;
-  width: min(960px, calc(100% + var(--gx)));
-  background: radial-gradient(ellipse 72% 66% at 34% 50%, rgba(11, 12, 16, .88) 0%, rgba(11, 12, 16, .74) 52%, rgba(11, 12, 16, 0) 100%); }
-.hero .title, .hero .motiv { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .5); }
+.hero .in { position: relative; min-width: 0; }
+.hero .title { text-shadow: 0 2px 4px rgba(0, 0, 0, .7), 0 0 28px rgba(0, 0, 0, .65); }
+.hero .motiv { text-shadow: 0 1px 2px rgba(0, 0, 0, .7); background: rgba(11, 12, 16, .58); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  padding: 16px 20px 16px 22px; border-radius: 0 12px 12px 0; }
+.hero .motiv .m2 { color: #C9C4BA; }
 .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); margin: 0 0 22px; }
 .title { font-family: var(--display); font-weight: 340; font-size: clamp(44px, 7vw, 112px); line-height: .98; letter-spacing: -.035em; margin: 0 0 32px; max-width: 13ch; font-variation-settings: "opsz" 144, "SOFT" 60; }
 .title em { font-style: italic; font-weight: 300; color: var(--brass); }
@@ -113,14 +106,8 @@ html[lang="zh"] .title em { font-style: normal; font-weight: 700; }
 .clock .tc { color: var(--porcelain); font-variant-numeric: tabular-nums; min-width: 11ch; }
 .clock .lbl { text-transform: uppercase; letter-spacing: .16em; }
 html[lang="zh"] .clock .lbl { letter-spacing: .3em; }
-@media (max-width: 640px) { .clock .lbl { display: none; } .wall { grid-template-columns: repeat(3, 1fr); } }
-/* Phones: the hero text covers the wall's middle; move the desktop middle row into the bands that stay in view:
-   its strongest three (tiles 10-12) into row 2 above the title, tiles 7-9 into row 5 below the text. */
-@media (max-width: 640px) {
-  .wall .tile:nth-child(-n+3) { order: 1; } .wall .tile:nth-child(n+10):nth-child(-n+12) { order: 2; }
-  .wall .tile:nth-child(n+4):nth-child(-n+6) { order: 3; } .wall .tile:nth-child(n+13):nth-child(-n+15) { order: 4; }
-  .wall .tile:nth-child(n+7):nth-child(-n+9) { order: 5; } .wall .tile:nth-child(n+16) { order: 6; }
-}
+@media (max-width: 640px) { .clock .lbl { display: none; } }
+
 
 /* ---------- stats strip ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
@@ -629,3 +616,41 @@ table.lb tbody tr.hl td.ag { color: var(--brass); font-weight: 600; }
 .tzlb .lb-body video.native { max-height: 70vh; }
 .tz-d .ts img { aspect-ratio: auto; height: clamp(56px, 5.6vw, 84px); }
 #nav .brand, #nav .links a { text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 12px rgba(0, 0, 0, .6); }
+
+/* Hero: title column on the left, a flat front-facing grid of clips on the right (strongest first). */
+.hero-g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 3.5vw, 56px); align-items: center; width: 100%; }
+.hero .title { font-size: clamp(44px, 5.6vw, 104px); }
+.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.wall .tile { position: relative; display: block; padding: 0; border: 0; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 8px;
+  background: var(--ink-3); box-shadow: 0 0 0 1px var(--hair); transition: transform .2s, box-shadow .2s; }
+.wall .tile video, .wall .tile img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(1.12) contrast(1.05); }
+.wall .tile.lift video, .wall .tile.lift img { filter: brightness(1.5) contrast(1.08); }
+.wall .tile:hover, .wall .tile:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(200, 169, 107, .7), 0 8px 24px rgba(0, 0, 0, .4); outline: none; }
+.wall .tile .tl { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 8px 5px; display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+  font-size: 11.5px; line-height: 1.2; text-align: left; color: #F2EEE6; background: linear-gradient(180deg, transparent, rgba(0, 0, 0, .75)); text-shadow: 0 1px 2px rgba(0, 0, 0, .8); pointer-events: none; }
+.wall .tile .tl b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall .tile .tl i { font-style: normal; color: #CFC9BE; white-space: nowrap; font-size: 10.5px; }
+.hero .title, .hero .motiv { text-shadow: none; }
+.hero .motiv { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0 0 0 22px; border-radius: 0; }
+.hero .motiv .m2 { color: var(--mute); }
+@media (max-width: 1100px) { .hero-g { grid-template-columns: 1fr; } .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .hero .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } .hero .wall .tile:nth-child(n+9) { display: none; } }
+
+/* Video wall: every suite, dense mosaic */
+.vw .in { max-width: none; }
+.wall-all { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px; }
+.wall-all .tile { border-radius: 4px; }
+.wall-all .tile:hover, .wall-all .tile:focus-visible { transform: scale(1.06); z-index: 2; }
+@media (max-width: 640px) { .wall-all { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; } .wall-all .tile .tl i { display: none; } .wall-all .tile .tl { font-size: 10px; padding: 12px 5px 3px; } }
+/* suite lightbox: strip of the suite's tasks */
+.sstrip { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 14px auto 0; max-width: min(1280px, 100%); }
+.sstrip .ss { display: flex; flex-direction: column; gap: 3px; text-decoration: none; color: var(--porcelain); font-size: 12.5px; }
+.sstrip .ss img, .sstrip .ss .noimg { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; box-shadow: 0 0 0 1px var(--hair); }
+.sstrip .ss:hover img { box-shadow: 0 0 0 1px rgba(200, 169, 107, .8); }
+.sstrip .ssc { font-size: 11px; color: var(--mute); }
+/* task browser */
+.tpfilt { display: flex; align-items: center; gap: 14px; margin: 0 0 14px; }
+.tkc2 { font-size: 11px; color: var(--brass); margin-top: 2px; }
+.tpch .n { font-size: 12px; color: var(--mute); font-family: var(--mono); margin-left: 10px; }
+.tpch h2 { display: inline; }
+.sulb .lb-body video.native { max-height: 56vh; }

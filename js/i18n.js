@@ -180,11 +180,16 @@ window.LDB_UI = {
   var T = {
     tp_eb: { en: "Task browser", zh: "任务浏览" },
     tp_h: { en: "Every suite, every task", zh: "每个套件，每个任务" },
-    tp_sub: { en: "{n} tasks in {c} categories, grouped by suite as on the leaderboard. Open any task for its brief, interface, scoring and per-agent results.", zh: "共 {n} 个任务、{c} 个类别，按排行榜的类别与套件分组。点开任一任务，查看任务说明、交互接口、计分方式与各智能体成绩。" },
+    tp_sub: { en: "{n} tasks in {s} suites, grouped by suite (the environment a task runs in). The chip on each card is its category (the skill it tests, one of {c}); a suite can span several categories.", zh: "共 {n} 个任务、{s} 个套件，按套件（任务所在的环境）分组。卡片上的标签是任务的类别（考察的能力，共 {c} 类）；一个套件可以横跨多个类别。" },
     tp_browse: { en: "Browse all tasks by suite", zh: "按套件浏览全部任务" },
     tp_tasks_n: { en: "{n} tasks", zh: "{n} 个任务" },
     tp_task_1: { en: "1 task", zh: "1 个任务" },
     td_back: { en: "All tasks", zh: "全部任务" },
+    tp_showall: { en: "Show all tasks", zh: "显示全部任务" },
+    vw_eb: { en: "Video wall", zh: "视频墙" },
+    vw_h: { en: "Every suite at a glance", zh: "一览所有套件" },
+    vw_sub: { en: "{s} suites, {n} tasks. One clip per suite; click a tile for its tasks.", zh: "{s} 个套件、{n} 个任务。每个套件一段录像，点击查看其中的任务。" },
+    vw_suite_all: { en: "All tasks in this suite", zh: "查看该套件的全部任务" },
     td_suite: { en: "Suite", zh: "套件" },
     td_cat: { en: "Category", zh: "类别" },
     td_overview: { en: "Overview", zh: "任务概述" },
@@ -219,15 +224,20 @@ window.LDB_UI = {
   /* the task whose clip each teaser tile previews and opens */
   /* Hero and footer links. Leave a URL empty (or "#") to hide its button; the private code repo is never linked. */
   U.links = { paper: "", code: "", data: "" };
-  /* Hero video wall: 18 tiles, 6 per row on desktop (3 per row on phones). Indices 6-11 form the middle row on desktop
-     and the two middle rows on phones, the rows that stay in view, so they hold the most striking clips, strongest in
-     columns 3-5, which the title overlay leaves clear; text-heavy clips go to the cropped top/bottom rows and their far edges. */
-  U.hero_tiles = [
-    "calendar-assistant", "minecraft-build", "cs2-5v5-nuke", "dota2-vs-bots", "kline-trader", "captcha-gauntlet",
-    "doom-arena", "robot-drone-gates", "cs2-5v5-dust2", "cs2-dm", "dota2-last-hit", "minecraft-zombie-arena",
-    "spreadsheet-ops", "robot-table-soccer", "trading-terminal", "doom-deathmatch", "robot-foosball", "hb-typing"];
+  /* Suites, strongest first: the hero shows the first U.hero_suites, the video wall all of them (one tile per suite). */
+  U.suite_order = ["cs2", "dota2", "minecraft", "doom", "robot", "markets", "atari", "fighter", "arcade", "coop", "ddnet", "chess",
+    "sim", "psych", "desk", "voice", "stream", "dispatch", "phone", "shop", "captcha", "interview", "learn", "monitor", "ops", "assist", "office"];
+  U.hero_suites = 12;
+  /* the clip that represents each suite (bright and typical of the suite) */
+  U.suite_clip = { cs2: "cs2-dm", dota2: "dota2-last-hit", minecraft: "minecraft-zombie-arena", doom: "doom-arena", robot: "robot-foosball",
+    markets: "trading-terminal", atari: "atari-ms-pacman", fighter: "fighter-versus", arcade: "platformer", coop: "kitchen-coop", ddnet: "ddnet-hook-it",
+    chess: "chess-puzzles", sim: "air-traffic", psych: "hb-aim", desk: "live-betting", voice: "mock-interview", stream: "stream-live",
+    dispatch: "ems-dispatch", phone: "mobile-2fa-signup", shop: "shop-and-return", captcha: "captcha-gauntlet", interview: "iv-design",
+    learn: "control-room", monitor: "cctv-shift", ops: "oncall-incident", assist: "calendar-assistant", office: "spreadsheet-ops" };
+  /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
+  U.retired_tasks = [];
   /* hero tiles whose footage is intrinsically dark; they get a mild brightness lift (css: .wall .tile.lift) */
-  U.hero_dark = ["doom-arena", "doom-deathmatch", "dota2-last-hit", "dota2-vs-bots", "cs2-5v5-nuke", "minecraft-build"];
+  U.hero_dark = ["doom-arena", "dota2-last-hit"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
