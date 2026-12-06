@@ -217,6 +217,8 @@ window.LDB_UI = {
   };
   for (var k in T) U.t[k] = T[k];
   /* the task whose clip each teaser tile previews and opens */
+  /* Hero and footer links. Leave a URL empty (or "#") to hide its button; the private code repo is never linked. */
+  U.links = { paper: "", code: "", data: "" };
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
