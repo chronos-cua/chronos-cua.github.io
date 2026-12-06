@@ -16,7 +16,7 @@
   function asset(p) { return p ? "assets/" + String(p).replace(/^\.?\//, "") : ""; }
 
   // ---------- data ----------
-  var FILES = ["content", "short", "leaderboard", "findings_detail", "manifest", "manifest_b", "figures", "tasks", "task_media", "task_details"];
+  var FILES = ["content", "short", "leaderboard", "findings_detail", "manifest", "manifest_b", "figures", "tasks", "task_media", "task_details", "suites"];
   function getJSON(name) {
     if (location.protocol === "file:") return Promise.resolve(null);
     return fetch("data/" + name + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -92,7 +92,7 @@
     var name = mm ? mm[1] : "ChronOS", subtitle = mm ? mm[2] : full;
     var title = esc(name).replace(/OS$/, "<em>OS</em>");
     var a = sec("motivation"), q = sec("question");
-    var tiles = coverSuites().map(function (su) { return suiteTile(su, (U.cover_big || []).indexOf(su) >= 0); });
+    var tiles = coverSuites().map(function (su) { var e = SU(su); return suiteTile(su, !!(e && e.big)); });
     return '<section class="hero" id="top"><div class="hero-g">' +
       '<div class="in"><h1 class="title">' + title + '<span class="subt">' + esc(subtitle) + "</span></h1>" +
       '<div class="motiv">' + (a && a.lead ? '<p class="m1">' + esc(t(a.lead)) + "</p>" : "") + (q && q.lead ? '<p class="m2">' + esc(t(q.lead)) + "</p>" : "") + "</div>" +
@@ -102,15 +102,22 @@
   }
 
   /* ---------- suites (one tile per suite; suites and the 9 categories are separate dimensions) ---------- */
+  // data/suites.json is the single source for suites: order, names, cover clip, large tiles and membership.
+  function SUL() { return (S.D.suites && S.D.suites.suites) || []; }
+  function SU(su) { var l = SUL(); for (var i = 0; i < l.length; i++) if (l[i].suite === su) return l[i]; return null; }
+  function suiteOf(id) {
+    if (!S.suiteOf) { S.suiteOf = {}; SUL().forEach(function (e) { (e.tasks || []).forEach(function (x) { S.suiteOf[x] = e.suite; }); }); }
+    return S.suiteOf[id] || (((S.D.tasks && S.D.tasks.tasks) || {})[id] || {}).suite;
+  }
   function liveTasks() { var TD = (S.D.tasks && S.D.tasks.tasks) || {}, R = U.retired_tasks || []; return Object.keys(TD).filter(function (id) { return R.indexOf(id) < 0; }); }
-  function suiteTasks(su) { var TD = (S.D.tasks && S.D.tasks.tasks) || {}; return liveTasks().filter(function (id) { return TD[id].suite === su; }); }
+  function suiteTasks(su) { return liveTasks().filter(function (id) { return suiteOf(id) === su; }); }
   function suiteOrder() {
     var seen = {}, out = [];
-    liveTasks().forEach(function (id) { var su = S.D.tasks.tasks[id].suite; if (!seen[su]) { seen[su] = 1; out.push(su); } });
-    var pref = U.suite_order || [];
-    return out.sort(function (a, b) { var i = pref.indexOf(a), j = pref.indexOf(b); return (i < 0 ? 999 : i) - (j < 0 ? 999 : j); });
+    SUL().forEach(function (e) { if (suiteTasks(e.suite).length && !seen[e.suite]) { seen[e.suite] = 1; out.push(e.suite); } });
+    liveTasks().forEach(function (id) { var su = suiteOf(id); if (!seen[su]) { seen[su] = 1; out.push(su); } });
+    return out;
   }
-  function suiteClip(su) { var id = (U.suite_clip || {})[su]; var ids = suiteTasks(su); if (!id || ids.indexOf(id) < 0) id = ids[0]; return id; }
+  function suiteClip(su) { var e = SU(su), ids = suiteTasks(su), id = e && e.cover; if (!id || ids.indexOf(id) < 0) id = ids[0]; return id; }
   function nTasks(n) { return n === 1 ? L("tp_task_1") : fmt("tp_tasks_n", { n: n }); }
   function suiteTile(su, big) {
     var id = suiteClip(su), n = suiteTasks(su).length, nm = t(suiteInfo(su).name);
@@ -118,8 +125,8 @@
     return '<button type="button" class="tile' + (big ? " big" : "") + ((U.hero_dark || []).indexOf(id) >= 0 ? " lift" : "") + '" data-suite="' + esc(su) + '" aria-label="' + esc(nm + " · " + nTasks(n)) + '">' +
       vid(c) + '<span class="tl"><b>' + esc(nm) + "</b><i>" + esc(nTasks(n)) + "</i></span></button>";
   }
-  // the site cover: exactly one tile per suite that has a cover task in U.suite_clip, in U.suite_order
-  function coverSuites() { var have = suiteOrder(); return (U.suite_order || []).filter(function (su) { return (U.suite_clip || {})[su] && have.indexOf(su) >= 0; }); }
+  // the site cover: one tile per suite in data/suites.json, in its order
+  function coverSuites() { return suiteOrder().filter(function (su) { return !!SU(su); }); }
   function openSuite(su) {
     var id = suiteClip(su), ids = suiteTasks(su), si = suiteInfo(su), clip = (S.byTask && S.byTask[id]) || { mp4: "tasks/" + id + ".mp4", poster: "tasks/" + id + ".jpg" };
     var TD = S.D.tasks.tasks;
@@ -282,7 +289,7 @@
 
   /* ---------- task browser (#/tasks) and task pages (#/task/<id>) ---------- */
   function TDx() { return (S.D.task_details && S.D.task_details.tasks) || {}; }
-  function suiteInfo(s) { return ((S.D.task_details && S.D.task_details.suites) || {})[s] || { name: { en: s }, desc: null }; }
+  function suiteInfo(s) { var e = SU(s); if (e) return e; return ((S.D.task_details && S.D.task_details.suites) || {})[s] || { name: { en: s }, desc: null }; }
   function fmt(k, o) { var s = L(k); for (var x in o) s = s.replace("{" + x + "}", o[x]); return s; }
   function tagL(v) { var m = U.tag_labels || {}; return m[v] ? t(m[v]) : v; }
   function secs(s) { if (s == null) return "–"; s = +s; if (s % 60 === 0 && s >= 60) return (s / 60) + (S.lang === "zh" ? " 分钟" : " min"); return s + (S.lang === "zh" ? " 秒" : " s"); }
@@ -295,10 +302,10 @@
   function tasksPage(cat) {
     // one view, organised by suite; each card carries its category as a chip. #/tasks/<category> narrows the view to one category.
     var TD = S.D.tasks.tasks, ids = liveTasks().filter(function (x) { return !cat || TD[x].category === cat; });
-    var ss = suiteOrder().filter(function (su) { return ids.some(function (x) { return TD[x].suite === su; }); });
-    var jump = ss.map(function (su) { return '<a class="chip" href="#/tasks/' + su + '">' + esc(t(suiteInfo(su).name)) + '<span class="n">' + ids.filter(function (x) { return TD[x].suite === su; }).length + "</span></a>"; }).join("");
+    var ss = suiteOrder().filter(function (su) { return ids.some(function (x) { return suiteOf(x) === su; }); });
+    var jump = ss.map(function (su) { return '<a class="chip" href="#/tasks/' + su + '">' + esc(t(suiteInfo(su).name)) + '<span class="n">' + ids.filter(function (x) { return suiteOf(x) === su; }).length + "</span></a>"; }).join("");
     var body = ss.map(function (su) {
-      var si = suiteInfo(su), mine = ids.filter(function (x) { return TD[x].suite === su; });
+      var si = suiteInfo(su), mine = ids.filter(function (x) { return suiteOf(x) === su; });
       return '<section class="tpcat" id="s-' + su + '"><div class="tpch"><h2>' + esc(t(si.name)) + '</h2><span class="n">' + esc(nTasks(mine.length)) + "</span>" + (si.desc ? "<p>" + esc(t(si.desc)) + "</p>" : "") + "</div>" +
         '<div class="tks">' + mine.map(function (x) { return tkCard(x, catName(TD[x].category)); }).join("") + "</div></section>";
     }).join("");
@@ -310,9 +317,9 @@
   function taskPage(id) {
     var d = TDx()[id], r = ((S.D.tasks && S.D.tasks.tasks) || {})[id];
     if (!d || !r) return '<section class="sec tp"><div class="in"><p class="empty">' + esc(L("td_notfound")) + '</p><p><a class="lnk" href="#/tasks">← ' + esc(L("td_back")) + "</a></p></div></section>";
-    var ids = suiteTasks(r.suite);
+    var rsu = suiteOf(id), ids = suiteTasks(rsu);
     var i = ids.indexOf(id), prev = i > 0 ? ids[i - 1] : null, next = i < ids.length - 1 ? ids[i + 1] : null;
-    var si = suiteInfo(r.suite), clip = S.byTask && S.byTask[id], back = "#/tasks/" + r.suite;
+    var si = suiteInfo(rsu), clip = S.byTask && S.byTask[id], back = "#/tasks/" + rsu;
     var media = clip && clip.mp4 ? '<video class="tdv" controls autoplay muted loop playsinline' + (clip.poster ? ' poster="' + esc(asset(clip.poster)) + '"' : "") + ' src="' + esc(asset(clip.mp4)) + '"></video>' + recBy(clip)
       : '<img class="tdv" alt="" src="assets/thumbs/' + esc(r.category) + '.jpg">';
     function fact(k, v) { return v ? "<div><dt>" + esc(L(k)) + "</dt><dd>" + esc(v) + "</dd></div>" : ""; }
@@ -348,7 +355,7 @@
     m = h.match(/^#\/tasks(?:\/([\w-]+))?(?:\/([\w-]+))?/);
     if (m) {
       var a1 = m[1], a2 = m[2], anchor = null, TDs = (S.D.tasks && S.D.tasks.tasks) || {};
-      var isSuite = function (x) { return Object.keys(TDs).some(function (k) { return TDs[k].suite === x; }); };
+      var isSuite = function (x) { return suiteOrder().indexOf(x) >= 0; };
       var cat = null;
       if (a2 && isSuite(a2)) anchor = "s-" + a2;                                 // legacy #/tasks/<category>/<suite>
       else if (a1 && U.cat_order.indexOf(a1) >= 0) cat = a1;                     // #/tasks/<category>: that category only
