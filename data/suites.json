@@ -255,15 +255,16 @@
     "zh": "监控、值班与调度"
    },
    "desc": {
-    "en": "A CCTV wall, on-call incidents and emergency dispatch: live screens and calls to watch and act on.",
-    "zh": "监控墙、值班故障与紧急调度：需要盯守并随时处置的实时画面与来电。"
+    "en": "A CCTV wall, on-call incidents, emergency dispatch and a courier app: live screens and calls to watch and act on.",
+    "zh": "监控墙、值班故障、紧急调度与骑手应用：需要盯守并随时处置的实时画面与来电。"
    },
    "cover": "cctv-shift",
    "big": false,
    "tasks": [
     "ems-dispatch",
     "cctv-shift",
-    "oncall-incident"
+    "oncall-incident",
+    "courier-app"
    ]
   },
   {
@@ -289,12 +290,12 @@
   {
    "suite": "shop",
    "name": {
-    "en": "Shopping & Online Errands",
-    "zh": "购物与网上事务"
+    "en": "Online Shopping",
+    "zh": "网购"
    },
    "desc": {
-    "en": "Online stores, ticket sales, refunds, mail, paperwork and a delivery app, where stock, prices and replies change while the agent works.",
-    "zh": "网店购物、抢票、退款、邮件、文书与外卖配送：智能体操作期间，库存、价格与回复都在变化。"
+    "en": "Online stores, ticket sales, auctions, refunds and returns, where stock, prices and replies change while the agent works.",
+    "zh": "网店购物、抢票、拍卖、退款与退货：智能体操作期间，库存、价格与回复都在变化。"
    },
    "cover": "ticket-onsale",
    "big": false,
@@ -308,7 +309,6 @@
     "price-negotiation",
     "refund-chat",
     "spreadsheet-ops",
-    "courier-app",
     "mobile-2fa-signup",
     "auction-house",
     "mobile-shop",
