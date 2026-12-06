@@ -1,6 +1,6 @@
 # ChronOS project site
 
-Static project page for *ChronOS: An Empirical Study of Interactive Sensorimotor Programming*.
+Static project page for *ChronOS: Real-Time Programming Through Human Interface Devices*.
 Live at https://chronos-cua.github.io.
 Plain HTML, CSS and JS with no build step and no external requests; served as-is by GitHub Pages.
 
