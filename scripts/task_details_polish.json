@@ -1,128 +1,38 @@
 {
  "_suites": {
-  "arcade": {
+  "fps": {
    "name": {
-    "en": "Arcade",
-    "zh": "街机"
+    "en": "FPS",
+    "zh": "第一人称射击"
    },
    "desc": {
-    "en": "Original browser-style arcade games and drills rebuilt for the benchmark, each with its own clock and scoring.",
-    "zh": "为本基准重新实现的经典街机小游戏与操作练习，各有独立的计时与计分。"
+    "en": "First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.",
+    "zh": "第一人称射击：Counter-Strike 2 的对局与死斗，以及 Doom 的竞技场、合作与防守。"
    }
   },
-  "assist": {
+  "strategy": {
    "name": {
-    "en": "Assistant",
-    "zh": "助理"
+    "en": "Strategy",
+    "zh": "策略"
    },
    "desc": {
-    "en": "Personal-assistant chores done for someone else while new requests and messages keep arriving.",
-    "zh": "替他人处理事务的个人助理工作，新的请求和消息会不断涌入。"
+    "en": "Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.",
+    "zh": "与人机对战的即时战略类 MOBA 游戏 Dota 2：对线补刀、野区节奏与完整对局。"
    }
   },
-  "atari": {
+  "sandbox": {
    "name": {
-    "en": "Atari",
-    "zh": "Atari"
+    "en": "Sandbox",
+    "zh": "沙盒"
    },
    "desc": {
-    "en": "Classic Atari 2600 games running in an emulator on the wall clock, played from the screen.",
-    "zh": "在模拟器中按真实时钟运行的经典 Atari 2600 游戏，只能看着屏幕来玩。"
-   }
-  },
-  "captcha": {
-   "name": {
-    "en": "CAPTCHA",
-    "zh": "验证码"
-   },
-   "desc": {
-    "en": "Human-verification challenges that must be solved quickly while a session keeps running.",
-    "zh": "需要在会话持续进行时迅速完成的人机验证挑战。"
-   }
-  },
-  "chess": {
-   "name": {
-    "en": "Chess",
-    "zh": "国际象棋"
-   },
-   "desc": {
-    "en": "Chess tactics played against the clock on a live board.",
-    "zh": "在实时棋盘上与时间赛跑的国际象棋战术题。"
-   }
-  },
-  "coop": {
-   "name": {
-    "en": "Co-op kitchen",
-    "zh": "合作厨房"
-   },
-   "desc": {
-    "en": "A shared kitchen where two players must split the work and keep orders flowing.",
-    "zh": "两名玩家共用一间厨房，必须分工协作、持续出餐。"
-   }
-  },
-  "cs2": {
-   "name": {
-    "en": "Counter-Strike 2",
-    "zh": "反恐精英 2"
-   },
-   "desc": {
-    "en": "Valve's tactical shooter on its competitive maps, against bots, in team matches and free-for-all deathmatch.",
-    "zh": "Valve 的战术射击游戏，在竞技地图上与机器人进行团队对抗或个人死斗。"
-   }
-  },
-  "ddnet": {
-   "name": {
-    "en": "DDNet",
-    "zh": "DDNet"
-   },
-   "desc": {
-    "en": "Precision movement maps in the open-source DDraceNetwork platformer, with hooks and momentum.",
-    "zh": "开源平台游戏 DDraceNetwork 中的精准移动关卡，依靠钩索与惯性前进。"
-   }
-  },
-  "desk": {
-   "name": {
-    "en": "Service desk",
-    "zh": "服务台"
-   },
-   "desc": {
-    "en": "Customer-side and front-desk work against live counterparts: chats, calls, mail and time-limited offers.",
-    "zh": "面对实时对手的客服与前台工作：在线聊天、电话、邮件与限时优惠。"
-   }
-  },
-  "dispatch": {
-   "name": {
-    "en": "Dispatch",
-    "zh": "调度"
-   },
-   "desc": {
-    "en": "Emergency dispatch: calls come in, units move, and every second of delay matters.",
-    "zh": "紧急调度：来电不断，车辆在移动，每一秒延误都有代价。"
-   }
-  },
-  "doom": {
-   "name": {
-    "en": "Doom",
-    "zh": "毁灭战士"
-   },
-   "desc": {
-    "en": "First-person shooting in classic Doom levels, solo, cooperative and head-to-head.",
-    "zh": "经典《毁灭战士》关卡中的第一人称射击，包括单人、合作与对战。"
-   }
-  },
-  "dota2": {
-   "name": {
-    "en": "Dota 2",
-    "zh": "Dota 2"
-   },
-   "desc": {
-    "en": "Valve's MOBA: lane mechanics, jungle timing and full matches against bots.",
-    "zh": "Valve 的 MOBA 游戏：对线操作、野区时机，以及与机器人的完整对局。"
+    "en": "Minecraft: building, crafting, gathering and surviving, alone or with a partner.",
+    "zh": "Minecraft：建造、合成、采集与生存，单人或与搭档协作。"
    }
   },
   "fighter": {
    "name": {
-    "en": "Fighting game",
+    "en": "Fighting Games",
     "zh": "格斗游戏"
    },
    "desc": {
@@ -130,99 +40,59 @@
     "zh": "逐帧读取输入的 2D 格斗游戏：连招挑战、对战电脑与智能体对决。"
    }
   },
-  "interview": {
+  "platformer": {
    "name": {
-    "en": "Live interviews",
-    "zh": "实时面试"
+    "en": "Platformers",
+    "zh": "平台跳跃"
    },
    "desc": {
-    "en": "Technical interviews in a live coding pad, with another agent as the interviewer watching and talking.",
-    "zh": "在在线编程板上进行的技术面试，由另一个智能体担任面试官，实时观看并交流。"
+    "en": "Running, jumping and grappling through levels, from a side-scroller to DDNet maps.",
+    "zh": "在关卡中奔跑、跳跃与钩索摆荡，从横版闯关到 DDNet 地图。"
    }
   },
-  "learn": {
+  "puzzle": {
    "name": {
-    "en": "Learn on the job",
-    "zh": "边学边做"
+    "en": "Puzzle Games",
+    "zh": "益智游戏"
    },
    "desc": {
-    "en": "Unfamiliar systems that must be learned from their own documentation while they are already running.",
-    "zh": "陌生的系统已在运行，必须一边阅读其文档一边上手操作。"
+    "en": "Falling blocks, brick walls, minefields and chess puzzles solved against the clock.",
+    "zh": "限时完成的方块消除、打砖块、扫雷与国际象棋谜题。"
    }
   },
-  "markets": {
+  "arcade": {
    "name": {
-    "en": "Markets",
-    "zh": "市场"
+    "en": "Arcade Action",
+    "zh": "街机动作"
    },
    "desc": {
-    "en": "Trading, execution and market-watch desks on moving prices and live events.",
-    "zh": "面对实时价格与赛事的交易、执行与盯盘工作台。"
+    "en": "Fast arcade games and drills: bullets, snakes, mazes, rhythm lanes and targets.",
+    "zh": "节奏飞快的街机游戏与练习：弹幕、贪吃蛇、迷宫、节奏轨道与打靶。"
    }
   },
-  "minecraft": {
+  "sim": {
    "name": {
-    "en": "Minecraft",
-    "zh": "我的世界"
+    "en": "Simulation",
+    "zh": "模拟经营"
    },
    "desc": {
-    "en": "Gathering, crafting, building and fighting in Minecraft, alone or with a partner.",
-    "zh": "在《我的世界》中采集、合成、建造与战斗，单人或与伙伴合作。"
+    "en": "A shared kitchen run with a partner and an air-traffic radar to keep moving safely.",
+    "zh": "与搭档共同经营的厨房，以及需要保持安全运转的空中交通雷达。"
    }
   },
-  "monitor": {
+  "atari": {
    "name": {
-    "en": "Monitoring",
-    "zh": "监控"
+    "en": "Atari 2600",
+    "zh": "Atari 2600"
    },
    "desc": {
-    "en": "Watching live feeds and reacting to events as they happen.",
-    "zh": "盯看实时画面，并在事件发生时及时响应。"
-   }
-  },
-  "office": {
-   "name": {
-    "en": "Office",
-    "zh": "办公"
-   },
-   "desc": {
-    "en": "Office software work under a stream of incoming requests.",
-    "zh": "在源源不断的请求下使用办公软件完成工作。"
-   }
-  },
-  "ops": {
-   "name": {
-    "en": "Operations",
-    "zh": "运维"
-   },
-   "desc": {
-    "en": "On-call operations: alerts, dashboards and a system that keeps degrading until it is fixed.",
-    "zh": "值班运维：告警、仪表盘，以及在修好之前会持续恶化的系统。"
-   }
-  },
-  "phone": {
-   "name": {
-    "en": "Phone",
-    "zh": "手机"
-   },
-   "desc": {
-    "en": "Tasks on an emulated smartphone screen, driven by touch.",
-    "zh": "在模拟手机屏幕上通过触控完成的任务。"
-   }
-  },
-  "psych": {
-   "name": {
-    "en": "Cognitive tests",
-    "zh": "认知测试"
-   },
-   "desc": {
-    "en": "Standard reaction, memory and attention tests, timed exactly as they are for people.",
-    "zh": "标准的反应、记忆与注意力测试，计时方式与人类受试者完全相同。"
+    "en": "Classic Atari 2600 games running in an emulator on the wall clock, played from the screen.",
+    "zh": "在模拟器中按真实时钟运行的经典 Atari 2600 游戏，只能看着屏幕来玩。"
    }
   },
   "robot": {
    "name": {
-    "en": "Robot teleoperation",
+    "en": "Robot Teleoperation",
     "zh": "机器人遥操作"
    },
    "desc": {
@@ -230,44 +100,94 @@
     "zh": "通过遥操作界面实时驾驶仿真机器人：足式机器人、无人机、机械臂与桌上游戏。"
    }
   },
+  "markets": {
+   "name": {
+    "en": "Intraday Trading & Betting",
+    "zh": "超短线交易与下注"
+   },
+   "desc": {
+    "en": "Trading, execution and betting desks on replayed intraday prices and live matches.",
+    "zh": "在回放的日内行情与实时比赛上进行交易、执行与下注。"
+   }
+  },
   "shop": {
    "name": {
-    "en": "Shopping",
-    "zh": "购物"
+    "en": "Shopping, Errands & Delivery",
+    "zh": "购物、网上事务与外卖"
    },
    "desc": {
-    "en": "Online stores, ticket sales, auctions and rebooking, where stock and prices change while the agent works.",
-    "zh": "网店、抢票、拍卖与改签：在智能体操作的同时，库存与价格都在变化。"
+    "en": "Online stores, ticket sales, refunds, mail, paperwork and a delivery app, where stock, prices and replies change while the agent works.",
+    "zh": "网店购物、抢票、退款、邮件、文书与外卖配送：智能体操作期间，库存、价格与回复都在变化。"
    }
   },
-  "sim": {
+  "calls": {
    "name": {
-    "en": "Simulation",
-    "zh": "模拟"
+    "en": "Phone Calls",
+    "zh": "电话沟通"
    },
    "desc": {
-    "en": "Control-room simulations that run continuously and punish late decisions.",
-    "zh": "持续运行的控制室模拟，延迟决策会受到惩罚。"
+    "en": "Live phone calls heard through audio and answered by voice: bookings, disputes and emergency dispatch.",
+    "zh": "通过音频收听、用语音应答的实时电话：预约、申诉与紧急调度。"
    }
   },
-  "stream": {
+  "interview": {
    "name": {
-    "en": "Live streaming",
-    "zh": "直播"
+    "en": "Interview",
+    "zh": "面试"
    },
    "desc": {
-    "en": "Hosting a live stream with an audience that reacts in real time.",
-    "zh": "主持一场观众实时互动的直播。"
+    "en": "Live interviews by voice or in a coding pad, with an interviewer who watches, listens and follows up.",
+    "zh": "通过语音或在线编程板进行的实时面试，面试官会观看、倾听并追问。"
    }
   },
-  "voice": {
+  "meetings": {
    "name": {
-    "en": "Voice calls",
-    "zh": "语音通话"
+    "en": "Meetings, Chat & Streaming",
+    "zh": "会议、群聊与直播"
    },
    "desc": {
-    "en": "Spoken conversations heard through audio and answered by voice, on a live call.",
-    "zh": "在实时通话中通过音频收听并用语音回应的对话。"
+    "en": "A live stand-up, a busy group chat and a live stream with an audience that reacts in real time.",
+    "zh": "实时站会、热闹的群聊，以及观众实时互动的直播。"
+   }
+  },
+  "learn": {
+   "name": {
+    "en": "Learning from Video",
+    "zh": "看视频学习"
+   },
+   "desc": {
+    "en": "Unfamiliar games and systems taught by a narrated video, then played or operated for real.",
+    "zh": "先通过带解说的视频学习陌生的游戏或系统，再上手实战。"
+   }
+  },
+  "ops": {
+   "name": {
+    "en": "Operations & Monitoring",
+    "zh": "运维与监控"
+   },
+   "desc": {
+    "en": "On-call incidents and a CCTV wall: live screens to watch and act on.",
+    "zh": "值班故障与监控墙：需要盯守并随时处置的实时画面。"
+   }
+  },
+  "psych": {
+   "name": {
+    "en": "Human Benchmark",
+    "zh": "Human Benchmark"
+   },
+   "desc": {
+    "en": "Standard reaction, memory, attention and typing tests, on a desktop or a phone, timed as they are for people.",
+    "zh": "在电脑或手机上进行的标准反应、记忆、注意力与打字测试，计时方式与人类受试者相同。"
+   }
+  },
+  "captcha": {
+   "name": {
+    "en": "CAPTCHA Solving",
+    "zh": "验证码"
+   },
+   "desc": {
+    "en": "Human-verification challenges that must be solved quickly while a session keeps running.",
+    "zh": "需要在会话持续进行时迅速完成的人机验证挑战。"
    }
   }
  },
