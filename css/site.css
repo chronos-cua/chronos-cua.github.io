@@ -109,6 +109,13 @@ html[lang="zh"] .title em { font-style: normal; font-weight: 700; }
 .clock .lbl { text-transform: uppercase; letter-spacing: .16em; }
 html[lang="zh"] .clock .lbl { letter-spacing: .3em; }
 @media (max-width: 640px) { .clock .lbl { display: none; } .wall { grid-template-columns: repeat(3, 1fr); } }
+/* Phones: the hero text covers the wall's middle; move the desktop middle row into the bands that stay in view:
+   its strongest three (tiles 10-12) into row 2 above the title, tiles 7-9 into row 5 below the text. */
+@media (max-width: 640px) {
+  .wall .tile:nth-child(-n+3) { order: 1; } .wall .tile:nth-child(n+10):nth-child(-n+12) { order: 2; }
+  .wall .tile:nth-child(n+4):nth-child(-n+6) { order: 3; } .wall .tile:nth-child(n+13):nth-child(-n+15) { order: 4; }
+  .wall .tile:nth-child(n+7):nth-child(-n+9) { order: 5; } .wall .tile:nth-child(n+16) { order: 6; }
+}
 
 /* ---------- stats strip ---------- */
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }

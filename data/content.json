@@ -9,8 +9,8 @@
    "zh": "面向编程智能体的实时计算机操作基准：涵盖 131 项任务，完全通过人类的屏幕与输入设备交互"
   },
   "one_liner": {
-   "en": "Put a coding agent in front of a desktop that never waits: it writes its own bots to keep pace, outperforms humans wherever a script suffices, and still trails skilled humans where scripting falls short.",
-   "zh": "把编程智能体放到一个从不等待的桌面前：它会自己写脚本跟上节奏，在脚本能胜任的地方超越人类，但在脚本鞭长莫及之处仍远不及人类高手。"
+   "en": "Put a coding agent in front of a live desktop whose screen changes while the model is still thinking: it writes its own bots to keep pace, outperforms humans wherever a script suffices, and still trails skilled humans where scripting falls short.",
+   "zh": "把编程智能体放到一个在模型思考时画面仍在变化的桌面前：它会自己写脚本跟上节奏，在脚本能胜任的地方超越人类，但在脚本鞭长莫及之处仍远不及人类高手。"
   }
  },
  "sections": [
@@ -21,8 +21,8 @@
     "zh": "为什么聚焦“实时”交互？"
    },
    "lead": {
-    "en": "Computer-use agents are shifting from turn-based tasks—where the screen waits—to real-time tasks, where the world keeps moving while the agent thinks.",
-    "zh": "计算机操作智能体正从“回合制”迈向“实时交互”：过去屏幕会停下来等待操作，如今智能体思考的每一秒，屏幕里的世界都在继续运转。"
+    "en": "Computer-use agents are shifting from turn-based tasks, where the screen holds still until the next action, to real-time tasks, where new events arrive while the agent is still thinking.",
+    "zh": "计算机操作智能体正从“回合制”迈向“实时交互”：过去屏幕会定格到下一步操作为止，如今智能体还在思考，新的事件就已经发生。"
    },
    "bullets": [
     {
@@ -92,8 +92,8 @@
      "zh": "智能体只能看到和听到人类所接收的信息（1280x720 的桌面画面及系统音频），且只能通过键盘、鼠标、触屏或语音进行操作。"
     },
     {
-     "en": "Everything runs on the wall clock: nothing pauses, and model or network latency is never compensated.",
-     "zh": "全程按真实物理时钟推进：环境绝不暂停，模型推理与网络延迟也完全不做补偿。"
+     "en": "Everything runs on the wall clock: the environment advances during inference, and model or network latency is never compensated.",
+     "zh": "全程按真实物理时钟推进：模型推理期间环境照常运行，推理与网络延迟也完全不做补偿。"
     },
     {
      "en": "Each task runs for three rounds (two for interviews), each with a new seed shared by all agents. Round 1 is played cold; before each subsequent round comes a reflection phase of up to 300 s, with all files and programs persisting.",
@@ -370,8 +370,8 @@
      "zh": "编程智能体不只是一个逐步策略：给它一个工作区，它就会像工程师一样为自己打造高速控制器。"
     },
     {
-     "en": "Benchmarks that pause the world or force one action per call measure something fundamentally different from what users actually run.",
-     "zh": "那些暂停环境或强制每次调用只执行一步动作的基准，测量的内容与用户实际运行的系统并不相同。"
+     "en": "Benchmarks that freeze the environment during inference or force one action per call measure something fundamentally different from what users actually run.",
+     "zh": "那些在推理期间冻结环境、或强制每次调用只执行一步动作的基准，测量的内容与用户实际运行的系统并不相同。"
     },
     {
      "en": "Beating humans on reaction tests says little; where judgment and skill can't be scripted, agents remain well below skilled people.",
