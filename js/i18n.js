@@ -59,7 +59,7 @@ window.LDB_UI = {
     copy: { en: "Copy", zh: "复制" },
     copied: { en: "Copied", zh: "已复制" },
     close: { en: "Close", zh: "关闭" },
-    footer: { en: "ChronOS: an empirical study of interactive sensorimotor programming.", zh: "ChronOS：交互式感知运动编程的实证研究。" },
+    footer: { en: "ChronOS: real-time programming through human interface devices.", zh: "ChronOS：通过人机接口设备的实时编程。" },
     top: { en: "Back to top", zh: "回到顶部" }
   },
   method: [
@@ -172,7 +172,7 @@ window.LDB_UI = {
     "claude_code-glm_5_3_flash-max": "#5FCB9C", "claude_code-deepseek_v4_1_flash-max": "#C99A5B",
     "claude_code-qwen3_8_flash_next-max": "#E6CB5C", "claude_code-muse_spark_1_3-max": "#AE91EE"
   },
-  bibtex: "@article{chronos2026,\n  title   = {ChronOS: An Empirical Study of Interactive Sensorimotor Programming},\n  author  = {Anonymous},\n  journal = {arXiv preprint},\n  year    = {2026}\n}"
+  bibtex: "@article{chronos2026,\n  title   = {ChronOS: Real-Time Programming Through Human Interface Devices},\n  author  = {Anonymous},\n  journal = {arXiv preprint},\n  year    = {2026}\n}"
 };
 
 /* task browser (#/tasks) and per-task pages (#/task/<id>) */

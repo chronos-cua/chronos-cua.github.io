@@ -87,7 +87,7 @@
   // ---------- sections ----------
   function hero() {
     var m = (S.D.content && S.D.content.meta) || {};
-    var full = t(m.title) || "ChronOS: An Empirical Study of Interactive Sensorimotor Programming";
+    var full = t(m.title) || "ChronOS: Real-Time Programming Through Human Interface Devices";
     var mm = full.match(/^\s*([^:：]+)\s*[:：]\s*(.+)$/);
     var name = mm ? mm[1] : "ChronOS", subtitle = mm ? mm[2] : full;
     var title = esc(name).replace(/OS$/, "<em>OS</em>");

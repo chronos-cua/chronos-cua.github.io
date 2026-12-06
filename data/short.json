@@ -1,8 +1,8 @@
 {
  "meta": {
   "title": {
-   "en": "ChronOS: An Empirical Study of Interactive Sensorimotor Programming",
-   "zh": "ChronOS：交互式感知运动编程的实证研究"
+   "en": "ChronOS: Real-Time Programming Through Human Interface Devices",
+   "zh": "ChronOS：通过人机接口设备的实时编程"
   },
   "subtitle": {
    "en": "Evaluating coding agents across 131 real-time tasks using only screen output and human-like inputs.",
