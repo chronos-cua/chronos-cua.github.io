@@ -72,6 +72,18 @@
     data: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1C4.1 1 1.5 2.3 1.5 3.75v8.5C1.5 13.7 4.1 15 8 15s6.5-1.3 6.5-2.75v-8.5C14.5 2.3 11.9 1 8 1Zm0 1.5c3.1 0 5 .95 5 1.25S11.1 5 8 5 3 4.05 3 3.75 4.9 2.5 8 2.5ZM3 5.6C4.2 6.2 6 6.5 8 6.5s3.8-.3 5-.9V8c0 .3-1.9 1.25-5 1.25S3 8.3 3 8V5.6Zm0 4.25c1.2.6 3 .9 5 .9s3.8-.3 5-.9v2.4c0 .3-1.9 1.25-5 1.25S3 12.55 3 12.25v-2.4Z"/></svg>'
   };
 
+  // Paper / Code / Data links come from U.links (js/i18n.js); a link is shown only once it has a real public target.
+  var PRIVATE_LINK = /^https?:\/\/github\.com\/chronos-cua\/chronos-cua\/?$/i;
+  function linkOK(u) { return !!u && u !== "#" && !PRIVATE_LINK.test(u); }
+  function linkBtns(hero) {
+    var L0 = U.links || {}, out = "";
+    [["paper", "btn primary"], ["code", "btn"], ["data", "btn"]].forEach(function (x) {
+      var u = L0[x[0]]; if (!linkOK(u)) return;
+      out += "<a" + (hero ? ' class="' + x[1] + '"' : "") + ' href="' + esc(u) + '" rel="noopener">' + (hero ? IC[x[0]] : "") + esc(L(x[0])) + "</a>";
+    });
+    return out;
+  }
+
   // ---------- sections ----------
   function hero() {
     var m = (S.D.content && S.D.content.meta) || {};
@@ -85,7 +97,7 @@
     return '<section class="hero" id="top"><div class="wall" aria-hidden="true">' + tiles.join("") + "</div>" +
       '<div class="in"><h1 class="title">' + title + '<span class="subt">' + esc(subtitle) + "</span></h1>" +
       '<div class="motiv">' + (a && a.lead ? '<p class="m1">' + esc(t(a.lead)) + "</p>" : "") + (q && q.lead ? '<p class="m2">' + esc(t(q.lead)) + "</p>" : "") + "</div>" +
-      '<div class="btns"><a class="btn primary" href="#">' + IC.paper + esc(L("paper")) + '</a><a class="btn" href="https://github.com/chronos-cua/chronos-cua" rel="noopener">' + IC.code + esc(L("code")) + '</a><a class="btn" href="#">' + IC.data + esc(L("data")) + "</a></div></div>" +
+      (function () { var b = linkBtns(true); return b ? '<div class="btns">' + b + "</div>" : ""; })() + "</div>" +
       '<div class="clock" aria-hidden="true"><span class="lbl">' + esc(L("clock")) + '</span><span class="track"><span class="fill"></span><span class="head"></span></span><span class="tc" id="tc">00:00:00.00</span></div></section>';
   }
   function stats() {
@@ -229,7 +241,7 @@
   function cite() {
     return '<section class="sec" id="cite"><div class="in">' + sechead(L("eb_cite"), "BibTeX", "") +
       '<div class="bib rv"><pre id="bibtext">' + esc(U.bibtex) + '</pre><button class="copy" id="copy" type="button">' + esc(L("copy")) + "</button></div></div></section>" +
-      '<footer><div class="in"><span>' + esc(L("footer")) + '</span><nav><a href="#">' + esc(L("paper")) + '</a><a href="https://github.com/chronos-cua/chronos-cua" rel="noopener">' + esc(L("code")) + '</a><a href="#">' + esc(L("data")) + '</a><a href="#top">' + esc(L("top")) + " ↑</a></nav></div></footer>";
+      '<footer><div class="in"><span>' + esc(L("footer")) + '</span><nav>' + linkBtns(false) + '<a href="#top">' + esc(L("top")) + " ↑</a></nav></div></footer>";
   }
 
   /* ---------- task browser (#/tasks) and task pages (#/task/<id>) ---------- */
