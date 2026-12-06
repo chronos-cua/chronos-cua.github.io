@@ -48,8 +48,8 @@
   }
  ],
  "teaser": {
-  "tasks": 114,
-  "families": 103,
+  "tasks": 92,
+  "families": 88,
   "cpus": 4,
   "mem_gib": 8,
   "games": [
@@ -122,137 +122,137 @@
    "groups": [
     {
      "group": "motor",
-     "tasks": 41,
+     "tasks": 35,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.855,
-      "codex-gpt6_1_sol-max": 0.75,
-      "claude_code-opus_5_5-max": 0.711,
-      "claude_code-sonnet_5_5-max": 0.521,
-      "claude_code-glm_5_3_flash-max": 0.304,
-      "codex-gpt6_luna-max": 0.374,
-      "claude_code-deepseek_v4_1_flash-max": 0.362,
-      "claude_code-qwen3_8_flash_next-max": 0.299,
-      "claude_code-muse_spark_1_3-max": 0.327
+      "claude_code-deepseek_v4_1_flash-max": 0.353,
+      "claude_code-glm_5_3_flash-max": 0.296,
+      "claude_code-muse_spark_1_3-max": 0.336,
+      "claude_code-opus_5_5-max": 0.715,
+      "claude_code-qwen3_8_flash_next-max": 0.292,
+      "claude_code-sonnet_5_5-max": 0.508,
+      "codex-gpt6_1_sol-max": 0.765,
+      "codex-gpt6_2_sol-max": 0.861,
+      "codex-gpt6_luna-max": 0.377
      }
     },
     {
      "group": "planning",
-     "tasks": 14,
+     "tasks": 13,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.848,
+      "claude_code-deepseek_v4_1_flash-max": 0.288,
+      "claude_code-glm_5_3_flash-max": 0.409,
+      "claude_code-muse_spark_1_3-max": 0.269,
+      "claude_code-opus_5_5-max": 0.688,
+      "claude_code-qwen3_8_flash_next-max": 0.263,
+      "claude_code-sonnet_5_5-max": 0.595,
       "codex-gpt6_1_sol-max": 0.774,
-      "claude_code-opus_5_5-max": 0.681,
-      "claude_code-sonnet_5_5-max": 0.598,
-      "claude_code-glm_5_3_flash-max": 0.398,
-      "codex-gpt6_luna-max": 0.372,
-      "claude_code-deepseek_v4_1_flash-max": 0.276,
-      "claude_code-qwen3_8_flash_next-max": 0.271,
-      "claude_code-muse_spark_1_3-max": 0.282
+      "codex-gpt6_2_sol-max": 0.843,
+      "codex-gpt6_luna-max": 0.372
      }
     },
     {
      "group": "economic",
      "tasks": 13,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.659,
-      "codex-gpt6_1_sol-max": 0.652,
-      "claude_code-opus_5_5-max": 0.619,
-      "claude_code-sonnet_5_5-max": 0.569,
-      "claude_code-glm_5_3_flash-max": 0.388,
-      "codex-gpt6_luna-max": 0.473,
       "claude_code-deepseek_v4_1_flash-max": 0.421,
+      "claude_code-glm_5_3_flash-max": 0.388,
+      "claude_code-muse_spark_1_3-max": 0.258,
+      "claude_code-opus_5_5-max": 0.619,
       "claude_code-qwen3_8_flash_next-max": 0.462,
-      "claude_code-muse_spark_1_3-max": 0.258
+      "claude_code-sonnet_5_5-max": 0.569,
+      "codex-gpt6_1_sol-max": 0.652,
+      "codex-gpt6_2_sol-max": 0.659,
+      "codex-gpt6_luna-max": 0.473
      }
     },
     {
      "group": "communication",
-     "tasks": 12,
+     "tasks": 9,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.855,
-      "codex-gpt6_1_sol-max": 0.767,
-      "claude_code-opus_5_5-max": 0.697,
-      "claude_code-sonnet_5_5-max": 0.685,
-      "claude_code-glm_5_3_flash-max": 0.433,
-      "codex-gpt6_luna-max": 0.242,
-      "claude_code-deepseek_v4_1_flash-max": 0.356,
-      "claude_code-qwen3_8_flash_next-max": 0.321,
-      "claude_code-muse_spark_1_3-max": 0.144
+      "claude_code-deepseek_v4_1_flash-max": 0.368,
+      "claude_code-glm_5_3_flash-max": 0.414,
+      "claude_code-muse_spark_1_3-max": 0.154,
+      "claude_code-opus_5_5-max": 0.686,
+      "claude_code-qwen3_8_flash_next-max": 0.302,
+      "claude_code-sonnet_5_5-max": 0.672,
+      "codex-gpt6_1_sol-max": 0.772,
+      "codex-gpt6_2_sol-max": 0.872,
+      "codex-gpt6_luna-max": 0.259
      }
     },
     {
      "group": "perception",
-     "tasks": 12,
+     "tasks": 4,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.822,
-      "codex-gpt6_1_sol-max": 0.725,
-      "claude_code-opus_5_5-max": 0.635,
-      "claude_code-sonnet_5_5-max": 0.579,
-      "claude_code-glm_5_3_flash-max": 0.412,
-      "codex-gpt6_luna-max": 0.294,
-      "claude_code-deepseek_v4_1_flash-max": 0.391,
-      "claude_code-qwen3_8_flash_next-max": 0.424,
-      "claude_code-muse_spark_1_3-max": 0.219
+      "claude_code-deepseek_v4_1_flash-max": 0.453,
+      "claude_code-glm_5_3_flash-max": 0.443,
+      "claude_code-muse_spark_1_3-max": 0.068,
+      "claude_code-opus_5_5-max": 0.771,
+      "claude_code-qwen3_8_flash_next-max": 0.328,
+      "claude_code-sonnet_5_5-max": 0.547,
+      "codex-gpt6_1_sol-max": 0.766,
+      "codex-gpt6_2_sol-max": 0.901,
+      "codex-gpt6_luna-max": 0.224
      }
     },
     {
      "group": "knowledge-work",
-     "tasks": 11,
+     "tasks": 7,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.655,
-      "codex-gpt6_1_sol-max": 0.717,
-      "claude_code-opus_5_5-max": 0.768,
-      "claude_code-sonnet_5_5-max": 0.71,
-      "claude_code-glm_5_3_flash-max": 0.493,
-      "codex-gpt6_luna-max": 0.279,
-      "claude_code-deepseek_v4_1_flash-max": 0.35,
-      "claude_code-qwen3_8_flash_next-max": 0.424,
-      "claude_code-muse_spark_1_3-max": 0.104
+      "claude_code-deepseek_v4_1_flash-max": 0.285,
+      "claude_code-glm_5_3_flash-max": 0.502,
+      "claude_code-muse_spark_1_3-max": 0.132,
+      "claude_code-opus_5_5-max": 0.786,
+      "claude_code-qwen3_8_flash_next-max": 0.418,
+      "claude_code-sonnet_5_5-max": 0.747,
+      "codex-gpt6_1_sol-max": 0.736,
+      "codex-gpt6_2_sol-max": 0.696,
+      "codex-gpt6_luna-max": 0.198
      }
     },
     {
      "group": "multi-agent",
      "tasks": 5,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.867,
-      "codex-gpt6_1_sol-max": 0.787,
-      "claude_code-opus_5_5-max": 0.713,
-      "claude_code-sonnet_5_5-max": 0.533,
-      "claude_code-glm_5_3_flash-max": 0.3,
-      "codex-gpt6_luna-max": 0.468,
       "claude_code-deepseek_v4_1_flash-max": 0.296,
+      "claude_code-glm_5_3_flash-max": 0.3,
+      "claude_code-muse_spark_1_3-max": 0.272,
+      "claude_code-opus_5_5-max": 0.713,
       "claude_code-qwen3_8_flash_next-max": 0.229,
-      "claude_code-muse_spark_1_3-max": 0.272
+      "claude_code-sonnet_5_5-max": 0.533,
+      "codex-gpt6_1_sol-max": 0.787,
+      "codex-gpt6_2_sol-max": 0.867,
+      "codex-gpt6_luna-max": 0.468
      }
     },
     {
      "group": "learning",
      "tasks": 3,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.924,
-      "codex-gpt6_1_sol-max": 0.847,
-      "claude_code-opus_5_5-max": 0.736,
-      "claude_code-sonnet_5_5-max": 0.715,
-      "claude_code-glm_5_3_flash-max": 0.208,
-      "codex-gpt6_luna-max": 0.236,
       "claude_code-deepseek_v4_1_flash-max": 0.34,
+      "claude_code-glm_5_3_flash-max": 0.208,
+      "claude_code-muse_spark_1_3-max": 0.25,
+      "claude_code-opus_5_5-max": 0.736,
       "claude_code-qwen3_8_flash_next-max": 0.243,
-      "claude_code-muse_spark_1_3-max": 0.25
+      "claude_code-sonnet_5_5-max": 0.715,
+      "codex-gpt6_1_sol-max": 0.847,
+      "codex-gpt6_2_sol-max": 0.924,
+      "codex-gpt6_luna-max": 0.236
      }
     },
     {
      "group": "vigilance",
      "tasks": 3,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.882,
-      "codex-gpt6_1_sol-max": 0.681,
-      "claude_code-opus_5_5-max": 0.556,
-      "claude_code-sonnet_5_5-max": 0.812,
-      "claude_code-glm_5_3_flash-max": 0.583,
-      "codex-gpt6_luna-max": 0.368,
       "claude_code-deepseek_v4_1_flash-max": 0.292,
+      "claude_code-glm_5_3_flash-max": 0.583,
+      "claude_code-muse_spark_1_3-max": 0.076,
+      "claude_code-opus_5_5-max": 0.556,
       "claude_code-qwen3_8_flash_next-max": 0.25,
-      "claude_code-muse_spark_1_3-max": 0.076
+      "claude_code-sonnet_5_5-max": 0.812,
+      "codex-gpt6_1_sol-max": 0.681,
+      "codex-gpt6_2_sol-max": 0.882,
+      "codex-gpt6_luna-max": 0.368
      }
     }
    ]
@@ -262,47 +262,47 @@
    "groups": [
     {
      "group": "hard",
-     "tasks": 41,
+     "tasks": 38,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.822,
-      "codex-gpt6_1_sol-max": 0.758,
-      "claude_code-opus_5_5-max": 0.705,
-      "claude_code-sonnet_5_5-max": 0.511,
-      "claude_code-glm_5_3_flash-max": 0.32,
-      "codex-gpt6_luna-max": 0.424,
-      "claude_code-deepseek_v4_1_flash-max": 0.337,
-      "claude_code-qwen3_8_flash_next-max": 0.287,
-      "claude_code-muse_spark_1_3-max": 0.335
+      "claude_code-deepseek_v4_1_flash-max": 0.34,
+      "claude_code-glm_5_3_flash-max": 0.318,
+      "claude_code-muse_spark_1_3-max": 0.336,
+      "claude_code-opus_5_5-max": 0.704,
+      "claude_code-qwen3_8_flash_next-max": 0.282,
+      "claude_code-sonnet_5_5-max": 0.507,
+      "codex-gpt6_1_sol-max": 0.759,
+      "codex-gpt6_2_sol-max": 0.829,
+      "codex-gpt6_luna-max": 0.422
      }
     },
     {
      "group": "soft",
-     "tasks": 48,
+     "tasks": 40,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.769,
-      "codex-gpt6_1_sol-max": 0.725,
-      "claude_code-opus_5_5-max": 0.684,
-      "claude_code-sonnet_5_5-max": 0.647,
-      "claude_code-glm_5_3_flash-max": 0.431,
-      "codex-gpt6_luna-max": 0.337,
-      "claude_code-deepseek_v4_1_flash-max": 0.363,
-      "claude_code-qwen3_8_flash_next-max": 0.364,
-      "claude_code-muse_spark_1_3-max": 0.179
+      "claude_code-deepseek_v4_1_flash-max": 0.365,
+      "claude_code-glm_5_3_flash-max": 0.427,
+      "claude_code-muse_spark_1_3-max": 0.191,
+      "claude_code-opus_5_5-max": 0.676,
+      "claude_code-qwen3_8_flash_next-max": 0.355,
+      "claude_code-sonnet_5_5-max": 0.638,
+      "codex-gpt6_1_sol-max": 0.726,
+      "codex-gpt6_2_sol-max": 0.781,
+      "codex-gpt6_luna-max": 0.342
      }
     },
     {
      "group": "self-paced",
-     "tasks": 25,
+     "tasks": 14,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.876,
-      "codex-gpt6_1_sol-max": 0.746,
-      "claude_code-opus_5_5-max": 0.688,
-      "claude_code-sonnet_5_5-max": 0.619,
-      "claude_code-glm_5_3_flash-max": 0.353,
-      "codex-gpt6_luna-max": 0.279,
-      "claude_code-deepseek_v4_1_flash-max": 0.361,
-      "claude_code-qwen3_8_flash_next-max": 0.341,
-      "claude_code-muse_spark_1_3-max": 0.237
+      "claude_code-deepseek_v4_1_flash-max": 0.323,
+      "claude_code-glm_5_3_flash-max": 0.31,
+      "claude_code-muse_spark_1_3-max": 0.237,
+      "claude_code-opus_5_5-max": 0.74,
+      "claude_code-qwen3_8_flash_next-max": 0.299,
+      "claude_code-sonnet_5_5-max": 0.624,
+      "codex-gpt6_1_sol-max": 0.786,
+      "codex-gpt6_2_sol-max": 0.92,
+      "codex-gpt6_luna-max": 0.263
      }
     }
    ]
@@ -312,47 +312,47 @@
    "groups": [
     {
      "group": "seconds",
-     "tasks": 36,
+     "tasks": 27,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.824,
-      "codex-gpt6_1_sol-max": 0.796,
-      "claude_code-opus_5_5-max": 0.723,
-      "claude_code-sonnet_5_5-max": 0.562,
-      "claude_code-glm_5_3_flash-max": 0.316,
-      "codex-gpt6_luna-max": 0.323,
-      "claude_code-deepseek_v4_1_flash-max": 0.358,
-      "claude_code-qwen3_8_flash_next-max": 0.294,
-      "claude_code-muse_spark_1_3-max": 0.304
+      "claude_code-deepseek_v4_1_flash-max": 0.355,
+      "claude_code-glm_5_3_flash-max": 0.291,
+      "claude_code-muse_spark_1_3-max": 0.333,
+      "claude_code-opus_5_5-max": 0.752,
+      "claude_code-qwen3_8_flash_next-max": 0.243,
+      "claude_code-sonnet_5_5-max": 0.554,
+      "codex-gpt6_1_sol-max": 0.809,
+      "codex-gpt6_2_sol-max": 0.839,
+      "codex-gpt6_luna-max": 0.325
      }
     },
     {
      "group": "minutes",
-     "tasks": 42,
+     "tasks": 34,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.888,
-      "codex-gpt6_1_sol-max": 0.709,
-      "claude_code-opus_5_5-max": 0.669,
-      "claude_code-sonnet_5_5-max": 0.587,
-      "claude_code-glm_5_3_flash-max": 0.379,
-      "codex-gpt6_luna-max": 0.354,
-      "claude_code-deepseek_v4_1_flash-max": 0.323,
-      "claude_code-qwen3_8_flash_next-max": 0.325,
-      "claude_code-muse_spark_1_3-max": 0.263
+      "claude_code-deepseek_v4_1_flash-max": 0.317,
+      "claude_code-glm_5_3_flash-max": 0.378,
+      "claude_code-muse_spark_1_3-max": 0.255,
+      "claude_code-opus_5_5-max": 0.671,
+      "claude_code-qwen3_8_flash_next-max": 0.33,
+      "claude_code-sonnet_5_5-max": 0.568,
+      "codex-gpt6_1_sol-max": 0.724,
+      "codex-gpt6_2_sol-max": 0.89,
+      "codex-gpt6_luna-max": 0.365
      }
     },
     {
      "group": "session",
-     "tasks": 36,
+     "tasks": 31,
      "scores": {
-      "codex-gpt6_2_sol-max": 0.714,
-      "codex-gpt6_1_sol-max": 0.721,
-      "claude_code-opus_5_5-max": 0.682,
-      "claude_code-sonnet_5_5-max": 0.627,
-      "claude_code-glm_5_3_flash-max": 0.416,
-      "codex-gpt6_luna-max": 0.39,
-      "claude_code-deepseek_v4_1_flash-max": 0.381,
-      "claude_code-qwen3_8_flash_next-max": 0.381,
-      "claude_code-muse_spark_1_3-max": 0.188
+      "claude_code-deepseek_v4_1_flash-max": 0.374,
+      "claude_code-glm_5_3_flash-max": 0.406,
+      "claude_code-muse_spark_1_3-max": 0.208,
+      "claude_code-opus_5_5-max": 0.673,
+      "claude_code-qwen3_8_flash_next-max": 0.367,
+      "claude_code-sonnet_5_5-max": 0.619,
+      "codex-gpt6_1_sol-max": 0.726,
+      "codex-gpt6_2_sol-max": 0.731,
+      "codex-gpt6_luna-max": 0.398
      }
     }
    ]
@@ -361,103 +361,103 @@
  "rounds": [
   {
    "key": "overall",
-   "tasks": 114,
+   "tasks": 92,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.799,
-     0.826,
-     0.81
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.728,
-     0.758,
-     0.731
-    ],
-    "claude_code-opus_5_5-max": [
-     0.664,
-     0.673,
-     0.73
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.502,
-     0.598,
-     0.672
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.312,
+     0.347,
+     0.382
     ],
     "claude_code-glm_5_3_flash-max": [
-     0.45,
-     0.37,
-     0.294
-    ],
-    "codex-gpt6_luna-max": [
-     0.377,
-     0.368,
-     0.328
-    ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.305,
-     0.361,
-     0.396
-    ],
-    "claude_code-qwen3_8_flash_next-max": [
-     0.392,
-     0.297,
-     0.316
+     0.438,
+     0.371,
+     0.274
     ],
     "claude_code-muse_spark_1_3-max": [
-     0.284,
-     0.247,
-     0.223
+     0.292,
+     0.26,
+     0.236
+    ],
+    "claude_code-opus_5_5-max": [
+     0.666,
+     0.676,
+     0.741
+    ],
+    "claude_code-qwen3_8_flash_next-max": [
+     0.382,
+     0.268,
+     0.298
+    ],
+    "claude_code-sonnet_5_5-max": [
+     0.489,
+     0.584,
+     0.667
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.724,
+     0.779,
+     0.744
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.8,
+     0.843,
+     0.829
+    ],
+    "codex-gpt6_luna-max": [
+     0.396,
+     0.369,
+     0.329
     ]
    }
   },
   {
    "key": "reflex2d",
-   "tasks": 19,
+   "tasks": 18,
    "rows": {
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.274,
+     0.424,
+     0.372
+    ],
+    "claude_code-glm_5_3_flash-max": [
+     0.33,
+     0.281,
+     0.188
+    ],
+    "claude_code-muse_spark_1_3-max": [
+     0.417,
+     0.344,
+     0.337
+    ],
+    "claude_code-opus_5_5-max": [
+     0.778,
+     0.681,
+     0.757
+    ],
+    "claude_code-qwen3_8_flash_next-max": [
+     0.389,
+     0.149,
+     0.194
+    ],
+    "claude_code-sonnet_5_5-max": [
+     0.427,
+     0.472,
+     0.514
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.75,
+     0.806,
+     0.799
+    ],
     "codex-gpt6_2_sol-max": [
      0.812,
      0.896,
      0.882
     ],
-    "codex-gpt6_1_sol-max": [
-     0.757,
-     0.793,
-     0.795
-    ],
-    "claude_code-opus_5_5-max": [
-     0.776,
-     0.672,
-     0.76
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.431,
-     0.477,
-     0.512
-    ],
-    "claude_code-glm_5_3_flash-max": [
-     0.335,
-     0.286,
-     0.175
-    ],
     "codex-gpt6_luna-max": [
-     0.319,
-     0.453,
-     0.455
-    ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.271,
-     0.418,
-     0.375
-    ],
-    "claude_code-qwen3_8_flash_next-max": [
-     0.378,
-     0.155,
-     0.205
-    ],
-    "claude_code-muse_spark_1_3-max": [
-     0.42,
-     0.349,
-     0.34
+     0.323,
+     0.448,
+     0.458
     ]
    }
   },
@@ -465,101 +465,101 @@
    "key": "game3d",
    "tasks": 7,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.938,
-     0.946,
-     0.777
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.714,
-     0.75,
-     0.661
-    ],
-    "claude_code-opus_5_5-max": [
-     0.634,
-     0.714,
-     0.795
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.366,
-     0.5,
-     0.562
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.268,
+     0.357,
+     0.42
     ],
     "claude_code-glm_5_3_flash-max": [
      0.473,
      0.277,
      0.339
     ],
-    "codex-gpt6_luna-max": [
-     0.33,
-     0.366,
-     0.348
+    "claude_code-muse_spark_1_3-max": [
+     0.286,
+     0.232,
+     0.295
     ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.268,
-     0.357,
-     0.42
+    "claude_code-opus_5_5-max": [
+     0.634,
+     0.714,
+     0.795
     ],
     "claude_code-qwen3_8_flash_next-max": [
      0.491,
      0.357,
      0.304
     ],
-    "claude_code-muse_spark_1_3-max": [
-     0.286,
-     0.232,
-     0.295
+    "claude_code-sonnet_5_5-max": [
+     0.366,
+     0.5,
+     0.562
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.714,
+     0.75,
+     0.661
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.938,
+     0.946,
+     0.777
+    ],
+    "codex-gpt6_luna-max": [
+     0.33,
+     0.366,
+     0.348
     ]
    }
   },
   {
    "key": "planning",
-   "tasks": 16,
+   "tasks": 15,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.742,
-     0.885,
-     0.869
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.758,
-     0.84,
-     0.727
-    ],
-    "claude_code-opus_5_5-max": [
-     0.621,
-     0.652,
-     0.773
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.479,
-     0.61,
-     0.752
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.271,
+     0.279,
+     0.338
     ],
     "claude_code-glm_5_3_flash-max": [
-     0.44,
-     0.429,
-     0.275
-    ],
-    "codex-gpt6_luna-max": [
-     0.502,
-     0.346,
-     0.256
-    ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.267,
-     0.267,
-     0.323
-    ],
-    "claude_code-qwen3_8_flash_next-max": [
-     0.362,
-     0.179,
-     0.229
+     0.454,
+     0.438,
+     0.279
     ],
     "claude_code-muse_spark_1_3-max": [
-     0.329,
-     0.292,
-     0.296
+     0.325,
+     0.279,
+     0.279
+    ],
+    "claude_code-opus_5_5-max": [
+     0.625,
+     0.658,
+     0.779
+    ],
+    "claude_code-qwen3_8_flash_next-max": [
+     0.358,
+     0.171,
+     0.221
+    ],
+    "claude_code-sonnet_5_5-max": [
+     0.475,
+     0.608,
+     0.75
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.754,
+     0.842,
+     0.729
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.742,
+     0.879,
+     0.863
+    ],
+    "codex-gpt6_luna-max": [
+     0.496,
+     0.346,
+     0.263
     ]
    }
   },
@@ -567,50 +567,50 @@
    "key": "multiagent",
    "tasks": 5,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.796,
-     0.933,
-     0.933
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.775,
-     0.738,
-     0.725
-    ],
-    "claude_code-opus_5_5-max": [
-     0.65,
-     0.675,
-     0.738
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.333,
-     0.508,
-     0.671
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.338,
+     0.358,
+     0.304
     ],
     "claude_code-glm_5_3_flash-max": [
      0.438,
      0.25,
      0.212
     ],
-    "codex-gpt6_luna-max": [
-     0.446,
-     0.454,
-     0.442
+    "claude_code-muse_spark_1_3-max": [
+     0.438,
+     0.308,
+     0.204
     ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.338,
-     0.358,
-     0.304
+    "claude_code-opus_5_5-max": [
+     0.65,
+     0.675,
+     0.738
     ],
     "claude_code-qwen3_8_flash_next-max": [
      0.287,
      0.233,
      0.271
     ],
-    "claude_code-muse_spark_1_3-max": [
-     0.438,
-     0.308,
-     0.204
+    "claude_code-sonnet_5_5-max": [
+     0.333,
+     0.508,
+     0.671
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.775,
+     0.738,
+     0.725
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.796,
+     0.933,
+     0.933
+    ],
+    "codex-gpt6_luna-max": [
+     0.446,
+     0.454,
+     0.442
     ]
    }
   },
@@ -618,254 +618,254 @@
    "key": "money",
    "tasks": 13,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.606,
-     0.577,
-     0.793
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.5,
-     0.736,
-     0.721
-    ],
-    "claude_code-opus_5_5-max": [
-     0.587,
-     0.644,
-     0.625
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.5,
-     0.601,
-     0.606
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.471,
+     0.322,
+     0.471
     ],
     "claude_code-glm_5_3_flash-max": [
      0.476,
      0.442,
      0.245
     ],
-    "codex-gpt6_luna-max": [
-     0.601,
-     0.438,
-     0.38
+    "claude_code-muse_spark_1_3-max": [
+     0.279,
+     0.308,
+     0.188
     ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.471,
-     0.322,
-     0.471
+    "claude_code-opus_5_5-max": [
+     0.587,
+     0.644,
+     0.625
     ],
     "claude_code-qwen3_8_flash_next-max": [
      0.481,
      0.433,
      0.471
     ],
-    "claude_code-muse_spark_1_3-max": [
-     0.279,
-     0.308,
-     0.188
+    "claude_code-sonnet_5_5-max": [
+     0.5,
+     0.601,
+     0.606
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.5,
+     0.736,
+     0.721
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.606,
+     0.577,
+     0.793
+    ],
+    "codex-gpt6_luna-max": [
+     0.601,
+     0.438,
+     0.38
     ]
    }
   },
   {
    "key": "conversation",
-   "tasks": 12,
+   "tasks": 9,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.863,
-     0.863,
-     0.841
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.794,
-     0.703,
-     0.803
-    ],
-    "claude_code-opus_5_5-max": [
-     0.644,
-     0.706,
-     0.741
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.594,
-     0.722,
-     0.741
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.344,
+     0.395,
+     0.367
     ],
     "claude_code-glm_5_3_flash-max": [
-     0.531,
-     0.456,
+     0.492,
+     0.438,
      0.312
     ],
-    "codex-gpt6_luna-max": [
-     0.272,
-     0.241,
-     0.212
+    "claude_code-muse_spark_1_3-max": [
+     0.164,
+     0.117,
+     0.18
     ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.328,
-     0.372,
-     0.369
+    "claude_code-opus_5_5-max": [
+     0.633,
+     0.699,
+     0.727
     ],
     "claude_code-qwen3_8_flash_next-max": [
-     0.322,
-     0.322,
-     0.319
+     0.297,
+     0.289,
+     0.32
     ],
-    "claude_code-muse_spark_1_3-max": [
-     0.153,
-     0.116,
-     0.163
+    "claude_code-sonnet_5_5-max": [
+     0.57,
+     0.719,
+     0.727
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.805,
+     0.707,
+     0.805
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.883,
+     0.883,
+     0.852
+    ],
+    "codex-gpt6_luna-max": [
+     0.312,
+     0.254,
+     0.211
     ]
    }
   },
   {
    "key": "work",
-   "tasks": 18,
+   "tasks": 14,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.861,
-     0.787,
-     0.611
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.318,
+     0.261,
+     0.37
     ],
-    "codex-gpt6_1_sol-max": [
-     0.74,
-     0.719,
-     0.723
+    "claude_code-glm_5_3_flash-max": [
+     0.542,
+     0.477,
+     0.406
+    ],
+    "claude_code-muse_spark_1_3-max": [
+     0.083,
+     0.139,
+     0.125
     ],
     "claude_code-opus_5_5-max": [
-     0.66,
-     0.704,
-     0.752
+     0.63,
+     0.688,
+     0.763
+    ],
+    "claude_code-qwen3_8_flash_next-max": [
+     0.354,
+     0.315,
+     0.401
     ],
     "claude_code-sonnet_5_5-max": [
      0.674,
-     0.7,
-     0.805
+     0.744,
+     0.833
     ],
-    "claude_code-glm_5_3_flash-max": [
-     0.562,
-     0.446,
-     0.418
+    "codex-gpt6_1_sol-max": [
+     0.763,
+     0.707,
+     0.75
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.898,
+     0.886,
+     0.643
     ],
     "codex-gpt6_luna-max": [
-     0.256,
-     0.327,
-     0.266
-    ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.324,
-     0.321,
-     0.406
-    ],
-    "claude_code-qwen3_8_flash_next-max": [
-     0.355,
-     0.373,
-     0.402
-    ],
-    "claude_code-muse_spark_1_3-max": [
-     0.066,
-     0.123,
-     0.117
+     0.237,
+     0.281,
+     0.208
     ]
    }
   },
   {
    "key": "tests",
-   "tasks": 16,
+   "tasks": 4,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.83,
-     0.784,
-     0.736
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.83,
-     0.693,
-     0.716
-    ],
-    "claude_code-opus_5_5-max": [
-     0.619,
-     0.67,
-     0.659
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.474,
-     0.619,
-     0.673
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.188,
+     0.198,
+     0.375
     ],
     "claude_code-glm_5_3_flash-max": [
-     0.455,
-     0.347,
-     0.401
-    ],
-    "codex-gpt6_luna-max": [
-     0.293,
-     0.403,
-     0.332
-    ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.21,
-     0.423,
-     0.486
-    ],
-    "claude_code-qwen3_8_flash_next-max": [
-     0.449,
-     0.386,
-     0.332
+     0.417,
+     0.375,
+     0.271
     ],
     "claude_code-muse_spark_1_3-max": [
-     0.341,
-     0.173,
-     0.165
+     0.302,
+     0.135,
+     0.167
+    ],
+    "claude_code-opus_5_5-max": [
+     0.75,
+     0.854,
+     0.896
+    ],
+    "claude_code-qwen3_8_flash_next-max": [
+     0.26,
+     0.281,
+     0.115
+    ],
+    "claude_code-sonnet_5_5-max": [
+     0.385,
+     0.49,
+     0.688
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.885,
+     0.833,
+     0.833
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.917,
+     0.812,
+     0.771
+    ],
+    "codex-gpt6_luna-max": [
+     0.396,
+     0.521,
+     0.385
     ]
    }
   },
   {
    "key": "robot",
-   "tasks": 8,
+   "tasks": 7,
    "rows": {
-    "codex-gpt6_2_sol-max": [
-     0.828,
-     0.875,
-     0.977
-    ],
-    "codex-gpt6_1_sol-max": [
-     0.711,
-     0.812,
-     0.625
-    ],
-    "claude_code-opus_5_5-max": [
-     0.742,
-     0.625,
-     0.727
-    ],
-    "claude_code-sonnet_5_5-max": [
-     0.508,
-     0.602,
-     0.734
+    "claude_code-deepseek_v4_1_flash-max": [
+     0.241,
+     0.473,
+     0.393
     ],
     "claude_code-glm_5_3_flash-max": [
-     0.344,
-     0.266,
-     0.266
-    ],
-    "codex-gpt6_luna-max": [
-     0.391,
-     0.242,
-     0.273
-    ],
-    "claude_code-deepseek_v4_1_flash-max": [
-     0.258,
-     0.453,
-     0.391
-    ],
-    "claude_code-qwen3_8_flash_next-max": [
-     0.391,
-     0.312,
-     0.312
+     0.339,
+     0.259,
+     0.25
     ],
     "claude_code-muse_spark_1_3-max": [
-     0.328,
+     0.321,
      0.312,
-     0.195
+     0.223
+    ],
+    "claude_code-opus_5_5-max": [
+     0.723,
+     0.607,
+     0.696
+    ],
+    "claude_code-qwen3_8_flash_next-max": [
+     0.393,
+     0.312,
+     0.304
+    ],
+    "claude_code-sonnet_5_5-max": [
+     0.527,
+     0.562,
+     0.732
+    ],
+    "codex-gpt6_1_sol-max": [
+     0.759,
+     0.884,
+     0.661
+    ],
+    "codex-gpt6_2_sol-max": [
+     0.804,
+     0.857,
+     0.982
+    ],
+    "codex-gpt6_luna-max": [
+     0.393,
+     0.232,
+     0.259
     ]
    }
   }
@@ -914,21 +914,6 @@
     "claude_code-deepseek_v4_1_flash-max": 0.007,
     "claude_code-qwen3_8_flash_next-max": 0.0008,
     "claude_code-muse_spark_1_3-max": 0.0004
-   }
-  },
-  {
-   "task": "ddnet-mud",
-   "code": false,
-   "ratios": {
-    "codex-gpt6_2_sol-max": 0.0244,
-    "codex-gpt6_1_sol-max": 0.0147,
-    "claude_code-opus_5_5-max": 0.0126,
-    "claude_code-sonnet_5_5-max": 0.0039,
-    "claude_code-glm_5_3_flash-max": 0.005,
-    "codex-gpt6_luna-max": 0.0033,
-    "claude_code-deepseek_v4_1_flash-max": 0.0039,
-    "claude_code-qwen3_8_flash_next-max": 0.0055,
-    "claude_code-muse_spark_1_3-max": 0.0057
    }
   },
   {
@@ -1079,21 +1064,6 @@
     "claude_code-deepseek_v4_1_flash-max": 0.0019,
     "claude_code-qwen3_8_flash_next-max": 0.0093,
     "claude_code-muse_spark_1_3-max": 0.0979
-   }
-  },
-  {
-   "task": "chess-puzzles",
-   "code": true,
-   "ratios": {
-    "codex-gpt6_2_sol-max": 1.6773,
-    "codex-gpt6_1_sol-max": 1.4876,
-    "claude_code-opus_5_5-max": 1.3238,
-    "claude_code-sonnet_5_5-max": 1.2723,
-    "claude_code-glm_5_3_flash-max": 0.537,
-    "codex-gpt6_luna-max": 0.3263,
-    "claude_code-deepseek_v4_1_flash-max": 0.0,
-    "claude_code-qwen3_8_flash_next-max": 0.8668,
-    "claude_code-muse_spark_1_3-max": 0.8468
    }
   },
   {
@@ -1294,14 +1264,14 @@
  ],
  "human_ref_summary": {
   "nocode": {
-   "tasks": 8,
-   "pairs": 72,
+   "tasks": 7,
+   "pairs": 63,
    "at_or_above": 2
   },
   "code": {
-   "tasks": 20,
-   "pairs": 180,
-   "at_or_above": 127
+   "tasks": 19,
+   "pairs": 171,
+   "at_or_above": 123
   },
   "tests": {
    "tasks": 12,
@@ -1343,13 +1313,6 @@
    "label": "Trading terminal",
    "fast": false,
    "gui": 0.35,
-   "cc": 1.0
-  },
-  {
-   "task": "claim-mail",
-   "label": "Claims mailbox",
-   "fast": false,
-   "gui": 0.6552,
    "cc": 1.0
   },
   {

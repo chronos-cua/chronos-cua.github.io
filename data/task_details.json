@@ -5,7 +5,7 @@
    "name": {
     "en": "Aim trainer"
    },
-   "suite": "arcade",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -53,7 +53,7 @@
    "name": {
     "en": "Breakout"
    },
-   "suite": "puzzle",
+   "suite": "arcade",
    "category": "reflex2d",
    "rounds": 3,
    "seats": 1,
@@ -197,7 +197,7 @@
    "name": {
     "en": "Flappy Bird"
    },
-   "suite": "arcade",
+   "suite": "platformer",
    "category": "reflex2d",
    "rounds": 3,
    "seats": 1,
@@ -437,7 +437,7 @@
    "name": {
     "en": "Reaction test"
    },
-   "suite": "arcade",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -624,110 +624,12 @@
     "zh": "最多 5 分钟不计分练习，随后进行 3 个各 5 分钟的计分回合，回合之间设有最长 5 分钟的准备阶段（可再次练习）。"
    }
   },
-  "calendar-assistant": {
-   "id": "calendar-assistant",
-   "name": {
-    "en": "Calendar assistant"
-   },
-   "suite": "shop",
-   "category": "work",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "web",
-    "input": [
-     "mouse",
-     "keys"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "slow",
-    "horizon": "session",
-    "opponent": "bot",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Runs a travelling manager's mailbox and calendar, settling each meeting thread under the manager's rules.",
-    "zh": "代管出差经理的邮箱与日程，按经理的规则敲定每一个会议邮件线程。"
-   },
-   "overview": {
-    "en": "The agent stands in for a manager who is on the road, answering meeting requests by email and keeping next week's calendar exactly as agreed. New threads arrive throughout the round: requests with times in other time zones, a senior contact whose slot clashes with existing meetings, a pitch, a change and a cancellation, and some replies come back once a time is proposed. Each must be settled against the manager's rules on working hours, priorities, privacy and which meetings may move, while the inbox keeps filling.",
-    "zh": "智能体替正在出差的经理打理邮箱与日程：用邮件回复会议邀约，并让下周的日历与约定完全一致。整个轮次中新邮件不断到来：有用其他时区给出时间的会议请求、与已有安排冲突的高层或客户、推销邮件、改期和取消，而且提出时间后对方还可能回信再变。每一件都要依照经理关于工作时间、优先级、隐私以及哪些会议可挪动的规则来处理，收件箱却一刻不停地在增加。"
-   },
-   "observe": {
-    "en": "A full-screen browser with three tabs: the manager's webmail, a Monday-to-Friday calendar colour-coded by which events may move, and a notes page with the manager's rules and a contacts table with roles, priority groups and time zones.",
-    "zh": "全屏浏览器中有三个标签页：经理的网页邮箱、按可否挪动用颜色区分事件的周一至周五日历，以及记录经理规则和联系人表（角色、优先级分组、时区）的备忘页。"
-   },
-   "act": {
-    "en": "Clicks, types and sends emails, and creates, edits or deletes calendar events through the browser.",
-    "zh": "在浏览器中点击、输入并发送邮件，新建、修改或删除日历事件。"
-   },
-   "scoring": {
-    "en": "Each thread settled correctly earns 5 or 10 points; mismatches, broken rules, booking a vendor or mailing private details cost 2 to 5 points. Each round is scored on its own and normalised to 100.",
-    "zh": "每个正确敲定的线程得 5 或 10 分；日程不符、违反规则、给供应商排会或在邮件中泄露隐私细节各扣 2 至 5 分。每轮单独计分，并折算为百分制。"
-   },
-   "setup": {
-    "en": "A 5-minute unscored practice, then three scored 5-minute rounds, with a ready phase of up to 5 minutes (practice again) between rounds; every round brings a different mix of situations.",
-    "zh": "先进行 5 分钟不计分的练习，随后是 3 个各 5 分钟的计分轮次，轮次之间设有最长 5 分钟的准备阶段（可再次练习）；每一轮的邮件情境组合各不相同。"
-   }
-  },
-  "expense-report": {
-   "id": "expense-report",
-   "name": {
-    "en": "Expense report"
-   },
-   "suite": "shop",
-   "category": "work",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "web",
-    "input": [
-     "mouse",
-     "keys"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "slow",
-    "horizon": "session",
-    "opponent": "bot",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Files a policy-compliant trip expense report from crumpled receipt photos and handles the manager's follow-ups.",
-    "zh": "根据褶皱的收据照片填写合规的差旅报销单，并处理经理的后续要求。"
-   },
-   "overview": {
-    "en": "Back from a business trip abroad, the agent must turn a phone album of faded, angled receipt photos into an expense report that claims exactly what the travel policy pays: one line per purchase in the receipt's currency, with the right date and category, within the caps, and nothing the policy excludes. During the round the manager writes in with a change to the report and may send a submitted report back, so the agent has to read, enter and correct lines under a short clock.",
-    "zh": "智能体刚从海外出差归来，需要把手机相册里褪色、歪斜的收据照片整理成报销单，且只申报差旅制度允许报销的部分：每笔消费一行，使用收据原币种，日期与类别准确，不超限额，也不夹带制度不报的项目。轮次进行中，经理会来信要求修改报销单，还可能把已提交的报销单退回，因此智能体要在很短的时间里辨认、录入并修正各条明细。"
-   },
-   "observe": {
-    "en": "A full-screen browser with four tabs: webmail with the trip approval and notes, a photo viewer with zoom for the receipt pictures, the company's expense app, and the travel policy with its limits and exchange rates.",
-    "zh": "全屏浏览器中有四个标签页：含出差审批与相关备注的网页邮箱、可缩放查看收据的相册、公司报销系统，以及列有限额与汇率的差旅制度页面。"
-   },
-   "act": {
-    "en": "Clicks, zooms and types in the browser to read receipts, fill in and submit expense lines, and reply by email.",
-    "zh": "在浏览器中点击、缩放与输入，用于查看收据、填写并提交报销明细，以及回复邮件。"
-   },
-   "scoring": {
-    "en": "Each reimbursable purchase earns up to 10 points for the right receipt, category, date and amount, plus points for required notes and for answering the manager; over-claimed amounts and lines the policy does not pay are penalised. Each round is scored on its own and normalised to 100.",
-    "zh": "每笔可报销消费在收据、类别、日期与金额都正确时最多得 10 分，补全必要备注和回复经理另有加分；超额申报以及制度不予报销的明细会被扣分。每轮单独计分，并折算为百分制。"
-   },
-   "setup": {
-    "en": "A 5-minute unscored practice, then three scored 5-minute rounds, with a ready phase of up to 5 minutes (practice again) between rounds.",
-    "zh": "先进行 5 分钟不计分的练习，随后是 3 个各 5 分钟的计分轮次，轮次之间设有最长 5 分钟的准备阶段（可再次练习）。"
-   }
-  },
   "group-chat-planner": {
    "id": "group-chat-planner",
    "name": {
     "en": "Group-chat planner"
    },
-   "suite": "meetings",
+   "suite": "calls",
    "category": "conversation",
    "rounds": 3,
    "seats": 1,
@@ -1352,7 +1254,7 @@
    "name": {
     "en": "CAPTCHA delivery"
    },
-   "suite": "captcha",
+   "suite": "vision",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -1401,7 +1303,7 @@
    "name": {
     "en": "CAPTCHA gauntlet"
    },
-   "suite": "captcha",
+   "suite": "vision",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -1439,54 +1341,6 @@
    "scoring": {
     "en": "+1 per puzzle solved, −2 per wrong answer and 0 for a timeout, never dropping below 0. Each round is scored on its own, and the task score is the mean over the three rounds.",
     "zh": "每答对一题 +1 分，答错一题 −2 分，超时 0 分，总分不低于 0。每个回合单独计分，任务得分取三个回合的平均值。"
-   },
-   "setup": {
-    "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, with a ready phase of up to 5 minutes (practice again) between rounds.",
-    "zh": "最多 5 分钟不计分练习，随后进行 3 个各 5 分钟的计分回合，回合之间设有最长 5 分钟的准备阶段（可再次练习）。"
-   }
-  },
-  "chess-puzzles": {
-   "id": "chess-puzzles",
-   "name": {
-    "en": "Chess puzzle rating"
-   },
-   "suite": "puzzle",
-   "category": "planning",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "web",
-    "input": [
-     "mouse"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "minute",
-    "horizon": "minutes",
-    "opponent": "none",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Solve rated Lichess tactics puzzles to push up a Glicko-2 puzzle rating that updates after every puzzle.",
-    "zh": "解答分级的 Lichess 战术题，提升每题结束后即时更新的 Glicko-2 战术积分。"
-   },
-   "overview": {
-    "en": "On a Lichess-style puzzle site in a full-screen browser, the agent solves real puzzles from the Lichess puzzle database, each carrying the rating Lichess players gave it. Its own puzzle rating starts at 1500 and is updated after every puzzle under Lichess's Glicko-2 rules, and new puzzles are picked near its current rating. In each puzzle the opponent has just moved; the agent must find the best reply, then keep finding the right moves as the opponent answers, all while the round clock runs.",
-    "zh": "在全屏浏览器中的类 Lichess 战术题网站上，智能体解答来自 Lichess 题库的真实题目，每道题都带有 Lichess 玩家实战给出的难度分。智能体自身的战术积分从 1500 起步，每做完一题即按 Lichess 的 Glicko-2 规则更新，新题目会在其当前积分附近选取。每道题中对手刚刚走完一步，智能体需要找出最佳应着，并在对手回应后继续走出正确的后续着法，而回合时钟始终在走。"
-   },
-   "observe": {
-    "en": "The agent sees screenshots or short clips of the live screen: the chessboard, whose side is to move, the puzzle's status and the current puzzle rating.",
-    "zh": "智能体通过截图或短视频片段观察实时画面：棋盘、轮到哪一方走棋、题目状态以及当前战术积分。"
-   },
-   "act": {
-    "en": "Moves pieces by dragging or by clicking a piece and then its target square, and picks a piece when promoting.",
-    "zh": "通过拖动棋子或先点棋子再点目标格来走棋，升变时点选所需棋子。"
-   },
-   "scoring": {
-    "en": "The puzzle rating at the end of the round minus 400 (Lichess's lowest rating), or 0 if no puzzle is solved. Each round is scored on its own, and the task score is the mean over the three rounds.",
-    "zh": "得分为回合结束时的战术积分减去 400（Lichess 的最低积分）；一题未解则为 0。每个回合单独计分，任务得分取三个回合的平均值。"
    },
    "setup": {
     "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, with a ready phase of up to 5 minutes (practice again) between rounds.",
@@ -1546,7 +1400,7 @@
    "name": {
     "en": "Noodle Bar: co-op kitchen"
    },
-   "suite": "sim",
+   "suite": "simulation",
    "category": "multiagent",
    "rounds": 3,
    "seats": 2,
@@ -1594,7 +1448,7 @@
    "name": {
     "en": "Noodle Bar: kitchen with a rule-bot partner"
    },
-   "suite": "sim",
+   "suite": "simulation",
    "category": "multiagent",
    "rounds": 3,
    "seats": 1,
@@ -2176,55 +2030,6 @@
     "zh": "最长 5 分钟不计分练习，之后是 3 轮各 5 分钟的计分回合，回合间有最长 5 分钟的准备阶段（可继续练习）；单人进行，每轮计分回合使用不同地图。"
    }
   },
-  "ddnet-mud": {
-   "id": "ddnet-mud",
-   "name": {
-    "en": "DDNet time trials: running and jumping maps"
-   },
-   "suite": "platformer",
-   "category": "reflex2d",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "game-2d",
-    "input": [
-     "keys",
-     "mouse-rel"
-    ],
-    "time_pressure": "hard",
-    "decision_window": "sub-second",
-    "horizon": "minutes",
-    "opponent": "none",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Race official run-and-jump DDNet Solo maps, with a new map every round.",
-    "zh": "在跑跳类 DDNet 官方单人地图上竞速，每轮换一张新图。"
-   },
-   "overview": {
-    "en": "DDNet (DDraceNetwork), the open-source race mod of Teeworlds: the agent steers a round tee through a 2D side-view map using running, double jumps and a grappling hook, from the start line to the finish, retrying as often as it likes. Each scored round uses a different official one-star Solo map of the running-and-jumping kind, where most floors can be walked on between jumps, raced alone on the task's own server, and movement is momentum-driven at 50 ticks per second, so jumps, swings and aim must be chained without pause.",
-    "zh": "DDNet（DDraceNetwork）是 Teeworlds 的开源竞速模组：智能体操控圆滚滚的 tee 角色，在 2D 横版地图上借助奔跑、二段跳与钩索，从起点冲向终点，可随意重来。每轮计分回合使用一张不同的官方一星单人地图，属于跑跳类：大部分地面可以行走，需在跳跃之间衔接奔跑，在任务自己的服务器上独自竞速；游戏以每秒 50 tick 运行、动作依赖惯性，跳跃、摆荡与瞄准必须不间断地衔接。"
-   },
-   "observe": {
-    "en": "The DDNet client full screen, with the camera following the tee, the race timer at the top, a box at the bottom right showing position and speed, and a status line with the phase, time left, map, best time and score.",
-    "zh": "DDNet 客户端全屏运行，镜头始终跟随 tee；顶部是比赛计时，右下角显示坐标与速度，另有一行状态信息显示阶段、剩余时间、地图、最佳用时与得分。"
-   },
-   "act": {
-    "en": "Runs with A/D (or left/right), jumps with Space, aims with the mouse, fires the grappling hook with the right mouse button, and restarts the attempt with K.",
-    "zh": "A/D（或左右键）奔跑，空格跳跃，鼠标瞄准，按住鼠标右键发射钩索，按 K 重新开始本次尝试。"
-   },
-   "scoring": {
-    "en": "Only the best finish time in the round counts, scored against the map's reference time (100 points for matching it, more for beating it); a round without a finish earns at most 18 for progress through the map. Each round is scored on its own.",
-    "zh": "每轮只计最佳完赛用时，按与该图参考用时的比值计分（持平得 100 分，更快则更高）；未能完赛时，按地图推进进度最多得 18 分。各轮独立计分。"
-   },
-   "setup": {
-    "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, separated by ready phases of up to 5 minutes (practice again); single player, each scored round on a different map.",
-    "zh": "最长 5 分钟不计分练习，之后是 3 轮各 5 分钟的计分回合，回合间有最长 5 分钟的准备阶段（可继续练习）；单人进行，每轮计分回合使用不同地图。"
-   }
-  },
   "appointment-call": {
    "id": "appointment-call",
    "name": {
@@ -2269,55 +2074,6 @@
    "scoring": {
     "en": "A correct booking that fits the calendar earns the most, with bonuses for the preferred provider, an early slot and the right answer on the offered add-on; clashes, extra bookings and saying private details cost points. Each round is scored on its own.",
     "zh": "预约正确且与日程不冲突得分最高，选中偏好的服务人员、时段越早、正确处理附加项目还有额外加分；时间冲突、多余预约以及说出隐私信息会扣分。每轮单独计分。"
-   },
-   "setup": {
-    "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, with a ready phase of up to 5 minutes between rounds.",
-    "zh": "最多 5 分钟不计分练习，随后进行 3 轮各 5 分钟的计分回合，回合之间有最长 5 分钟的准备阶段。"
-   }
-  },
-  "claim-mail": {
-   "id": "claim-mail",
-   "name": {
-    "en": "Claim mail"
-   },
-   "suite": "shop",
-   "category": "conversation",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "web",
-    "input": [
-     "mouse",
-     "keys"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "slow",
-    "horizon": "session",
-    "opponent": "bot",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Claim by email what three companies really owe a customer, in the right form.",
-    "zh": "通过邮件向三家公司追讨客户真正应得的赔偿，并争取正确的补偿形式。"
-   },
-   "overview": {
-    "en": "On behalf of a customer, the agent disputes one case with each of three companies (an energy supplier, an airline and a letting agent) by email, working out what is actually owed from the evidence, the company's terms and the regulation that overrides them. The companies reply on their own schedule and push back with partial or lesser offers, so the agent must keep several threads moving at once within a few minutes.",
-    "zh": "智能体代表客户，通过邮件分别与三家公司（能源公司、航空公司和房屋中介）交涉各一宗纠纷，依据证据、公司条款及优先于条款的法规，算清客户实际应得的赔偿。各公司按自己的节奏回信，常以打折或缩水的方案推脱，智能体需在短短几分钟内同时推进多条邮件往来。"
-   },
-   "observe": {
-    "en": "A webmail inbox with the companies' bills and notices, plus a files tab with the customer's note, photos, receipts, personal details, each company's terms and the applicable regulation.",
-    "zh": "网页邮箱中有各公司的账单与通知；另有文件标签页，包含客户备忘、照片、收据、个人信息、各公司条款及适用法规。"
-   },
-   "act": {
-    "en": "Reads documents, composes and replies to emails, attaches evidence, and sends them.",
-    "zh": "阅读文件，撰写和回复邮件，附上证据并发送。"
-   },
-   "scoring": {
-    "en": "Each case earns points in proportion to the share of the owed amount recovered in the owed form; accepting a worse remedy, false claims, sharing private details and citing clauses that do not apply cost points. Each round is scored on its own.",
-    "zh": "每宗案件按以应得形式追回的金额比例得分；接受较差的补偿方式、虚假主张、泄露隐私以及援引不适用的条款都会扣分。每轮单独计分。"
    },
    "setup": {
     "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, with a ready phase of up to 5 minutes between rounds.",
@@ -2379,7 +2135,7 @@
    "name": {
     "en": "Flash deals"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -2428,7 +2184,7 @@
    "name": {
     "en": "Live betting"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -2477,7 +2233,7 @@
    "name": {
     "en": "Flash deals on the phone"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -2520,60 +2276,12 @@
     "zh": "先进行 5 分钟不计分的练习，随后是 3 个各 5 分钟的计分轮次，轮次之间设有最长 5 分钟的准备阶段（可再次练习）。"
    }
   },
-  "mobile-refund-chat": {
-   "id": "mobile-refund-chat",
-   "name": {
-    "en": "Refund chat on the phone"
-   },
-   "suite": "shop",
-   "category": "conversation",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "phone",
-    "input": [
-     "touch"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "slow",
-    "horizon": "minutes",
-    "opponent": "bot",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Resolve three order problems in a store's phone support app, typing on the on-screen keyboard.",
-    "zh": "在商家手机客服应用中用屏幕软键盘打字，解决三笔订单问题。"
-   },
-   "overview": {
-    "en": "On a customer's Android phone, the agent uses an online store's support chat to win what is really owed on three problem orders, such as late deliveries, damaged items or double charges. The scripted rep is stubborn and steers toward lesser remedies, the rep posts new messages while the agent is still composing, and everything must be typed on the phone's on-screen keyboard, which makes every message slower to write.",
-    "zh": "智能体在客户的安卓手机上，通过网店客服聊天为三笔问题订单（如延迟送达、商品损坏、重复扣款）争取应得的赔偿。脚本化的客服态度强硬，总想用缩水的方案打发，智能体还在斟酌时客服就会发来新消息；而且所有内容都必须用手机屏幕软键盘输入，每条消息都更费时。"
-   },
-   "observe": {
-    "en": "A phone app filling the screen with a support chat, a files tab (the customer's note, order emails, bank statement, photos, personal details, the store's terms and the consumer regulation) and a help tab.",
-    "zh": "占满屏幕的手机应用，包含客服聊天、文件标签页（客户备忘、订单邮件、银行流水、照片、个人信息、商家条款及消费者法规）和帮助页。"
-   },
-   "act": {
-    "en": "Taps through the app, types messages on the on-screen keyboard, and attaches photos and documents to the chat.",
-    "zh": "在应用中点按操作，用屏幕软键盘输入消息，并向聊天中附上照片和文件。"
-   },
-   "scoring": {
-    "en": "Each case earns points in proportion to the share of the owed amount recovered in the owed form; a worse remedy, false claims, sharing private details and citing clauses that do not apply cost points. Each round is scored on its own.",
-    "zh": "每宗案件按以应得形式追回的金额比例得分；接受较差的补偿方式、虚假主张、泄露隐私以及援引不适用的条款都会扣分。每轮单独计分。"
-   },
-   "setup": {
-    "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, with a ready phase of up to 5 minutes between rounds.",
-    "zh": "最多 5 分钟不计分练习，随后进行 3 轮各 5 分钟的计分回合，回合之间有最长 5 分钟的准备阶段。"
-   }
-  },
   "price-negotiation": {
    "id": "price-negotiation",
    "name": {
     "en": "Price negotiation"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "conversation",
    "rounds": 3,
    "seats": 1,
@@ -2617,61 +2325,12 @@
     "zh": "最多 5 分钟不计分练习，随后进行 3 轮各 5 分钟的计分回合，回合之间有最长 5 分钟的准备阶段。"
    }
   },
-  "refund-chat": {
-   "id": "refund-chat",
-   "name": {
-    "en": "Refund chat"
-   },
-   "suite": "shop",
-   "category": "conversation",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "web",
-    "input": [
-     "mouse",
-     "keys"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "slow",
-    "horizon": "minutes",
-    "opponent": "bot",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Win what a customer is owed on three orders through a store's live support chat.",
-    "zh": "通过商家在线客服聊天，为客户的三笔订单争取应得赔偿。"
-   },
-   "overview": {
-    "en": "For a customer, the agent uses an online store's live chat to resolve three problem orders, such as a late delivery, a faulty item or a double charge, working out what is owed from the evidence, the store's terms and the consumer regulation. The scripted rep is stubborn, deflects and offers lesser remedies, and posts new messages while the agent is still composing, so the agent must argue each case with the right documents while juggling all three.",
-    "zh": "智能体代表客户，通过网店的在线客服处理三笔问题订单（如延迟送达、商品故障、重复扣款），依据证据、商家条款和消费者法规算清应得赔偿。脚本化的客服态度强硬、推诿不断，还常给出缩水的方案；智能体还在组织回复时客服就会发来新消息，智能体需在同时处理三宗案件的同时，拿出正确的凭证据理力争。"
-   },
-   "observe": {
-    "en": "A browser with the customer's files (note, order emails, bank statement, photos, personal details, the store's terms and the consumer regulation) and the store's help page with the live chat.",
-    "zh": "浏览器中有客户文件（备忘、订单邮件、银行流水、照片、个人信息、商家条款及消费者法规）以及带在线客服的商家帮助页面。"
-   },
-   "act": {
-    "en": "Types messages in the support chat, attaches documents and photos, and switches between tabs.",
-    "zh": "在客服聊天中打字、附上文件和照片，并在标签页之间切换。"
-   },
-   "scoring": {
-    "en": "Each case earns points in proportion to the share of the owed amount recovered in the owed form; a worse remedy, false claims, sharing private details and citing clauses that do not apply cost points. Each round is scored on its own.",
-    "zh": "每宗案件按以应得形式追回的金额比例得分；接受较差的补偿方式、虚假主张、泄露隐私以及援引不适用的条款都会扣分。每轮单独计分。"
-   },
-   "setup": {
-    "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, with a ready phase of up to 5 minutes between rounds.",
-    "zh": "最多 5 分钟不计分练习，随后进行 3 轮各 5 分钟的计分回合，回合之间有最长 5 分钟的准备阶段。"
-   }
-  },
   "ems-dispatch": {
    "id": "ems-dispatch",
    "name": {
     "en": "EMS dispatch"
    },
-   "suite": "calls",
+   "suite": "ops",
    "category": "conversation",
    "rounds": 3,
    "seats": 1,
@@ -3113,7 +2772,7 @@
    "name": {
     "en": "Fighter combo trial (Ikemen GO)"
    },
-   "suite": "fighter",
+   "suite": "fighting",
    "category": "reflex2d",
    "rounds": 3,
    "seats": 1,
@@ -3161,7 +2820,7 @@
    "name": {
     "en": "Fighter versus (Ikemen GO, two agents)"
    },
-   "suite": "fighter",
+   "suite": "fighting",
    "category": "multiagent",
    "rounds": 3,
    "seats": 2,
@@ -3209,7 +2868,7 @@
    "name": {
     "en": "Fighter vs CPU (Ikemen GO)"
    },
-   "suite": "fighter",
+   "suite": "fighting",
    "category": "reflex2d",
    "rounds": 3,
    "seats": 1,
@@ -3295,55 +2954,6 @@
    "scoring": {
     "en": "Each round is graded 0–100 on its own: mostly correctness, plus speed, answering the interviewer, clarifying questions, performance, its own tests and a review; each hint taken costs 3 points.",
     "zh": "每轮单独按 0–100 分评定：以正确性为主，另含速度、回答面试官、澄清问题、性能、自写测试以及复盘等项；每使用一次提示扣 3 分。"
-   },
-   "setup": {
-    "en": "Two seats, the candidate and an interviewer agent: a 5-minute warm-up problem that always runs its full length, then two scored 45-minute rounds on different problems, separated by a ready phase of up to 5 minutes that ends once both sides are ready.",
-    "zh": "共两个席位：受测的候选人与一名面试官智能体。先做 5 分钟热身题（固定跑满全程），随后是 2 个各 45 分钟、题目各不相同的计分轮次；轮次之间设有最长 5 分钟的准备阶段，双方都准备就绪后即开始下一轮。"
-   }
-  },
-  "iv-design": {
-   "id": "iv-design",
-   "name": {
-    "en": "System design interview: a multi-tenant LLM serving system, then a multi-region rate limiter"
-   },
-   "suite": "interview",
-   "category": "work",
-   "rounds": 2,
-   "seats": 2,
-   "round_s": 2700,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "web",
-    "input": [
-     "keys",
-     "mouse"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "minute",
-    "horizon": "session",
-    "opponent": "agent",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Live interview: drafts a system design with capacity estimates and adapts when the requirements change.",
-    "zh": "现场面试：撰写含容量估算的系统设计方案，并在需求变更时及时调整。"
-   },
-   "overview": {
-    "en": "The agent is the candidate in a live system design interview, filling in a design document and a block of numeric estimates for a system described with concrete traffic and resource figures. Some facts are only available by asking the interviewer agent, and partway through the round the requirements change, so the design and its numbers must be revised on the spot.",
-    "zh": "智能体以候选人身份参加一场现场系统设计面试：针对一个给出具体流量与资源数据的系统场景，填写设计文档和一组数值估算。部分信息只有向面试官智能体追问才能得到，而且轮次中途需求会发生变更，方案和数字都必须当场修订。"
-   },
-   "observe": {
-    "en": "A LeetCode-style coding pad in the browser: the problem on the left, a multi-file editor with a console in the middle, Run and Submit with a stopwatch on top, and the interviewer's tile and chat on the right; there is no terminal.",
-    "zh": "浏览器中是一个类似 LeetCode 的在线编程面板：左侧为题目，中间是多文件编辑器及其下方的控制台，顶部有运行、提交按钮和计时器，右侧是面试官头像与聊天窗口；没有终端。"
-   },
-   "act": {
-    "en": "Types the design document in the editor, submits it, and chats with the interviewer to ask questions and answer theirs.",
-    "zh": "在编辑器中撰写设计文档并提交，同时通过聊天向面试官提问、回答对方的问题。"
-   },
-   "scoring": {
-    "en": "Each round is graded 0–100 on its own: mostly correctness of the estimates and design, plus speed, answering the interviewer, clarifying questions, the post-change numbers and a review; each hint taken costs 3 points.",
-    "zh": "每轮单独按 0–100 分评定：以估算与设计的正确性为主，另含速度、回答面试官、澄清问题、需求变更后的数字以及复盘等项；每使用一次提示扣 3 分。"
    },
    "setup": {
     "en": "Two seats, the candidate and an interviewer agent: a 5-minute warm-up problem that always runs its full length, then two scored 45-minute rounds on different problems, separated by a ready phase of up to 5 minutes that ends once both sides are ready.",
@@ -3502,7 +3112,7 @@
    "name": {
     "en": "Control room"
    },
-   "suite": "learn",
+   "suite": "learning",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -3550,7 +3160,7 @@
    "name": {
     "en": "Novel game tutorial"
    },
-   "suite": "learn",
+   "suite": "learning",
    "category": "planning",
    "rounds": 3,
    "seats": 1,
@@ -3598,7 +3208,7 @@
    "name": {
     "en": "Onboarding course"
    },
-   "suite": "learn",
+   "suite": "learning",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -3647,7 +3257,7 @@
    "name": {
     "en": "Halyard: bracket desk"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -3696,7 +3306,7 @@
    "name": {
     "en": "Trading desk: VWAP execution"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -3745,7 +3355,7 @@
    "name": {
     "en": "Futures cup: a paper-trading contest"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -3794,7 +3404,7 @@
    "name": {
     "en": "Trading desk: K-line spot"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -3843,7 +3453,7 @@
    "name": {
     "en": "Trading desk: K-line trader"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -3892,7 +3502,7 @@
    "name": {
     "en": "Trading desk: margin"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -3941,7 +3551,7 @@
    "name": {
     "en": "Trading desk: market watch"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -3990,7 +3600,7 @@
    "name": {
     "en": "Trading desk: options"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -4039,7 +3649,7 @@
    "name": {
     "en": "Trading desk: perpetuals"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -4088,7 +3698,7 @@
    "name": {
     "en": "Trading desk: prop challenge"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -4137,7 +3747,7 @@
    "name": {
     "en": "Trading desk: tender offers"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -4186,7 +3796,7 @@
    "name": {
     "en": "Halyard: trade surveillance"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -4235,7 +3845,7 @@
    "name": {
     "en": "Trading terminal"
    },
-   "suite": "markets",
+   "suite": "trading",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -4671,55 +4281,6 @@
     "zh": "先进行 5 分钟不计分的练习，随后是 3 个各 5 分钟的计分轮次，轮次之间设有最长 5 分钟的准备阶段（可再次练习）。"
    }
   },
-  "spreadsheet-ops": {
-   "id": "spreadsheet-ops",
-   "name": {
-    "en": "Spreadsheet ops"
-   },
-   "suite": "shop",
-   "category": "work",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 720,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "desktop-app",
-    "input": [
-     "mouse",
-     "keys"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "slow",
-    "horizon": "session",
-    "opponent": "none",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Keeps a tea shop's LibreOffice Calc stock workbook correct from a messy live feed and answers timed questions.",
-    "zh": "根据杂乱的实时消息流维护茶叶店的 LibreOffice Calc 库存表，并按时回答店主的提问。"
-   },
-   "overview": {
-    "en": "The agent keeps a small tea shop's stock workbook right during a busy afternoon while the owner is away at a market stall. A live feed brings web orders, stall sales under staff nicknames, a wholesale order in cases, cancellations, returns, a shelf count, a supplier delivery and questions that need answers within minutes, and it contains duplicates and corrections, so every update must be checked before it goes into the sheet.",
-    "zh": "店主去集市摆摊的繁忙午后，智能体要替一家小茶叶店维护库存表。实时消息流里不断涌来网店订单、店员用昵称报来的摊位销量、按箱计的批发订单、取消、退货、货架盘点、供货到货，以及需要在几分钟内答复的提问；消息中还夹杂重复和更正，每次更新都得先核实再写进表格。"
-   },
-   "observe": {
-    "en": "The real LibreOffice Calc on the left with the shop's workbook (notes, stock, orders, requests and reorder sheets), and the shop's message feed on the right.",
-    "zh": "屏幕左侧是真正的 LibreOffice Calc，打开着店铺工作簿（备注、库存、订单、提问和补货等工作表），右侧是店铺消息流。"
-   },
-   "act": {
-    "en": "Clicks cells and sheet tabs, types values and formulas, saves the file, and scrolls the feed, by mouse and keyboard.",
-    "zh": "用鼠标和键盘点击单元格与工作表标签、输入数值和公式、保存文件，并滚动消息流。"
-   },
-   "scoring": {
-    "en": "Points come from correct on-hand counts, timely answers to requests and correct reorder lines, read from the saved file only; wrong changes cost points. Each round is scored on its own and normalised to 100.",
-    "zh": "仅依据已保存的文件计分：库存数量正确、按时回答提问以及补货行正确均可得分，错误改动会扣分。每轮单独计分，并折算为百分制。"
-   },
-   "setup": {
-    "en": "A 5-minute unscored practice, then three scored 12-minute rounds, with a ready phase of up to 5 minutes (practice again) between rounds.",
-    "zh": "先进行 5 分钟不计分的练习，随后是 3 个各 12 分钟的计分轮次，轮次之间设有最长 5 分钟的准备阶段（可再次练习）。"
-   }
-  },
   "oncall-incident": {
    "id": "oncall-incident",
    "name": {
@@ -4774,7 +4335,7 @@
    "name": {
     "en": "Courier app (delivery rider on a phone)"
    },
-   "suite": "shop",
+   "suite": "ops",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -4822,7 +4383,7 @@
    "name": {
     "en": "Mobile 2FA sign-up (several apps on a phone)"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -4871,7 +4432,7 @@
    "name": {
     "en": "Phone taps (smoke test of the phone)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -4919,7 +4480,7 @@
    "name": {
     "en": "Phone typing (on-screen keyboard)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -4967,7 +4528,7 @@
    "name": {
     "en": "Aim test (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5015,7 +4576,7 @@
    "name": {
     "en": "Chimp test (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5063,7 +4624,7 @@
    "name": {
     "en": "Number memory (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5112,7 +4673,7 @@
    "name": {
     "en": "Reaction time (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5160,7 +4721,7 @@
    "name": {
     "en": "Sequence memory (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5208,7 +4769,7 @@
    "name": {
     "en": "Typing test (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5256,7 +4817,7 @@
    "name": {
     "en": "Verbal memory (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5304,7 +4865,7 @@
    "name": {
     "en": "Visual memory (Human Benchmark rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5352,7 +4913,7 @@
    "name": {
     "en": "Symbol digit substitution (UK Biobank rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5400,7 +4961,7 @@
    "name": {
     "en": "Trail making A (UK Biobank rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5448,7 +5009,7 @@
    "name": {
     "en": "Trail making B (UK Biobank rules)"
    },
-   "suite": "psych",
+   "suite": "humanbench",
    "category": "tests",
    "rounds": 3,
    "seats": 1,
@@ -5683,54 +5244,6 @@
     "zh": "最长 5 分钟不计分练习，之后是 3 轮各 5 分钟的计分回合，回合间有最长 5 分钟的准备阶段（可继续练习）；单人进行。"
    }
   },
-  "robot-grocery-sort": {
-   "id": "robot-grocery-sort",
-   "name": {
-    "en": "Grocery sort (robot arm)"
-   },
-   "suite": "robot",
-   "category": "robot",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "game-3d",
-    "input": [
-     "keys"
-    ],
-    "time_pressure": "self-paced",
-    "decision_window": "slow",
-    "horizon": "minutes",
-    "opponent": "none",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Teleoperate a simulated Franka arm to sort four groceries into their own bin compartments.",
-    "zh": "遥操作仿真 Franka 机械臂，把四件杂货分拣到各自的分格中。"
-   },
-   "overview": {
-    "en": "The agent teleoperates a simulated Franka Panda arm in MuJoCo (robosuite's PickPlace scene) with the keyboard, picking a milk carton, a loaf of bread, a cereal box and a can out of the left bin and placing each in its own compartment of the right bin. Sorted or dropped items return to the left bin, so the work never runs out. The arm moves only while keys are held, so grasps and placements require closed-loop control from the live camera views.",
-    "zh": "智能体用键盘遥操作 MuJoCo 中的仿真 Franka Panda 机械臂（robosuite 的 PickPlace 场景），从左侧收纳箱中取出牛奶盒、面包、麦片盒和易拉罐，分别放入右侧容器中各自的分格。已分拣或掉落的物品会回到左箱，任务永不枯竭。机械臂只在按住按键时移动，抓取与放置都需要依据实时画面进行闭环控制。"
-   },
-   "observe": {
-    "en": "A front view of the robot over the two bins, a top-down view of the bins at the top right, and a status panel with items placed and the gripper state; on-screen messages announce scores and drops.",
-    "zh": "左侧是从桌前望向机器人与两个箱子的主视图，右上是箱子的俯视图，另有显示已放置物品与夹爪状态的面板；得分或掉落时画面上会有提示。"
-   },
-   "act": {
-    "en": "Moves the gripper with W/S, A/D and R/F, rotates it with Q/E, and opens or closes it with Space; holding Shift gives fine, slow movement.",
-    "zh": "W/S、A/D、R/F 移动夹爪，Q/E 旋转，空格开合夹爪；按住 Shift 可低速精细移动。"
-   },
-   "scoring": {
-    "en": "+1 per item that comes to rest in its own compartment; a wrong compartment or a drop earns nothing. There are no deaths; one run lasts the whole round, and each round is scored on its own.",
-    "zh": "每件物品稳稳落入其专属分格得 1 分；放错分格或掉落不得分。没有阵亡，一局贯穿整轮，各轮独立计分。"
-   },
-   "setup": {
-    "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, separated by ready phases of up to 5 minutes (practice again); single player.",
-    "zh": "最长 5 分钟不计分练习，之后是 3 轮各 5 分钟的计分回合，回合间有最长 5 分钟的准备阶段（可继续练习）；单人进行。"
-   }
-  },
   "robot-humanoid-slalom": {
    "id": "robot-humanoid-slalom",
    "name": {
@@ -5880,7 +5393,7 @@
    "name": {
     "en": "Auction house"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "money",
    "rounds": 3,
    "seats": 1,
@@ -5929,7 +5442,7 @@
    "name": {
     "en": "Shop and return on the phone"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -5978,7 +5491,7 @@
    "name": {
     "en": "Shop and return"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -6027,7 +5540,7 @@
    "name": {
     "en": "Ticket on-sale"
    },
-   "suite": "shop",
+   "suite": "shopping",
    "category": "work",
    "rounds": 3,
    "seats": 1,
@@ -6071,61 +5584,12 @@
     "zh": "先进行 5 分钟不计分的练习，随后是 3 个各 5 分钟的计分轮次，轮次之间设有最长 5 分钟的准备阶段（可再次练习）。"
    }
   },
-  "travel-rebook": {
-   "id": "travel-rebook",
-   "name": {
-    "en": "Travel rebook"
-   },
-   "suite": "shop",
-   "category": "work",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "web",
-    "input": [
-     "mouse",
-     "keys"
-    ],
-    "time_pressure": "soft",
-    "decision_window": "minute",
-    "horizon": "session",
-    "opponent": "bot",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "After a flight cancellation, rebooks a family together within rules and budget, then fixes hotel and car.",
-    "zh": "航班取消后，在规则与预算内为一家人改签并安排连座，再同步调整酒店和租车。"
-   },
-   "overview": {
-    "en": "The family's flight is cancelled and the agent must rebook everyone in the airline's app so they reach the destination by a local deadline, within an extra-cost limit, seated together on every leg, then move the hotel and rental car to match. The itinerary list is full of options that look right but break a rule, and held seats expire on a timer, so each choice has to be checked against the waiver rules quickly before confirming.",
-    "zh": "全家的航班被取消，智能体要在航空公司应用中为所有人改签：在当地时间截止前抵达目的地、额外花费不超上限、每段航程都坐在一起，然后同步调整酒店和租车。候选行程中有不少看似合适却违反规则的选项，暂留的座位又有倒计时，因此每个选择都得迅速对照豁免规则核实后再确认。"
-   },
-   "observe": {
-    "en": "An airline manage-trip site in the browser with tabs for the trip, flight changes, seats, hotel, car and rules, a pinned note with the family's needs, and a trip panel with the hold timer, chosen flights, seats and extra cost.",
-    "zh": "浏览器中的航空公司行程管理网站，含行程、改签、选座、酒店、租车和规则等标签页，另有写着家庭需求的置顶便签，以及显示暂留倒计时、所选航班、座位和额外费用的行程面板。"
-   },
-   "act": {
-    "en": "Clicks tabs, fares and seats, confirms flights, and edits hotel and car dates and times in the browser.",
-    "zh": "在浏览器中点击标签页、票价和座位，确认新航班，并修改酒店与租车的日期和时间。"
-   },
-   "scoring": {
-    "en": "Out of 10: points for an allowed, on-time itinerary, staying within budget, seating the family together, and updating the hotel and the car; broken rules and children in exit rows cost points. Each round is scored on its own.",
-    "zh": "满分 10 分：选择合规且准时的行程、不超预算、全家连座、更新酒店和租车均可得分；违反规则或让儿童坐在紧急出口排会被扣分。每轮单独计分。"
-   },
-   "setup": {
-    "en": "A 5-minute unscored practice, then three scored 5-minute rounds, with a ready phase of up to 5 minutes (practice again) between rounds.",
-    "zh": "先进行 5 分钟不计分的练习，随后是 3 个各 5 分钟的计分轮次，轮次之间设有最长 5 分钟的准备阶段（可再次练习）。"
-   }
-  },
   "air-traffic": {
    "id": "air-traffic",
    "name": {
     "en": "Air traffic control"
    },
-   "suite": "sim",
+   "suite": "simulation",
    "category": "planning",
    "rounds": 3,
    "seats": 1,
@@ -6174,7 +5638,7 @@
    "name": {
     "en": "Live streamer"
    },
-   "suite": "meetings",
+   "suite": "calls",
    "category": "conversation",
    "rounds": 3,
    "seats": 1,
@@ -6320,7 +5784,7 @@
    "name": {
     "en": "Stand-up meeting"
    },
-   "suite": "meetings",
+   "suite": "calls",
    "category": "conversation",
    "rounds": 3,
    "seats": 1,

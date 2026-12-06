@@ -5,8 +5,8 @@
    "zh": "ChronOS：通过人机接口设备的实时编程"
   },
   "subtitle": {
-   "en": "A benchmark of 131 computer-use tasks where coding agents work strictly through a human screen and input devices",
-   "zh": "面向编程智能体的计算机操作基准：涵盖 131 项任务，完全通过人类的屏幕与输入设备交互"
+   "en": "A benchmark of {scored} scored computer-use tasks where coding agents work strictly through a human screen and input devices",
+   "zh": "面向编程智能体的计算机操作基准：涵盖 {scored} 项计分任务，完全通过人类的屏幕与输入设备交互"
   },
   "one_liner": {
    "en": "Put a coding agent in front of a desktop it can reach only through a screen, speakers, mouse and keyboard: it writes its own bots to keep pace, outperforms humans wherever a script suffices, and still falls far short of skilled players where it does not.",
@@ -75,8 +75,8 @@
     "zh": "基准构建：ChronOS"
    },
    "lead": {
-    "en": "131 computer-use tasks across 18 suites, all built for a person behind the screen and evaluated under a single unified protocol.",
-    "zh": "涵盖 18 个套件、共 131 项计算机操作任务，全部面向屏幕前的人类设计，并在同一套统一规程下运行。"
+    "en": "{scored} scored computer-use tasks across 18 suites, all built for a person behind the screen and evaluated under a single unified protocol.",
+    "zh": "涵盖 18 个套件、共 {scored} 项计分的计算机操作任务，全部面向屏幕前的人类设计，并在同一套统一规程下运行。"
    },
    "bullets": [
     {
@@ -113,40 +113,40 @@
    },
    "bullets": [
     {
-     "en": "2D Action Control (19 tasks): jumps, shots, dodges, combos, and last hits timed within a second on a 2D playfield or a top-down map.",
-     "zh": "2D 动作操控（19 项任务）：在 2D 画面或俯视地图上，跳跃、射击、闪避、连招与补刀都要在一秒之内精准完成。"
+     "en": "2D Action Control ({n:reflex2d} tasks): jumps, shots, dodges, combos, and last hits timed within a second on a 2D playfield or a top-down map.",
+     "zh": "2D 动作操控（{n:reflex2d} 项任务）：在 2D 画面或俯视地图上，跳跃、射击、闪避、连招与补刀都要在一秒之内精准完成。"
     },
     {
-     "en": "3D Aiming & Navigation (15 tasks): moving, turning the camera, and aiming with mouse and keys in a first- or third-person world, e.g., CS2, Minecraft, and Doom.",
-     "zh": "3D 瞄准与导航（15 项任务）：在第一或第三人称 3D 世界中用键鼠移动、转动视角并瞄准，例如 CS2、Minecraft 和 Doom。"
+     "en": "3D Aiming & Navigation ({n:game3d} tasks): moving, turning the camera, and aiming with mouse and keys in a first- or third-person world, e.g., CS2, Minecraft, and Doom.",
+     "zh": "3D 瞄准与导航（{n:game3d} 项任务）：在第一或第三人称 3D 世界中用键鼠移动、转动视角并瞄准，例如 CS2、Minecraft 和 Doom。"
     },
     {
-     "en": "Planning & Strategy (17 tasks): moves whose payoff comes later—routes, placements, exploration, crafting orders, and macro play (Tetris, Minesweeper, chess puzzles, air-traffic control, Dota 2 against bots).",
-     "zh": "规划与策略（17 项任务）：收益滞后显现的策略决策，包括路线规划、位置摆放、探索、合成顺序与整体运营（俄罗斯方块、扫雷、国际象棋战术题、空中交通管制、Dota 2 人机对战）。"
+     "en": "Planning & Strategy ({n:planning} tasks): moves whose payoff comes later—routes, placements, exploration, crafting orders, and macro play (Tetris, Minesweeper, chess puzzles, air-traffic control, Dota 2 against bots).",
+     "zh": "规划与策略（{n:planning} 项任务）：收益滞后显现的策略决策，包括路线规划、位置摆放、探索、合成顺序与整体运营（俄罗斯方块、扫雷、国际象棋战术题、空中交通管制、Dota 2 人机对战）。"
     },
     {
-     "en": "Multi-Agent Cooperation & Competition (8 tasks): sharing a game with another evaluated agent as teammate or rival—a shared kitchen, co-op Doom, paired Minecraft builds, deathmatch, and fighting.",
-     "zh": "多智能体协作与对抗（8 项任务）：与另一名受测智能体同场，或为队友、或为对手，如共用厨房、合作模式 Doom、双人 Minecraft 建造、死斗与格斗。"
+     "en": "Multi-Agent Cooperation & Competition ({n:multiagent} tasks): sharing a game with another evaluated agent as teammate or rival—a shared kitchen, co-op Doom, paired Minecraft builds, deathmatch, and fighting.",
+     "zh": "多智能体协作与对抗（{n:multiagent} 项任务）：与另一名受测智能体同场，或为队友、或为对手，如共用厨房、合作模式 Doom、双人 Minecraft 建造、死斗与格斗。"
     },
     {
-     "en": "High-Frequency Trading & Decision Making (13 tasks): trading, betting, bidding, or taking offers as prices and odds move—spot, margin, perpetual, and options desks, in-play betting, and an auction house.",
-     "zh": "高频交易决策（13 项任务）：在不断变动的价格与赔率下交易、下注、竞价或接单，涵盖现货、杠杆、永续合约与期权交易台、赛中滚球投注及拍卖行。"
+     "en": "High-Frequency Trading & Decision Making ({n:money} tasks): trading, betting, bidding, or taking offers as prices and odds move—spot, margin, perpetual, and options desks, in-play betting, and an auction house.",
+     "zh": "高频交易决策（{n:money} 项任务）：在不断变动的价格与赔率下交易、下注、竞价或接单，涵盖现货、杠杆、永续合约与期权交易台、赛中滚球投注及拍卖行。"
     },
     {
-     "en": "Conversational Interaction (12 tasks): reaching an outcome with people through live turn-taking by chat, mail, and voice—refund chats and mail, phone disputes, emergency calls, voice interviews, and a live stream.",
-     "zh": "对话交互（12 项任务）：通过聊天、邮件与语音的多轮实时互动争取目标结果，涵盖退款聊天与邮件、电话申诉、紧急呼叫、语音面试及直播互动。"
+     "en": "Conversational Interaction ({n:conversation} tasks): reaching an outcome with people through live turn-taking by chat, mail, and voice—refund chats and mail, phone disputes, emergency calls, voice interviews, and a live stream.",
+     "zh": "对话交互（{n:conversation} 项任务）：通过聊天、邮件与语音的多轮实时互动争取目标结果，涵盖退款聊天与邮件、电话申诉、紧急呼叫、语音面试及直播互动。"
     },
     {
-     "en": "On-Call Work & Monitoring (22 tasks): running jobs and errands accurately in realistic apps while watching for changes—calendar and expenses, live-coding interviews, flash sales, and a CCTV wall.",
-     "zh": "值班工作与监控（22 项任务）：在逼真的应用中限时办妥各类事务并持续盯守变化，涵盖日程与报销、现场编程面试、限时抢购及监控墙值守。"
+     "en": "On-Call Work & Monitoring ({n:work} tasks): running jobs and errands accurately in realistic apps while watching for changes—calendar and expenses, live-coding interviews, flash sales, and a CCTV wall.",
+     "zh": "值班工作与监控（{n:work} 项任务）：在逼真的应用中限时办妥各类事务并持续盯守变化，涵盖日程与报销、现场编程面试、限时抢购及监控墙值守。"
     },
     {
-     "en": "Cognitive Tests & CAPTCHAs (17 tasks): published tests of perception, memory, reaction, and typing speed, plus CAPTCHA-style puzzles (Human Benchmark, trail making, phone typing).",
-     "zh": "认知测试与验证码（17 项任务）：公开的感知、记忆、反应与打字速度测试，以及验证码类谜题（Human Benchmark、连线测验、手机触屏打字）。"
+     "en": "Cognitive Tests & CAPTCHAs ({n:tests} tasks): published tests of perception, memory, reaction, and typing speed, plus CAPTCHA-style puzzles (Human Benchmark, trail making, phone typing).",
+     "zh": "认知测试与验证码（{n:tests} 项任务）：公开的感知、记忆、反应与打字速度测试，以及验证码类谜题（Human Benchmark、连线测验、手机触屏打字）。"
     },
     {
-     "en": "Robot Teleoperation (8 tasks): driving a simulated robot arm, quadruped, drone, or humanoid with keyboard and mouse, as a remote operator would (grocery sorting, LIBERO-Goal, humanoid goalkeeper).",
-     "zh": "机器人遥操作（8 项任务）：像远程操作员一样，用键鼠操控仿真机械臂、机器狗、无人机或人形机器人（杂货分拣、LIBERO-Goal、人形守门员）。"
+     "en": "Robot Teleoperation ({n:robot} tasks): driving a simulated robot arm, quadruped, drone, or humanoid with keyboard and mouse, as a remote operator would (grocery sorting, LIBERO-Goal, humanoid goalkeeper).",
+     "zh": "机器人遥操作（{n:robot} 项任务）：像远程操作员一样，用键鼠操控仿真机械臂、机器狗、无人机或人形机器人（杂货分拣、LIBERO-Goal、人形守门员）。"
     }
    ]
   },
@@ -246,8 +246,8 @@
       "zh": "外围框架决定了模型的能力边界"
      },
      "detail": {
-      "en": "Same model, same tasks: Claude Opus 5.5 acting one GUI call at a time scored at most 3 points in a round of Tetris or Snake; in Claude Code, with a shell and workspace, it scored at least 82. The gap narrows on tasks that wait for the agent, such as a claims mailbox or a CCTV shift.",
-      "zh": "同样的模型、同样的任务：当 Claude Opus 5.5 每次只发一步 GUI 操作时，在俄罗斯方块或贪吃蛇中单轮最高仅得 3 分；而在拥有命令行与工作区的 Claude Code 中，单轮最低也能拿到 82 分。在会等待智能体操作的慢节奏任务（如处理理赔邮箱、监控室值班）上，两者的差距则明显缩小。"
+      "en": "Same model, same tasks: Claude Opus 5.5 acting one GUI call at a time scored at most 3 points in a round of Tetris or Snake; in Claude Code, with a shell and workspace, it scored at least 82. The gap narrows on tasks that wait for the agent, such as a CCTV shift.",
+      "zh": "同样的模型、同样的任务：当 Claude Opus 5.5 每次只发一步 GUI 操作时，在俄罗斯方块或贪吃蛇中单轮最高仅得 3 分；而在拥有命令行与工作区的 Claude Code 中，单轮最低也能拿到 82 分。在会等待智能体操作的慢节奏任务（如监控室值班）上，两者的差距则明显缩小。"
      },
      "number": {
       "value": "3 vs 82",
@@ -282,14 +282,14 @@
       "zh": "GPT-6.2 Sol 领跑总榜，GPT-6.1 Sol 与 Claude Opus 5.5 紧随其后"
      },
      "detail": {
-      "en": "Overall relative scores: GPT-6.2 Sol 0.83, GPT-6.1 Sol 0.77, Claude Opus 5.5 0.73, Claude Sonnet 5.5 0.57. The top-three gaps do not survive correction for multiple comparisons. The open-weight models (0.30 to 0.35) score close to GPT-6 Luna (0.35); the idle and random baselines (0.13, 0.17) sit below every agent. Snapshot of a run still in progress, over the 65 tasks summed so far.",
-      "zh": "总体相对分依次为：GPT-6.2 Sol 0.83、GPT-6.1 Sol 0.77、Claude Opus 5.5 0.73、Claude Sonnet 5.5 0.57。前三名之间的差距经多重比较校正后并不显著。三款开源权重模型（0.30 至 0.35）得分与 GPT-6 Luna（0.35）接近；静止与随机基线（0.13、0.17）均低于所有智能体。数据来自仍在进行的评测中期快照，涵盖目前已汇总的 65 项任务。"
+      "en": "Overall relative scores: GPT-6.2 Sol 0.82, GPT-6.1 Sol 0.75, Claude Opus 5.5 0.70, Claude Sonnet 5.5 0.58. The open-weight models (0.32 to 0.36) score close to GPT-6 Luna (0.36). Interim snapshot of a run still in progress, over the 92 scored tasks summed so far.",
+      "zh": "总体相对分依次为：GPT-6.2 Sol 0.82、GPT-6.1 Sol 0.75、Claude Opus 5.5 0.70、Claude Sonnet 5.5 0.58。三款开源权重模型（0.32 至 0.36）得分与 GPT-6 Luna（0.36）接近。数据来自仍在进行的评测中期快照，涵盖目前已汇总的 92 项计分任务。"
      },
      "number": {
-      "value": "0.83",
+      "value": "0.82",
       "label": {
-       "en": "GPT-6.2 Sol overall relative score (95% CI 0.79-0.87)",
-       "zh": "GPT-6.2 Sol 总体相对分（95% 置信区间 0.79-0.87）"
+       "en": "GPT-6.2 Sol overall relative score (95% CI: 0.78–0.86)",
+       "zh": "GPT-6.2 Sol 的总体相对得分（95% 置信区间：0.78–0.86）"
       }
      },
      "interim": false
@@ -374,8 +374,8 @@
      "zh": "在反应速度测试上胜过人类说明不了太多问题；在判断力与操作技巧无法靠脚本实现的领域，智能体距离人类高手依然很远。"
     },
     {
-     "en": "ChronOS offers one unified protocol, 131 tasks across 9 categories, and a cap-free win-rate ranking to track this progress.",
-     "zh": "ChronOS 提供了一套统一规程、9 大类别共 131 项任务，以及不设上限的对战胜率排名，用以持续追踪这一领域的进展。"
+     "en": "ChronOS offers one unified protocol, {scored} scored tasks across 9 categories, and a cap-free win-rate ranking to track this progress.",
+     "zh": "ChronOS 提供了一套统一规程、9 大类别共 {scored} 项计分任务，以及不设上限的对战胜率排名，用以持续追踪这一领域的进展。"
     }
    ]
   }
@@ -391,7 +391,7 @@
     "en": "Jumps, shots, dodges, combos, and last hits timed within a second on a 2D playfield or a top-down map.",
     "zh": "在 2D 场景或俯视地图上，跳跃、射击、闪避、连招与补刀皆需在一秒内精准完成。"
    },
-   "n_tasks": 19,
+   "n_tasks": 22,
    "tasks": [
     {
      "id": "breakout",
@@ -559,14 +559,14 @@
      }
     },
     {
-     "id": "ddnet-mud",
+     "id": "dota2-last-hit",
      "name": {
-      "en": "DDNet Mud",
-      "zh": "DDNet 跑跳竞速"
+      "en": "Dota 2 Last Hit",
+      "zh": "Dota 2 对线补刀"
      },
      "desc": {
-      "en": "Race official run-and-jump DDNet solo maps, with a new map each round. Scored as reference time divided by best time.",
-      "zh": "在跑跳类 DDNet 官方单人地图中竞速，每轮切换新图；得分为参考用时除以最佳用时。"
+      "en": "The agent times killing blows on middle-lane creeps in Dota 2. Score: last hits plus denies, minus 5 points per death.",
+      "zh": "智能体在 Dota 2 中路对线并对小兵完成最后一击；得分为正补数加反补数，每死亡一次扣 5 分。"
      }
     },
     {
@@ -590,17 +590,6 @@
       "en": "Battle a level-5 CPU opponent round after round in Ikemen GO. Scored by damage dealt, +50 per KO win, and -50 for every other round.",
       "zh": "在 Ikemen GO 中与 5 级 CPU 对手连续多回合交锋；按造成的伤害计分，KO 获胜的回合加 50 分，其余回合扣 50 分。"
      }
-    },
-    {
-     "id": "dota2-last-hit",
-     "name": {
-      "en": "Dota 2 Last Hit",
-      "zh": "Dota 2 对线补刀"
-     },
-     "desc": {
-      "en": "The agent times killing blows on middle-lane creeps in Dota 2. Score: last hits plus denies, minus 5 points per death.",
-      "zh": "智能体在 Dota 2 中路对线并对小兵完成最后一击；得分为正补数加反补数，每死亡一次扣 5 分。"
-     }
     }
    ]
   },
@@ -614,7 +603,7 @@
     "en": "Moving, looking around, and aiming with mouse and keyboard in first- or third-person 3D worlds, such as CS2, Minecraft, and Doom.",
     "zh": "在第一或第三人称 3D 世界中使用键鼠完成移动、视角控制与瞄准，例如 CS2、Minecraft 和 Doom。"
    },
-   "n_tasks": 15,
+   "n_tasks": 8,
    "tasks": [
     {
      "id": "cs2-5v5",
@@ -793,7 +782,7 @@
     "en": "Decisions whose payoff comes later: routing, placement, exploration, crafting orders, and macro play (Tetris, Minesweeper, chess puzzles, air-traffic control, Dota 2 against bots).",
     "zh": "回报滞后的长远决策：路线规划、空间摆放、地图探索、合成顺序与整体运营（俄罗斯方块、扫雷、国际象棋战术题、空中交通管制、Dota 2 人机对战）。"
    },
-   "n_tasks": 17,
+   "n_tasks": 16,
    "tasks": [
     {
      "id": "hextris",
@@ -892,17 +881,6 @@
      "desc": {
       "en": "The agent steers Winky through dungeon corridors and rooms in the original Atari 2600 Venture, claiming treasures and shooting monsters; scored by game points.",
       "zh": "智能体在原版雅达利 2600《Venture》中操控 Winky 穿行于地牢走廊与房间，夺取宝藏并射杀怪物；得分为游戏内分数。"
-     }
-    },
-    {
-     "id": "chess-puzzles",
-     "name": {
-      "en": "Chess Puzzles",
-      "zh": "国际象棋战术题"
-     },
-     "desc": {
-      "en": "The agent solves rated Lichess tactics puzzles on a Lichess-style site, updating its Glicko-2 puzzle rating after each board; the score is final rating minus 400.",
-      "zh": "智能体在类 Lichess 网站上解答分级国际象棋战术题，每道题实时更新其 Glicko-2 战术积分；得分为最终积分减去 400。"
      }
     },
     {
@@ -1096,7 +1074,7 @@
     "en": "Trade, bet, bid, or take offers on the fly as prices and odds shift—spanning spot, margin, perpetual, and options desks, in-play betting, and live auctions.",
     "zh": "在瞬息万变的价格与赔率中实时交易、下注、竞拍或接单：涵盖现货、杠杆、永续合约与期权交易台，以及滚球投注和拍卖行。"
    },
-   "n_tasks": 13,
+   "n_tasks": 16,
    "tasks": [
     {
      "id": "live-betting",
@@ -1253,7 +1231,7 @@
     "en": "Negotiating real-time outcomes through multi-turn dialogue across refund chats and emails, phone disputes, emergency dispatch calls, voice interviews, and live streams.",
     "zh": "通过多轮实时沟通达成目标：涵盖在线与邮件退款交涉、电话账单申诉、急救调度通话、全语音面试及互动直播。"
    },
-   "n_tasks": 12,
+   "n_tasks": 9,
    "tasks": [
     {
      "id": "group-chat-planner",
@@ -1278,17 +1256,6 @@
      }
     },
     {
-     "id": "claim-mail",
-     "name": {
-      "en": "Claim Mail",
-      "zh": "邮件理赔追偿"
-     },
-     "desc": {
-      "en": "Pursue compensation owed to a customer by three companies over email, citing policy terms and evidence while rejecting inferior offers; scored by the share of funds recovered.",
-      "zh": "通过邮件向三家公司为客户追索应得赔偿，援引条款与证据并拒绝缩水补偿方案；按实际追回金额的比例计分。"
-     }
-    },
-    {
      "id": "dispute-call",
      "name": {
       "en": "Dispute Call",
@@ -1300,17 +1267,6 @@
      }
     },
     {
-     "id": "mobile-refund-chat",
-     "name": {
-      "en": "Mobile Refund Chat",
-      "zh": "移动端客服退费"
-     },
-     "desc": {
-      "en": "Use an on-screen mobile keyboard inside a phone support app to resolve three order issues for a customer; scored by the share of funds recovered.",
-      "zh": "在手机客服应用中通过屏幕软键盘打字沟通，为客户处理三笔问题订单的维权退费；按追回金额的比例计分。"
-     }
-    },
-    {
      "id": "price-negotiation",
      "name": {
       "en": "Price Negotiation",
@@ -1319,17 +1275,6 @@
      "desc": {
       "en": "Bargain with automated sellers for two items on a secondhand marketplace while racing a rival buyer; scored on how far below the walk-away price each deal closes.",
       "zh": "在二手交易平台上与卖家就两件商品讨价还价，同时与竞争买家抢先成交；成交价低于底线预算越多，得分越高。"
-     }
-    },
-    {
-     "id": "refund-chat",
-     "name": {
-      "en": "Refund Chat",
-      "zh": "在线客服退款交涉"
-     },
-     "desc": {
-      "en": "Negotiate three order issues in a store's customer support chat using policy terms and evidence while declining voucher substitutes; scored by the share of funds recovered.",
-      "zh": "在商家在线客服聊天中凭条款和证据处理三笔订单纠纷，拒绝代金券妥协并争取现金退款；按追回金额的比例计分。"
      }
     },
     {
@@ -1399,30 +1344,8 @@
     "en": "Completing realistic jobs and errands in apps: calendars and expenses, live-coding interviews, flash sales, and a CCTV wall.",
     "zh": "在仿真应用中限时完成各类工作与日常事务：日程与报销、现场编程面试、限时抢购，以及监控墙值班。"
    },
-   "n_tasks": 22,
+   "n_tasks": 19,
    "tasks": [
-    {
-     "id": "calendar-assistant",
-     "name": {
-      "en": "Calendar Assistant",
-      "zh": "日程助理"
-     },
-     "desc": {
-      "en": "Manages a manager's email and calendar, resolving six incoming meeting threads under their rules; scored on threads settled correctly minus penalties.",
-      "zh": "代管经理的邮箱与日程，按其规则处理六封新到的会议邮件；按正确敲定的邮件数计分，违规扣分。"
-     }
-    },
-    {
-     "id": "expense-report",
-     "name": {
-      "en": "Expense Report",
-      "zh": "报销单填报"
-     },
-     "desc": {
-      "en": "Compiles a policy-compliant expense report from receipt photos, submits it, and responds to the manager; scored on correct line items minus over-claims.",
-      "zh": "根据收据照片填写合规报销单、提交审核并回复经理；按准确填报的明细项计分，超额申报扣分。"
-     }
-    },
     {
      "id": "flash-deals",
      "name": {
@@ -1454,17 +1377,6 @@
      "desc": {
       "en": "In a live interview, hand-writes NumPy forward and backward passes for a Transformer block or MoE layer; scored 0-100, weighted mostly toward correctness.",
       "zh": "在现场面试中，用 NumPy 手写 Transformer 模块或 MoE 层的前向与反向传播；满分 0-100 分，正确性占主要权重。"
-     }
-    },
-    {
-     "id": "iv-design",
-     "name": {
-      "en": "Interview: System Design",
-      "zh": "面试：系统设计"
-     },
-     "desc": {
-      "en": "In a live interview, drafts a system design, asking for hidden facts and adapting to a requirement change; scored 0-100, mostly on correctness.",
-      "zh": "在现场面试中撰写系统设计方案，主动追问隐藏信息并应对需求变更；满分 0-100 分，主要考察正确性。"
      }
     },
     {
@@ -1567,17 +1479,6 @@
      }
     },
     {
-     "id": "spreadsheet-ops",
-     "name": {
-      "en": "Spreadsheet Ops",
-      "zh": "库存表格维护"
-     },
-     "desc": {
-      "en": "Updates a shop's LibreOffice Calc inventory sheet from a live message feed and answers timed requests; scored on the saved file's correctness.",
-      "zh": "根据实时消息流更新门店的 LibreOffice Calc 库存表并回复限时查询；按最终保存文件的准确性计分。"
-     }
-    },
-    {
      "id": "oncall-incident",
      "name": {
       "en": "On-Call Incident",
@@ -1631,17 +1532,6 @@
       "en": "Competes against bot crowds to buy four adjacent concert seats as close to the stage as the budget allows; scored on seats, budget, and location.",
       "zh": "与抢票机器人同场竞速，在预算内买下四张连座且尽可能靠近舞台的演唱会门票；按连座情况、预算控制与座位位置计分。"
      }
-    },
-    {
-     "id": "travel-rebook",
-     "name": {
-      "en": "Travel Rebooking",
-      "zh": "行程改签"
-     },
-     "desc": {
-      "en": "After a cancellation, rebooks a family's flights within rules and budget with seats together, then fixes hotel and car reservations; scored 0-10.",
-      "zh": "航班取消后，在规则与预算内为一家人改签连座航班，并同步调整酒店与租车预订；满分 0-10 分。"
-     }
     }
    ]
   },
@@ -1655,7 +1545,7 @@
     "en": "Published benchmarks of perception, memory, reaction time, and typing speed, paired with CAPTCHA-style challenges (Human Benchmark, Trail Making, and phone typing).",
     "zh": "涵盖感知、记忆、反应与打字速度的公开基准测试，以及验证码类解谜挑战（包括 Human Benchmark、连线测验与手机打字）。"
    },
-   "n_tasks": 17,
+   "n_tasks": 4,
    "tasks": [
     {
      "id": "aim-trainer",
@@ -1856,7 +1746,7 @@
     "en": "Piloting a simulated robot arm, dog, drone, or humanoid via keyboard and mouse just like a remote operator (grocery sorting, LIBERO-Goal, humanoid goalkeeper).",
     "zh": "像远程操作员一样，通过键鼠操控仿真机械臂、机器狗、无人机或人形机器人（涵盖杂货分拣、LIBERO-Goal 基准任务及人形机器人守门）。"
    },
-   "n_tasks": 8,
+   "n_tasks": 7,
    "tasks": [
     {
      "id": "robot-dog-course",
@@ -1900,17 +1790,6 @@
      "desc": {
       "en": "The agent maneuvers a simulated Unitree H1 humanoid—balanced by a pretrained walking policy—across a goal line to block shots from three ball machines; scored by total saves.",
       "zh": "智能体操控由预训练步态策略保持平衡的宇树 H1 仿真人形机器人，在球门前移动以扑救三台发球机射出的球；按成功扑救次数计分。"
-     }
-    },
-    {
-     "id": "robot-grocery-sort",
-     "name": {
-      "en": "Robot Grocery Sort",
-      "zh": "机械臂杂货分拣"
-     },
-     "desc": {
-      "en": "Using the keyboard, the agent teleoperates a simulated Franka Panda arm to transfer four groceries from one bin into their designated compartments in another; scored by items resting in their own compartment.",
-      "zh": "智能体通过键盘遥操作仿真 Franka Panda 机械臂，将四件杂货从收纳箱移入另一容器各自的专属分格中；按最终稳妥落入对应分格的物品数计分。"
      }
     },
     {
@@ -1995,8 +1874,8 @@
   {
    "id": "harness_ablation",
    "caption": {
-    "en": "Claude Opus 5.5 in Claude Code vs. a GUI-only harness on the same 8 tasks; real-time arcade games show the largest gap.",
-    "zh": "Claude Opus 5.5 在 Claude Code 与纯 GUI 框架下、相同 8 项任务下的对比；实时街机游戏的差距最为显著。"
+    "en": "Claude Opus 5.5 in Claude Code vs. a GUI-only harness on the same 7 tasks; real-time arcade games show the largest gap.",
+    "zh": "Claude Opus 5.5 在 Claude Code 与纯 GUI 框架下、相同 7 项任务下的对比；实时街机游戏的差距最为显著。"
    }
   },
   {

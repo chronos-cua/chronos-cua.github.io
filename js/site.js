@@ -8,7 +8,13 @@
   var S = { lang: (store && store.getItem("ldb-lang")) || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"),
     filter: "all", tab: 0, sort: "rank", dir: 1, D: {} };
 
-  function t(o) { if (o == null) return ""; if (typeof o === "string") return o; return o[S.lang] || o.en || o.zh || ""; }
+  // {scored} and {n:<category>} in copy are filled from data (data/suites.json counts, the taxonomy's per-category counts)
+  function fill(x) {
+    if (x.indexOf("{") < 0) return x;
+    var sc = S.D.suites && S.D.suites.counts && S.D.suites.counts.scored;
+    return x.replace(/\{scored\}/g, sc != null ? sc : "").replace(/\{n:(\w+)\}/g, function (m, c) { var f = (tax() || []).filter(function (k) { return k.category_id === c; })[0]; return f ? f.n_tasks : m; });
+  }
+  function t(o) { if (o == null) return ""; if (typeof o === "string") return fill(o); return fill(o[S.lang] || o.en || o.zh || ""); }
   function L(k) { return t(U.t[k]); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -117,6 +123,8 @@
     liveTasks().forEach(function (id) { var su = suiteOf(id); if (!seen[su]) { seen[su] = 1; out.push(su); } });
     return out;
   }
+  function tallyOf(id) { var r = ((S.D.tasks && S.D.tasks.tasks) || {})[id]; return (r && r.tally) || "scored"; }
+  function tallyL(x) { return x === "interface-check" ? L("tl_check") : x === "not-counted" ? L("tl_notcounted") : ""; }
   function suiteClip(su) { var e = SU(su), ids = suiteTasks(su), id = e && e.cover; if (!id || ids.indexOf(id) < 0) id = ids[0]; return id; }
   function nTasks(n) { return n === 1 ? L("tp_task_1") : fmt("tp_tasks_n", { n: n }); }
   function suiteTile(su, big) {
@@ -133,9 +141,9 @@
     var strip = ids.map(function (x) {
       var cx = S.byTask && S.byTask[x];
       return '<a class="ss" href="#/task/' + esc(x) + '">' + (cx && cx.poster ? '<img loading="lazy" alt="" src="' + esc(asset(cx.poster)) + '">' : '<span class="noimg"></span>') +
-        '<span class="ssn">' + esc(tdName(x)) + '</span><span class="ssc">' + esc(catName(TD[x].category)) + "</span></a>";
+        '<span class="ssn">' + esc(tdName(x)) + '</span><span class="ssc">' + esc(catName(TD[x].category)) + (tallyL(tallyOf(x)) ? " · " + esc(tallyL(tallyOf(x))) : "") + "</span></a>";
     }).join("") + ((SU(su) || {}).upcoming || []).map(function (u) {
-      return '<span class="ss up"><span class="noimg"></span><span class="ssn">' + esc(t(u.name)) + '</span><span class="ssc">' + esc(L("vw_upcoming")) + "</span></span>";
+      return '<span class="ss up"><span class="noimg"></span><span class="ssn">' + esc(t(u.name)) + '</span><span class="ssc">' + esc(L("vw_upcoming")) + (tallyL(u.tally) ? " · " + esc(tallyL(u.tally)) : "") + "</span></span>";
     }).join("");
     var lb = $("#lightbox"); lb.className = "tzlb sulb";
     $(".lb-body", lb).innerHTML = '<video class="native" controls autoplay muted loop playsinline preload="auto" poster="' + esc(asset(clip.poster)) + '" src="' + esc(asset(clip.mp4)) + '"></video>' +
@@ -299,7 +307,7 @@
   function tkCard(id, chip) {
     var d = TDx()[id] || {}, clip = S.byTask && S.byTask[id];
     return '<a class="tk tkl" href="#/task/' + esc(id) + '">' + (clip && clip.poster ? '<img loading="lazy" alt="" src="' + esc(asset(clip.poster)) + '">' : '<span class="noimg"></span>') +
-      '<span class="tkb"><b>' + esc(tdName(id)) + '</b><span class="tks1">' + esc(t(d.summary)) + '</span><span class="tkc2">' + esc(chip) + "</span></span></a>";
+      '<span class="tkb"><b>' + esc(tdName(id)) + '</b><span class="tks1">' + esc(t(d.summary)) + '</span><span class="tkc2">' + esc(chip) + (tallyL(tallyOf(id)) ? ' · <i class="tly">' + esc(tallyL(tallyOf(id))) + "</i>" : "") + "</span></span></a>";
   }
   function tasksPage(cat) {
     // one view, organised by suite; each card carries its category as a chip. #/tasks/<category> narrows the view to one category.
@@ -309,7 +317,8 @@
     var body = ss.map(function (su) {
       var si = suiteInfo(su), mine = ids.filter(function (x) { return suiteOf(x) === su; });
       return '<section class="tpcat" id="s-' + su + '"><div class="tpch"><h2>' + esc(t(si.name)) + '</h2><span class="n">' + esc(nTasks(mine.length)) + "</span>" + (si.desc ? "<p>" + esc(t(si.desc)) + "</p>" : "") + "</div>" +
-        '<div class="tks">' + mine.map(function (x) { return tkCard(x, catName(TD[x].category)); }).join("") + "</div></section>";
+        '<div class="tks">' + mine.map(function (x) { return tkCard(x, catName(TD[x].category)); }).join("") +
+        (cat ? "" : ((SU(su) || {}).upcoming || []).map(function (u) { return '<span class="tk tkup"><span class="noimg"></span><span class="tkb"><b>' + esc(t(u.name)) + '</b><span class="tkc2">' + esc(L("vw_upcoming")) + (tallyL(u.tally) ? " · " + esc(tallyL(u.tally)) : "") + "</span></span></span>"; }).join("")) + "</div></section>";
     }).join("");
     var all = liveTasks(), nCat = U.cat_order.filter(function (c) { return all.some(function (x) { return TD[x].category === c; }); }).length;
     var filt = cat ? '<p class="tpfilt"><span class="chip on">' + esc(L("td_cat")) + ": " + esc(catName(cat)) + '</span><a class="lnk" href="#/tasks">' + esc(L("tp_showall")) + "</a></p>" : "";
@@ -326,7 +335,7 @@
       : '<img class="tdv" alt="" src="assets/thumbs/' + esc(r.category) + '.jpg">';
     function fact(k, v) { return v ? "<div><dt>" + esc(L(k)) + "</dt><dd>" + esc(v) + "</dd></div>" : ""; }
     var tg = d.tags || {};
-    var facts = '<dl class="tdf">' + fact("td_cat", catName(r.category)) + fact("td_suite", t(si.name)) + fact("td_rounds_f", String(d.rounds)) + fact("td_round_len", secs(d.round_s)) +
+    var facts = '<dl class="tdf">' + fact("td_cat", catName(r.category)) + fact("td_tally", tallyL(tallyOf(id))) + fact("td_suite", t(si.name)) + fact("td_rounds_f", String(d.rounds)) + fact("td_round_len", secs(d.round_s)) +
       fact("td_practice", d.practice_s ? secs(d.practice_s) : "") + fact("td_seats", d.seats > 1 ? String(d.seats) : "") + fact("td_iface", tg.interface ? tagL(tg.interface) : "") +
       fact("td_input", (tg.input || []).map(tagL).join(" · ")) + fact("td_window", tg.decision_window ? tagL(tg.decision_window) : "") + fact("td_pressure", tg.time_pressure ? tagL(tg.time_pressure) : "") +
       fact("td_opp", tg.opponent ? tagL(tg.opponent) : "") + "</dl>";

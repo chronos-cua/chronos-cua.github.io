@@ -26,7 +26,7 @@ window.LDB_UI = {
     paper: { en: "Paper", zh: "论文" },
     code: { en: "Code", zh: "代码" },
     data: { en: "Data", zh: "数据" },
-    stat_tasks: { en: "tasks", zh: "个任务" },
+    stat_tasks: { en: "scored tasks", zh: "项计分任务" },
     stat_cats: { en: "categories", zh: "个类别" },
     stat_agents: { en: "coding agents", zh: "个编程智能体" },
     eb_overview: { en: "Overview", zh: "概览" },
@@ -41,7 +41,7 @@ window.LDB_UI = {
     eb_method: { en: "Method", zh: "方法" },
     eb_results: { en: "Leaderboard", zh: "排行榜" },
     h_results: { en: "How the agents rank", zh: "智能体排名" },
-    lb_note: { en: "Relative score = expected win rate vs the field. Interim; run in progress.", zh: "相对分 = 对全场的期望胜率。阶段性结果，评测仍在进行。" },
+    lb_note: { en: "Relative score = expected win rate vs the field. Interim run, rescored over the current task set.", zh: "相对分 = 对全场的期望胜率。阶段性结果，已按当前任务集重新计分。" },
     lb_rank: { en: "#", zh: "#" },
     lb_agent: { en: "Agent", zh: "智能体" },
     lb_harness: { en: "Harness", zh: "运行框架" },
@@ -133,7 +133,7 @@ window.LDB_UI = {
     ha_axis: { en: "Mean round score, share of the better harness", zh: "平均每轮得分（占较优框架的比例）" },
     ha_fast: { en: "fast arcade games", zh: "快节奏街机游戏" }, ha_slow: { en: "waits for the agent", zh: "会等待智能体" },
     ha_tasks: { tetris: { en: "Tetris", zh: "俄罗斯方块" }, snake: { en: "Snake", zh: "贪吃蛇" }, "mine-sweep": { en: "Minesweeper", zh: "扫雷" },
-      "standup-meeting": { en: "Standup meeting", zh: "站会" }, "trading-terminal": { en: "Trading terminal", zh: "交易终端" }, "claim-mail": { en: "Claims mailbox", zh: "理赔邮箱" },
+      "standup-meeting": { en: "Standup meeting", zh: "站会" }, "trading-terminal": { en: "Trading terminal", zh: "交易终端" }, 
       "cctv-shift": { en: "CCTV shift", zh: "监控值班" }, "trail-making-a": { en: "Trail making A", zh: "连线测验 A" } },
     /* framework diagram */
     fw_endpoints: { en: "model endpoints", zh: "模型端点" }, fw_endpoints_s: { en: "hosted APIs or self-served", zh: "托管 API 或自部署" },
@@ -177,7 +177,10 @@ window.LDB_UI = {
     tp_task_1: { en: "1 task", zh: "1 个任务" },
     td_back: { en: "All tasks", zh: "全部任务" },
     tp_showall: { en: "Show all tasks", zh: "显示全部任务" },
-    vw_upcoming: { en: "new task, clip coming", zh: "新任务，录像待补" },
+    vw_upcoming: { en: "new, no clip or results yet", zh: "新任务，暂无录像与成绩" },
+    tl_check: { en: "interface check, not scored", zh: "接口检查，不计分" },
+    tl_notcounted: { en: "not counted", zh: "不计入总分" },
+    td_tally: { en: "Scoring", zh: "计分" },
     vw_suite_all: { en: "All tasks in this suite", zh: "查看该套件的全部任务" },
     td_suite: { en: "Suite", zh: "套件" },
     td_cat: { en: "Category", zh: "类别" },
@@ -217,10 +220,10 @@ window.LDB_UI = {
   /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
   U.retired_tasks = [];
   /* hero tiles whose footage is intrinsically dark; they get a mild brightness lift (css: .wall .tile.lift) */
-  U.hero_dark = ["dota2-vs-bots", "tetris", "atari-ms-pacman", "iv-backprop", "breakout"];
+  U.hero_dark = ["dota2-vs-bots", "atari-ms-pacman", "iv-backprop", "snake"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
-    conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
+    conversation: "mock-interview", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
   U.tag_labels = {
     "desktop-app": { en: "desktop app", zh: "桌面应用" }, "game-2d": { en: "2D game", zh: "2D 游戏" }, web: { en: "web app", zh: "网页应用" },
     "game-3d": { en: "3D game", zh: "3D 游戏" }, phone: { en: "phone", zh: "手机" },

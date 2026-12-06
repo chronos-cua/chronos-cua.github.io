@@ -5,8 +5,8 @@
    "zh": "ChronOS：通过人机接口设备的实时编程"
   },
   "subtitle": {
-   "en": "Evaluating coding agents on 131 tasks they can reach only through screen output and human-like inputs.",
-   "zh": "通过 131 项仅依赖屏幕画面与键鼠输入的任务，全面检验编程智能体的桌面操控能力。"
+   "en": "Evaluating coding agents on {scored} scored tasks they can reach only through screen output and human-like inputs.",
+   "zh": "通过 {scored} 项仅依赖屏幕画面与键鼠输入的任务，全面检验编程智能体的桌面操控能力。"
   },
   "one_liner": {
    "en": "Coding agents write scripts to operate the desktop, outperforming humans where automation works but trailing where scripts fall short.",
@@ -45,8 +45,8 @@
     "zh": "评测基准概览：ChronOS"
    },
    "lead": {
-    "en": "131 tasks across 18 suites, evaluated under one unified protocol.",
-    "zh": "我们在统一的评测协议下构建了涵盖 18 个任务套件、共 131 项任务的评测基准。"
+    "en": "{scored} scored tasks across 18 suites, evaluated under one unified protocol.",
+    "zh": "我们在统一的评测协议下构建了涵盖 18 个任务套件、共 {scored} 项计分任务的评测基准。"
    },
    "findings": []
   },

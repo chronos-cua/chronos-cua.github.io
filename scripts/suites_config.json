@@ -1,0 +1,167 @@
+{
+ "_note": "Display config for data/suites.json: cover order, cover task, large tiles and one-line descriptions. Names and membership come from the repo's docs/task_set.json.",
+ "order": [
+  {
+   "suite": "fps",
+   "cover": "cs2-5v5-dust2",
+   "big": true,
+   "desc": {
+    "en": "First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.",
+    "zh": "第一人称射击：Counter-Strike 2 的对局与死斗，以及 Doom 的竞技场、合作与防守。"
+   }
+  },
+  {
+   "suite": "strategy",
+   "cover": "dota2-vs-bots",
+   "big": true,
+   "desc": {
+    "en": "Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.",
+    "zh": "与人机对战的即时战略类 MOBA 游戏 Dota 2：对线补刀、野区节奏与完整对局。"
+   }
+  },
+  {
+   "suite": "sandbox",
+   "cover": "minecraft-zombie-arena",
+   "big": true,
+   "desc": {
+    "en": "Minecraft: building, crafting, gathering and surviving, alone or with a partner.",
+    "zh": "Minecraft：建造、合成、采集与生存，单人或与搭档协作。"
+   }
+  },
+  {
+   "suite": "robot",
+   "cover": "robot-foosball",
+   "big": true,
+   "desc": {
+    "en": "Simulated robots driven live through a teleoperation screen: legs, drones, arms and table games.",
+    "zh": "通过遥操作界面实时驾驶仿真机器人：足式机器人、无人机、机械臂与桌上游戏。"
+   }
+  },
+  {
+   "suite": "trading",
+   "cover": "trading-terminal",
+   "big": false,
+   "desc": {
+    "en": "Trading, execution and betting desks on replayed intraday prices and live matches.",
+    "zh": "在回放的日内行情与实时比赛上进行交易、执行与下注。"
+   }
+  },
+  {
+   "suite": "fighting",
+   "cover": "fighter-versus",
+   "big": false,
+   "desc": {
+    "en": "A 2D fighting game where inputs are read frame by frame: combos, CPU fights and agent-versus-agent bouts.",
+    "zh": "逐帧读取输入的 2D 格斗游戏：连招挑战、对战电脑与智能体对决。"
+   }
+  },
+  {
+   "suite": "platformer",
+   "cover": "platformer",
+   "big": false,
+   "desc": {
+    "en": "Running, jumping and grappling through levels, from a side-scrolling platformer and an endless runner to DDNet maps.",
+    "zh": "在关卡中奔跑、跳跃与钩索摆荡：横版闯关、无尽跑酷与 DDNet 地图。"
+   }
+  },
+  {
+   "suite": "puzzle",
+   "cover": "mine-sweep",
+   "big": false,
+   "desc": {
+    "en": "Falling blocks, minefields and chess puzzles solved against a time limit.",
+    "zh": "限时完成的方块消除、扫雷与国际象棋谜题。"
+   }
+  },
+  {
+   "suite": "arcade",
+   "cover": "snake",
+   "big": false,
+   "desc": {
+    "en": "Fast arcade games and drills: paddles, bullets, snakes, mazes, rhythm lanes and targets.",
+    "zh": "节奏飞快的街机游戏与练习：挡板、弹幕、贪吃蛇、迷宫、节奏轨道与打靶。"
+   }
+  },
+  {
+   "suite": "simulation",
+   "cover": "kitchen-coop",
+   "big": false,
+   "desc": {
+    "en": "A shared kitchen run with a partner and an air-traffic radar to keep moving safely.",
+    "zh": "与搭档共同经营的厨房，以及需要保持安全运转的空中交通雷达。"
+   }
+  },
+  {
+   "suite": "atari",
+   "cover": "atari-ms-pacman",
+   "big": false,
+   "desc": {
+    "en": "Classic Atari 2600 games running in an emulator on the wall clock, played from the screen.",
+    "zh": "在模拟器中按真实时钟运行的经典 Atari 2600 游戏，只能看着屏幕来玩。"
+   }
+  },
+  {
+   "suite": "ops",
+   "cover": "cctv-shift",
+   "big": false,
+   "desc": {
+    "en": "A CCTV wall, on-call incidents, emergency dispatch and a courier app: live screens and calls to watch and act on.",
+    "zh": "监控墙、值班故障、紧急调度与骑手应用：需要盯守并随时处置的实时画面与来电。"
+   }
+  },
+  {
+   "suite": "calls",
+   "cover": "stream-live",
+   "big": false,
+   "desc": {
+    "en": "Phone calls, a stand-up meeting, a group chat and a live stream, heard and answered by voice or text.",
+    "zh": "电话、站会、群聊与直播：通过语音或文字收听并回应。"
+   }
+  },
+  {
+   "suite": "shopping",
+   "cover": "ticket-onsale",
+   "big": false,
+   "desc": {
+    "en": "Online stores, ticket sales, auctions, refunds and returns, where stock, prices and replies change while the agent works.",
+    "zh": "网店购物、抢票、拍卖、退款与退货：智能体操作期间，库存、价格与回复都在变化。"
+   }
+  },
+  {
+   "suite": "interview",
+   "cover": "iv-backprop",
+   "big": false,
+   "desc": {
+    "en": "Live interviews by voice or in a coding pad, with an interviewer who watches, listens and follows up.",
+    "zh": "通过语音或在线编程板进行的实时面试，面试官会观看、倾听并追问。"
+   }
+  },
+  {
+   "suite": "learning",
+   "cover": "novel-game-tutorial",
+   "big": false,
+   "desc": {
+    "en": "Unfamiliar games and systems taught by a narrated video, then played or operated for real.",
+    "zh": "先通过带解说的视频学习陌生的游戏或系统，再上手实战。"
+   }
+  },
+  {
+   "suite": "humanbench",
+   "cover": "hb-aim",
+   "big": false,
+   "desc": {
+    "en": "Standard reaction, memory, attention and typing tests, on a desktop or a phone, timed as they are for people.",
+    "zh": "在电脑或手机上进行的标准反应、记忆、注意力与打字测试，计时方式与人类受试者相同。"
+   }
+  },
+  {
+   "suite": "vision",
+   "cover": "captcha-gauntlet",
+   "big": false,
+   "desc": {
+    "en": "Human-verification challenges and visual recognition: CAPTCHAs, sorting photos and reading parcel codes.",
+    "zh": "人机验证与视觉识别：验证码、照片分拣与包裹编码识别。"
+   }
+  }
+ ]
+}
