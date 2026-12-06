@@ -45,8 +45,8 @@
     "zh": "评测基准概览：ChronOS"
    },
    "lead": {
-    "en": "131 live tasks across 27 suites evaluated under one unified protocol.",
-    "zh": "我们在统一的评测协议下构建了涵盖 27 个任务套件、共 131 项实时交互任务的评测基准。"
+    "en": "131 live tasks across 19 suites evaluated under one unified protocol.",
+    "zh": "我们在统一的评测协议下构建了涵盖 19 个任务套件、共 131 项实时交互任务的评测基准。"
    },
    "findings": []
   },

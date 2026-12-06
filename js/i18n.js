@@ -222,20 +222,19 @@ window.LDB_UI = {
   /* Hero and footer links. Leave a URL empty (or "#") to hide its button; the private code repo is never linked. */
   U.links = { paper: "", code: "", data: "" };
   /* Site cover: exactly one tile per suite, strongest first. A suite without an entry in U.suite_clip is left off the cover. */
-  U.suite_order = ["cs2", "dota2", "minecraft", "doom", "robot", "markets", "arcade", "atari", "fighter", "coop", "ddnet", "chess",
-    "sim", "dispatch", "monitor", "ops", "desk", "voice", "stream", "interview", "learn", "shop", "phone", "captcha", "psych", "assist"];
+  U.suite_order = ["fps", "strategy", "sandbox", "robot", "markets", "fighter", "platformer", "puzzle", "arcade", "sim", "atari",
+    "ops", "calls", "shop", "interview", "meetings", "learn", "psych", "captcha"];
   /* the cover task of each suite */
-  U.suite_clip = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena", doom: "doom-arena", robot: "robot-foosball",
-    markets: "trading-terminal", arcade: "tetris", atari: "atari-ms-pacman", fighter: "fighter-versus", coop: "kitchen-coop", ddnet: "ddnet-hook-it",
-    chess: "puzzle-storm", sim: "air-traffic", dispatch: "ems-dispatch", monitor: "cctv-shift", ops: "oncall-incident", desk: "live-betting",
-    voice: "standup-meeting", stream: "stream-live", interview: "iv-backprop", learn: "novel-game-tutorial", shop: "ticket-onsale",
-    phone: "courier-app", captcha: "captcha-gauntlet", psych: "hb-aim", assist: "group-chat-planner" };
-  /* cover suites shown as large 2x2 tiles */
-  U.cover_big = ["cs2", "dota2"];
+  U.suite_clip = { fps: "cs2-5v5-dust2", strategy: "dota2-vs-bots", sandbox: "minecraft-zombie-arena", fighter: "fighter-versus",
+    platformer: "platformer", puzzle: "tetris", arcade: "bullet-dodge", sim: "kitchen-coop", atari: "atari-ms-pacman", robot: "robot-foosball",
+    markets: "trading-terminal", shop: "ticket-onsale", calls: "ems-dispatch", interview: "iv-backprop", meetings: "stream-live",
+    learn: "novel-game-tutorial", ops: "cctv-shift", psych: "hb-aim", captcha: "captcha-gauntlet" };
+  /* cover suites shown as large 2x2 tiles (19 suites + 3 large = 28 cells: 7 x 4, 4 x 7, 2 x 14) */
+  U.cover_big = ["fps", "strategy", "sandbox"];
   /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
   U.retired_tasks = [];
   /* hero tiles whose footage is intrinsically dark; they get a mild brightness lift (css: .wall .tile.lift) */
-  U.hero_dark = ["doom-arena", "dota2-vs-bots", "tetris", "atari-ms-pacman", "iv-backprop"];
+  U.hero_dark = ["dota2-vs-bots", "tetris", "atari-ms-pacman", "iv-backprop", "bullet-dodge"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
