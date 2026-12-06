@@ -1911,8 +1911,8 @@
     "zh": "智能体在轮换地图上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
-    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, and the match never pauses, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Each scored round is played on a different map from the pool of Dust II, Mirage, Inferno and Nuke.",
-    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，对局从不停顿，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。每个计分回合都在 Dust II、Mirage、Inferno 和 Nuke 组成的地图池中换一张地图进行。"
+    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Each scored round is played on a different map from the pool of Dust II, Mirage, Inferno and Nuke.",
+    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。每个计分回合都在 Dust II、Mirage、Inferno 和 Nuke 组成的地图池中换一张地图进行。"
    },
    "observe": {
     "en": "The full-screen Counter-Strike 2 client in first person, with the game's own HUD: health, ammo, radar and kill feed; the server posts the time left and the agent's net score in chat every minute.",
@@ -1960,8 +1960,8 @@
     "zh": "智能体在炙热沙城 II (Dust II)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
-    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, and the match never pauses, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Dust II: open desert streets with long sightlines, two bomb sites joined through mid.",
-    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，对局从不停顿，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在炙热沙城 II (Dust II)上进行：开阔的沙漠街道视野狭长，两个炸弹点经由中路相连。"
+    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Dust II: open desert streets with long sightlines, two bomb sites joined through mid.",
+    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在炙热沙城 II (Dust II)上进行：开阔的沙漠街道视野狭长，两个炸弹点经由中路相连。"
    },
    "observe": {
     "en": "The full-screen Counter-Strike 2 client in first person, with the game's own HUD: health, ammo, radar and kill feed; the server posts the time left and the agent's net score in chat every minute.",
@@ -2009,8 +2009,8 @@
     "zh": "智能体在炼狱小镇 (Inferno)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
-    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, and the match never pauses, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Inferno: an Italian village of narrow alleys and tight corners where fights are short and close.",
-    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，对局从不停顿，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在炼狱小镇 (Inferno)上进行：一座意大利村庄，窄巷与拐角密布，交火短促且距离很近。"
+    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Inferno: an Italian village of narrow alleys and tight corners where fights are short and close.",
+    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在炼狱小镇 (Inferno)上进行：一座意大利村庄，窄巷与拐角密布，交火短促且距离很近。"
    },
    "observe": {
     "en": "The full-screen Counter-Strike 2 client in first person, with the game's own HUD: health, ammo, radar and kill feed; the server posts the time left and the agent's net score in chat every minute.",
@@ -2058,8 +2058,8 @@
     "zh": "智能体在荒漠迷城 (Mirage)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
-    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, and the match never pauses, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Mirage: a Moroccan town around a central open mid, with site A by the palace and ramp and site B by the apartments.",
-    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，对局从不停顿，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在荒漠迷城 (Mirage)上进行：一座围绕开阔中路展开的摩洛哥小镇，A 点靠近宫殿和斜坡，B 点紧邻公寓。"
+    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Mirage: a Moroccan town around a central open mid, with site A by the palace and ramp and site B by the apartments.",
+    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在荒漠迷城 (Mirage)上进行：一座围绕开阔中路展开的摩洛哥小镇，A 点靠近宫殿和斜坡，B 点紧邻公寓。"
    },
    "observe": {
     "en": "The full-screen Counter-Strike 2 client in first person, with the game's own HUD: health, ammo, radar and kill feed; the server posts the time left and the agent's net score in chat every minute.",
@@ -2107,8 +2107,8 @@
     "zh": "智能体在核子危机 (Nuke)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
-    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, and the match never pauses, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Nuke: a two-level nuclear plant with site A inside the main building, site B directly below it, an open yard outside, and ladders and vents.",
-    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，对局从不停顿，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在核子危机 (Nuke)上进行：一座双层核电站，A 点位于主建筑内，B 点就在其正下方，外面是开阔的庭院，还有梯子和通风管道。"
+    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Every round is played on Nuke: a two-level nuclear plant with site A inside the main building, site B directly below it, an open yard outside, and ladders and vents.",
+    "zh": "智能体加入一场 CS2 个人死亡竞赛，对手是九名人机，场上所有玩家互为敌人，人机之间也会互相厮杀。每人都配有步枪和护甲，弹药无限，阵亡后立即在随机位置复活，威胁随时可能从任何方向出现，对枪胜负在零点几秒间决出。所有回合都在核子危机 (Nuke)上进行：一座双层核电站，A 点位于主建筑内，B 点就在其正下方，外面是开阔的庭院，还有梯子和通风管道。"
    },
    "observe": {
     "en": "The full-screen Counter-Strike 2 client in first person, with the game's own HUD: health, ammo, radar and kill feed; the server posts the time left and the agent's net score in chat every minute.",
@@ -2548,8 +2548,8 @@
     "zh": "在商家手机客服应用中用屏幕软键盘打字，解决三笔订单问题。"
    },
    "overview": {
-    "en": "On a customer's Android phone, the agent uses an online store's support chat to win what is really owed on three problem orders, such as late deliveries, damaged items or double charges. The scripted rep is stubborn and steers toward lesser remedies, the chat moves on while the agent works, and everything must be typed on the phone's on-screen keyboard, which makes every message slower to write.",
-    "zh": "智能体在客户的安卓手机上，通过网店客服聊天为三笔问题订单（如延迟送达、商品损坏、重复扣款）争取应得的赔偿。脚本化的客服态度强硬，总想用缩水的方案打发，聊天不会等智能体；而且所有内容都必须用手机屏幕软键盘输入，每条消息都更费时。"
+    "en": "On a customer's Android phone, the agent uses an online store's support chat to win what is really owed on three problem orders, such as late deliveries, damaged items or double charges. The scripted rep is stubborn and steers toward lesser remedies, the rep posts new messages while the agent is still composing, and everything must be typed on the phone's on-screen keyboard, which makes every message slower to write.",
+    "zh": "智能体在客户的安卓手机上，通过网店客服聊天为三笔问题订单（如延迟送达、商品损坏、重复扣款）争取应得的赔偿。脚本化的客服态度强硬，总想用缩水的方案打发，智能体还在斟酌时客服就会发来新消息；而且所有内容都必须用手机屏幕软键盘输入，每条消息都更费时。"
    },
    "observe": {
     "en": "A phone app filling the screen with a support chat, a files tab (the customer's note, order emails, bank statement, photos, personal details, the store's terms and the consumer regulation) and a help tab.",
@@ -2646,8 +2646,8 @@
     "zh": "通过商家在线客服聊天，为客户的三笔订单争取应得赔偿。"
    },
    "overview": {
-    "en": "For a customer, the agent uses an online store's live chat to resolve three problem orders, such as a late delivery, a faulty item or a double charge, working out what is owed from the evidence, the store's terms and the consumer regulation. The scripted rep is stubborn, deflects and offers lesser remedies, and the chat keeps moving, so the agent must argue each case with the right documents while juggling all three.",
-    "zh": "智能体代表客户，通过网店的在线客服处理三笔问题订单（如延迟送达、商品故障、重复扣款），依据证据、商家条款和消费者法规算清应得赔偿。脚本化的客服态度强硬、推诿不断，还常给出缩水的方案；聊天持续推进，智能体需在同时处理三宗案件的同时，拿出正确的凭证据理力争。"
+    "en": "For a customer, the agent uses an online store's live chat to resolve three problem orders, such as a late delivery, a faulty item or a double charge, working out what is owed from the evidence, the store's terms and the consumer regulation. The scripted rep is stubborn, deflects and offers lesser remedies, and posts new messages while the agent is still composing, so the agent must argue each case with the right documents while juggling all three.",
+    "zh": "智能体代表客户，通过网店的在线客服处理三笔问题订单（如延迟送达、商品故障、重复扣款），依据证据、商家条款和消费者法规算清应得赔偿。脚本化的客服态度强硬、推诿不断，还常给出缩水的方案；智能体还在组织回复时客服就会发来新消息，智能体需在同时处理三宗案件的同时，拿出正确的凭证据理力争。"
    },
    "observe": {
     "en": "A browser with the customer's files (note, order emails, bank statement, photos, personal details, the store's terms and the consumer regulation) and the store's help page with the live chat.",
@@ -3039,8 +3039,8 @@
     "zh": "在每个整分钟前把中立野怪拉出营地，让第二波野怪在原地刷新叠加。"
    },
    "overview": {
-    "en": "In a local Dota 2 match with no other heroes, the agent plays Sniper on the Radiant side and stacks neutral camps. Jungle camps respawn at every full minute of the game clock if their spawn box is empty, so the agent must aggro a camp shortly before the minute and lead the creeps out of the box in time for a second group to appear. The clock never stops and the rounds continue the same match, so routing between camps and hitting each minute mark are tightly timed.",
-    "zh": "在一场没有其他英雄的 Dota 2 本地对局中，智能体操控天辉方的狙击手进行屯野。每到游戏时钟的整分钟，若野怪营地的刷新区域内空无一物，野怪就会重新刷新；因此智能体需要在整分钟前不久攻击野怪，并及时把它们引出刷新区域，让第二波野怪出现。游戏时钟从不停止，各回合延续同一场对局，在营地之间穿梭并卡准每个整分钟都需要精确的时机把握。"
+    "en": "In a local Dota 2 match with no other heroes, the agent plays Sniper on the Radiant side and stacks neutral camps. Jungle camps respawn at every full minute of the game clock if their spawn box is empty, so the agent must aggro a camp shortly before the minute and lead the creeps out of the box in time for a second group to appear. The game clock runs during the agent's thinking time and the rounds continue the same match, so routing between camps and hitting each minute mark are tightly timed.",
+    "zh": "在一场没有其他英雄的 Dota 2 本地对局中，智能体操控天辉方的狙击手进行屯野。每到游戏时钟的整分钟，若野怪营地的刷新区域内空无一物，野怪就会重新刷新；因此智能体需要在整分钟前不久攻击野怪，并及时把它们引出刷新区域，让第二波野怪出现。智能体思考时游戏时钟照走，各回合延续同一场对局，在营地之间穿梭并卡准每个整分钟都需要精确的时机把握。"
    },
    "observe": {
     "en": "The agent sees screenshots or short clips of the live screen: the 3D game view with the Dota 2 HUD, including the game clock at the top center, the minimap and the hero's abilities.",
@@ -3088,8 +3088,8 @@
     "zh": "智能体在对阵困难人机的 Dota 2 5v5 对局中操控狙击手，补刀发育并猎杀英雄。"
    },
    "overview": {
-    "en": "The agent plays Sniper, a ranged hero, in a full 5v5 Dota 2 match where its four allies and five enemies are hard Valve bots. It must last-hit creeps, pick off enemy heroes and stay alive while bots push lanes, gank and team-fight around it. The match never pauses, so positioning, attack timing and retreats must all happen live.",
-    "zh": "智能体操控远程英雄狙击手（Sniper），参加一场完整的 Dota 2 5v5 对局，四名队友和五名敌人都是困难难度的官方人机。它需要补刀、击杀敌方英雄并保住性命，周围的人机则在推线、游走抓人和团战。对局从不暂停，走位、出手时机和撤退都必须实时完成。"
+    "en": "The agent plays Sniper, a ranged hero, in a full 5v5 Dota 2 match where its four allies and five enemies are hard Valve bots. It must last-hit creeps, pick off enemy heroes and stay alive while bots push lanes, gank and team-fight around it. The bots keep acting during the agent's thinking time, so positioning, attack timing and retreats must all happen live.",
+    "zh": "智能体操控远程英雄狙击手（Sniper），参加一场完整的 Dota 2 5v5 对局，四名队友和五名敌人都是困难难度的官方人机。它需要补刀、击杀敌方英雄并保住性命，周围的人机则在推线、游走抓人和团战。人机在智能体思考期间照常行动，走位、出手时机和撤退都必须实时完成。"
    },
    "observe": {
     "en": "The full-screen Dota 2 client with its native HUD: the isometric map view, the hero's abilities, items and gold, the minimap, and a top-left panel with kills, deaths, assists and last hits.",
@@ -3573,8 +3573,8 @@
     "zh": "仅凭教学视频现学一款未公开的赢墩纸牌游戏，随后与两名电脑对手叫牌对战。"
    },
    "overview": {
-    "en": "The agent sits down at a table for a card game nobody has published: its name, suits and rules are generated for each run. The rules are taught only by a narrated tutorial video, where some things are only said and others only shown, so the agent must both watch and listen. It then plays hands against two bots that know the rules, bidding how many of eight tricks it will take and then playing them; the table waits for its moves but the round clock does not.",
-    "zh": "智能体坐上牌桌，玩一款从未公开过的纸牌游戏：游戏名称、花色与规则都会为每次运行重新生成。规则只通过一段带解说的教学视频讲授，有些内容只在旁白中提到，有些只在画面里展示，因此智能体必须边看边听。随后它要与两名熟知规则的电脑对手对局，每手牌先叫出自己将赢下八墩中的几墩，再逐墩出牌；牌桌会等待它出牌，但回合时钟不会。"
+    "en": "The agent sits down at a table for a card game nobody has published: its name, suits and rules are generated for each run. The rules are taught only by a narrated tutorial video, where some things are only said and others only shown, so the agent must both watch and listen. It then plays hands against two bots that know the rules, bidding how many of eight tricks it will take and then playing them; the table holds for its moves, but the round timer keeps counting.",
+    "zh": "智能体坐上牌桌，玩一款从未公开过的纸牌游戏：游戏名称、花色与规则都会为每次运行重新生成。规则只通过一段带解说的教学视频讲授，有些内容只在旁白中提到，有些只在画面里展示，因此智能体必须边看边听。随后它要与两名熟知规则的电脑对手对局，每手牌先叫出自己将赢下八墩中的几墩，再逐墩出牌；轮到它时牌局会停下，但回合计时照常进行。"
    },
    "observe": {
     "en": "The agent sees screenshots or short clips of the live screen and hears the audio: the tutorial video with narration during practice, and in play the card table with its hand, the bids, the current trick and the scores.",
@@ -5855,8 +5855,8 @@
     "zh": "操控手持球拍的 Sawyer 机械臂，把球推过往复移动的守门杆射入球门。"
    },
    "overview": {
-    "en": "The agent teleoperates a simulated Sawyer arm in MuJoCo (robosuite) carrying a paddle, pushing a ball along a table past a keeper bar that sweeps across the goal mouth. The arm reaches only the near half of the table, so each goal needs a shot that rolls the rest of the way, timed against the moving keeper. Each goal makes the next harder with a faster keeper and a narrower mouth, and the ball returns within reach so play never stops.",
-    "zh": "智能体遥操作 MuJoCo（robosuite）中手持球拍的仿真 Sawyer 机械臂，沿桌面推球，使其越过在球门口往复移动的守门杆。机械臂只能够到桌子近侧的一半，因此每次进球都需要一记能让球滚完剩余距离的射门，并要与移动的守门杆把握好时机。每进一球，下一球就更难：守门杆更快、球门更窄；球出界或停在够不着的地方时会回到可及范围，比赛永不中断。"
+    "en": "The agent teleoperates a simulated Sawyer arm in MuJoCo (robosuite) carrying a paddle, pushing a ball along a table past a keeper bar that sweeps across the goal mouth. The arm reaches only the near half of the table, so each goal needs a shot that rolls the rest of the way, timed against the moving keeper. Each goal makes the next harder with a faster keeper and a narrower mouth, and the ball returns within reach so play resumes at once.",
+    "zh": "智能体遥操作 MuJoCo（robosuite）中手持球拍的仿真 Sawyer 机械臂，沿桌面推球，使其越过在球门口往复移动的守门杆。机械臂只能够到桌子近侧的一半，因此每次进球都需要一记能让球滚完剩余距离的射门，并要与移动的守门杆把握好时机。每进一球，下一球就更难：守门杆更快、球门更窄；球出界或停在够不着的地方时会回到可及范围，比赛随即继续。"
    },
    "observe": {
     "en": "A side view of the table with the robot on the left and the goal on the right, a top-down view at the top right, and a status panel with goals, saves and balls out.",

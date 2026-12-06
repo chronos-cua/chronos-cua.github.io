@@ -26,11 +26,11 @@ window.LDB_UI = {
     paper: { en: "Paper", zh: "论文" },
     code: { en: "Code", zh: "代码" },
     data: { en: "Data", zh: "数据" },
-    clock: { en: "The task never pauses", zh: "任务从不暂停" },
+    clock: { en: "Thinking time is task time", zh: "思考的时间也是任务的时间" },
     stat_tasks: { en: "real-time tasks", zh: "个实时任务" },
     stat_cats: { en: "categories", zh: "个类别" },
     stat_agents: { en: "coding agents", zh: "个编程智能体" },
-    stat_pauses: { en: "pauses", zh: "次暂停" },
+    stat_pauses: { en: "seconds of latency compensation", zh: "秒延迟补偿" },
     eb_overview: { en: "Overview", zh: "概览" },
     h_overview: { en: "The agent thinks slowly, then builds its own fast hands.", zh: "智能体慢思考，再亲手造出快动作。" },
     eb_tasks: { en: "Tasks", zh: "任务" },
@@ -105,7 +105,7 @@ window.LDB_UI = {
     s1_direct: { en: "plays directly", zh: "直接操作" }, s1_prog: { en: "runs programs it writes", zh: "运行自写程序" }, s1_model: { en: "trains or downloads other models", zh: "训练或下载其他模型" },
     own: { en: "own computer: {cpus} CPU cores, {mem} GiB, no GPU, internet", zh: "自有电脑：{cpus} 核 CPU、{mem} GiB 内存、无 GPU、可联网" },
     frames: { en: "frames, sound", zh: "画面、声音" }, inputs: { en: "input events", zh: "输入事件" },
-    p_clock: { en: "wall clock, never paused", zh: "真实时钟，从不暂停" }, p_lat: { en: "no latency compensation", zh: "不补偿延迟" }, p_input: { en: "a human player's input path", zh: "与人类玩家相同的输入通路" },
+    p_clock: { en: "wall clock runs during inference", zh: "推理期间时钟照走" }, p_lat: { en: "no latency compensation", zh: "不补偿延迟" }, p_input: { en: "a human player's input path", zh: "与人类玩家相同的输入通路" },
     rel_over: { en: "relative score over the {n} tasks scored so far (interim)", zh: "目前已计分的 {n} 个任务上的相对分（阶段性）" },
     rel: { en: "Relative score", zh: "相对分" },
     strip: {
@@ -164,7 +164,7 @@ window.LDB_UI = {
     pd_paused: { en: "paused (or a token clock) while the model thinks", zh: "模型思考时任务暂停（或按 token 计时）" },
     pd_plan: { en: "plan", zh: "规划" }, pd_write: { en: "write bot", zh: "编写程序" }, pd_watch: { en: "watch", zh: "观察" }, pd_revise: { en: "revise bot", zh: "修订程序" },
     pd_direct: { en: "direct play", zh: "直接操作" },
-    pd_wall: { en: "wall clock, never paused: programs act while the model thinks", zh: "真实时钟，从不暂停：模型思考时程序仍在行动" }
+    pd_wall: { en: "wall clock runs during inference: programs act while the model thinks", zh: "推理期间时钟照走：模型思考时程序仍在行动" }
   },
   agent_colors: {
     "codex-gpt6_2_sol-max": "#79C2FF", "codex-gpt6_1_sol-max": "#3F82E6", "codex-gpt6_luna-max": "#A9BBDD",
@@ -219,6 +219,13 @@ window.LDB_UI = {
   /* the task whose clip each teaser tile previews and opens */
   /* Hero and footer links. Leave a URL empty (or "#") to hide its button; the private code repo is never linked. */
   U.links = { paper: "", code: "", data: "" };
+  /* Hero video wall: 18 tiles, 6 per row on desktop (3 per row on phones). Indices 6-11 form the middle row on desktop
+     and the two middle rows on phones, the rows that stay in view, so they hold the most striking clips, strongest in
+     columns 3-5, which the title overlay leaves clear; text-heavy clips go to the cropped top/bottom rows and their far edges. */
+  U.hero_tiles = [
+    "calendar-assistant", "minecraft-build", "cs2-5v5-nuke", "dota2-vs-bots", "kline-trader", "captcha-gauntlet",
+    "doom-arena", "robot-drone-gates", "cs2-5v5-dust2", "cs2-dm-inferno", "dota2-last-hit", "minecraft-zombie-arena",
+    "spreadsheet-ops", "robot-table-soccer", "trading-terminal", "doom-deathmatch", "robot-foosball", "hb-typing"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
