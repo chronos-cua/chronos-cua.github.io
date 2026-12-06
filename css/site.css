@@ -587,8 +587,9 @@ table.lb tbody tr.hl td.ag { color: var(--brass); font-weight: 600; }
 .hero .motiv .m2 { font-size: clamp(14px, 1.05vw, 16px); }
 .hero .btns { grid-column: 1 / -1; margin: 0; }
 .wall { display: grid; gap: 6px; }
-/* cell counts are set in js/i18n.js (U.cover_big): 7 columns on desktop, 4 on tablets, 2 on phones */
-.wall.cover { grid-template-columns: repeat(7, minmax(0, 1fr)); grid-auto-flow: dense; }
+/* 18 suites, 4 of them large (data/suites.json) = 30 cells: 10 x 3 very wide, 6 x 5 desktop, 5 x 6 tablet, 2 x 15 phone */
+.wall.cover { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; }
+@media (min-width: 1900px) { .wall.cover { grid-template-columns: repeat(10, minmax(0, 1fr)); } .wall .tile:not(.big) .tl i { display: none; } }
 .wall .tile { position: relative; display: block; padding: 0; border: 0; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 6px;
   background: var(--ink-3); box-shadow: 0 0 0 1px var(--hair); transition: transform .2s, box-shadow .2s; }
 .wall .tile.big { grid-column: span 2; grid-row: span 2; }
@@ -600,7 +601,7 @@ table.lb tbody tr.hl td.ag { color: var(--brass); font-weight: 600; }
 .wall .tile .tl b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .wall .tile .tl i { font-style: normal; color: #CFC9BE; white-space: nowrap; font-size: 10px; }
 .wall .tile.big .tl { font-size: 14px; padding: 22px 10px 7px; } .wall .tile.big .tl i { font-size: 12px; }
-@media (max-width: 1100px) { .hero .in { grid-template-columns: 1fr; } .wall.cover { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .hero .in { grid-template-columns: 1fr; } .wall.cover { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (max-width: 1400px) { .wall .tile:not(.big) .tl i { display: none; } }
 @media (max-width: 640px) { .wall.cover { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; } .wall .tile .tl i { display: none; } }
 /* suite lightbox: strip of the suite's tasks */
@@ -617,3 +618,4 @@ table.lb tbody tr.hl td.ag { color: var(--brass); font-weight: 600; }
 .sulb .lb-body video.native { max-height: 56vh; }
 
 .fw > .fwa:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.sstrip .ss.up { opacity: .7; }

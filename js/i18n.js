@@ -177,6 +177,7 @@ window.LDB_UI = {
     tp_task_1: { en: "1 task", zh: "1 个任务" },
     td_back: { en: "All tasks", zh: "全部任务" },
     tp_showall: { en: "Show all tasks", zh: "显示全部任务" },
+    vw_upcoming: { en: "new task, clip coming", zh: "新任务，录像待补" },
     vw_suite_all: { en: "All tasks in this suite", zh: "查看该套件的全部任务" },
     td_suite: { en: "Suite", zh: "套件" },
     td_cat: { en: "Category", zh: "类别" },
@@ -216,7 +217,7 @@ window.LDB_UI = {
   /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
   U.retired_tasks = [];
   /* hero tiles whose footage is intrinsically dark; they get a mild brightness lift (css: .wall .tile.lift) */
-  U.hero_dark = ["dota2-vs-bots", "tetris", "atari-ms-pacman", "iv-backprop", "bullet-dodge"];
+  U.hero_dark = ["dota2-vs-bots", "tetris", "atari-ms-pacman", "iv-backprop", "breakout"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
