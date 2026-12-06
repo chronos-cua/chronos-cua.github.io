@@ -74,16 +74,21 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px var(--gx) 110px; overflow: hidden; isolation: isolate; }
-.wall { position: absolute; inset: -4% -4%; z-index: -2; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; transform: rotate(-4deg) scale(1.08); opacity: .55; filter: saturate(.6) contrast(1.05); }
+.wall { position: absolute; inset: -4% -4%; z-index: -2; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; transform: rotate(-4deg) scale(1.08); opacity: .9; filter: saturate(.95); }
 .wall .tile { aspect-ratio: 16/10; overflow: hidden; border-radius: 4px; background: var(--ink-3); }
 .wall .tile video, .wall .tile img { width: 100%; height: 100%; object-fit: cover; }
 .wall .col-drift { animation: drift 60s linear infinite alternate; }
 @keyframes drift { from { transform: translateY(0); } to { transform: translateY(-3%); } }
-.hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(90deg, rgba(11, 12, 16, .92) 0%, rgba(11, 12, 16, .78) 38%, rgba(11, 12, 16, .35) 75%, rgba(11, 12, 16, .5) 100%),
-    linear-gradient(180deg, rgba(11, 12, 16, .7) 0%, transparent 25%, transparent 65%, var(--ink) 100%); }
-.hero .in { width: 100%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 12, 16, .8) 0%, rgba(11, 12, 16, .35) 9%, transparent 16%, transparent 82%, var(--ink) 100%); }
+/* intrinsically dark clips (U.hero_dark) get a mild lift */
+.wall .tile.lift video, .wall .tile.lift img { filter: brightness(1.45) contrast(1.08); }
+/* a scrim behind the title block only, instead of dimming the whole wall */
+.hero .in { width: 100%; position: relative; }
+.hero .in::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: calc(-1 * var(--gx)); top: -70px; bottom: -80px;
+  width: min(960px, calc(100% + var(--gx)));
+  background: radial-gradient(ellipse 72% 66% at 34% 50%, rgba(11, 12, 16, .88) 0%, rgba(11, 12, 16, .74) 52%, rgba(11, 12, 16, 0) 100%); }
+.hero .title, .hero .motiv { text-shadow: 0 1px 2px rgba(0, 0, 0, .55), 0 0 18px rgba(0, 0, 0, .5); }
 .kicker { font-family: var(--mono); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--brass); margin: 0 0 22px; }
 .title { font-family: var(--display); font-weight: 340; font-size: clamp(44px, 7vw, 112px); line-height: .98; letter-spacing: -.035em; margin: 0 0 32px; max-width: 13ch; font-variation-settings: "opsz" 144, "SOFT" 60; }
 .title em { font-style: italic; font-weight: 300; color: var(--brass); }
@@ -623,3 +628,4 @@ table.lb tbody tr.hl td.ag { color: var(--brass); font-weight: 600; }
 .ts .tsm { margin-top: 0; }
 .tzlb .lb-body video.native { max-height: 70vh; }
 .tz-d .ts img { aspect-ratio: auto; height: clamp(56px, 5.6vw, 84px); }
+#nav .brand, #nav .links a { text-shadow: 0 1px 2px rgba(0, 0, 0, .7), 0 0 12px rgba(0, 0, 0, .6); }
