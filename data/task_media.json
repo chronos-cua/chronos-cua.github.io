@@ -169,32 +169,6 @@
   "poster": "tasks/tetris.jpg"
  },
  {
-  "task": "calendar-assistant",
-  "suite": "assist",
-  "agent": "Opus 5.5",
-  "agent_id": "claude_code-opus_5_5-max",
-  "score": 0.833,
-  "trial_round": 2,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/calendar-assistant.mp4",
-  "poster": "tasks/calendar-assistant.jpg"
- },
- {
-  "task": "expense-report",
-  "suite": "assist",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 0.812,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/expense-report.mp4",
-  "poster": "tasks/expense-report.jpg"
- },
- {
   "task": "group-chat-planner",
   "suite": "assist",
   "agent": "GPT-6.2-sol",
@@ -390,19 +364,6 @@
   "poster": "tasks/captcha-gauntlet.jpg"
  },
  {
-  "task": "chess-puzzles",
-  "suite": "chess",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 1.0,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/chess-puzzles.mp4",
-  "poster": "tasks/chess-puzzles.jpg"
- },
- {
   "task": "puzzle-storm",
   "suite": "chess",
   "agent": "GPT-6.2-sol",
@@ -585,19 +546,6 @@
   "poster": "tasks/ddnet-hook-it.jpg"
  },
  {
-  "task": "ddnet-mud",
-  "suite": "ddnet",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 1.0,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/ddnet-mud.mp4",
-  "poster": "tasks/ddnet-mud.jpg"
- },
- {
   "task": "appointment-call",
   "suite": "desk",
   "agent": "GPT-6.2-sol",
@@ -609,19 +557,6 @@
   "h": 720,
   "mp4": "tasks/appointment-call.mp4",
   "poster": "tasks/appointment-call.jpg"
- },
- {
-  "task": "claim-mail",
-  "suite": "desk",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 0.729,
-  "trial_round": 3,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/claim-mail.mp4",
-  "poster": "tasks/claim-mail.jpg"
  },
  {
   "task": "dispute-call",
@@ -676,19 +611,6 @@
   "poster": "tasks/mobile-flash-deals.jpg"
  },
  {
-  "task": "mobile-refund-chat",
-  "suite": "desk",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 0.938,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 720,
-  "h": 1600,
-  "mp4": "tasks/mobile-refund-chat.mp4",
-  "poster": "tasks/mobile-refund-chat.jpg"
- },
- {
   "task": "price-negotiation",
   "suite": "desk",
   "agent": "GPT-6.2-sol",
@@ -700,19 +622,6 @@
   "h": 720,
   "mp4": "tasks/price-negotiation.mp4",
   "poster": "tasks/price-negotiation.jpg"
- },
- {
-  "task": "refund-chat",
-  "suite": "desk",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 0.75,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/refund-chat.mp4",
-  "poster": "tasks/refund-chat.jpg"
  },
  {
   "task": "ems-dispatch",
@@ -882,19 +791,6 @@
   "h": 720,
   "mp4": "tasks/iv-backprop.mp4",
   "poster": "tasks/iv-backprop.jpg"
- },
- {
-  "task": "iv-design",
-  "suite": "interview",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": null,
-  "trial_round": 2,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/iv-design.mp4",
-  "poster": "tasks/iv-design.jpg"
  },
  {
   "task": "iv-flow",
@@ -1248,19 +1144,6 @@
   "poster": "tasks/cctv-shift.jpg"
  },
  {
-  "task": "spreadsheet-ops",
-  "suite": "office",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 0.729,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/spreadsheet-ops.mp4",
-  "poster": "tasks/spreadsheet-ops.jpg"
- },
- {
   "task": "oncall-incident",
   "suite": "ops",
   "agent": "GPT-6.2-sol",
@@ -1521,19 +1404,6 @@
   "poster": "tasks/robot-goalkeeper.jpg"
  },
  {
-  "task": "robot-grocery-sort",
-  "suite": "robot",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 0.979,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/robot-grocery-sort.mp4",
-  "poster": "tasks/robot-grocery-sort.jpg"
- },
- {
   "task": "robot-humanoid-slalom",
   "suite": "robot",
   "agent": "GPT-6.2-sol",
@@ -1623,19 +1493,6 @@
   "h": 720,
   "mp4": "tasks/ticket-onsale.mp4",
   "poster": "tasks/ticket-onsale.jpg"
- },
- {
-  "task": "travel-rebook",
-  "suite": "shop",
-  "agent": "GPT-6.2-sol",
-  "agent_id": "codex-gpt6_2_sol-max",
-  "score": 0.583,
-  "trial_round": 1,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/travel-rebook.mp4",
-  "poster": "tasks/travel-rebook.jpg"
  },
  {
   "task": "air-traffic",

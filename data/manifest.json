@@ -73,18 +73,6 @@
    }
   },
   {
-   "task": "refund-chat",
-   "category_hint": "Desk / office",
-   "mp4": null,
-   "gif": null,
-   "poster": null,
-   "seconds": 8,
-   "what_happens": {
-    "en": "The agent types a refund request into a store's live support chat while the agent replies.",
-    "zh": "智能体在商店在线客服聊天中输入退款请求，并与客服实时往来。"
-   }
-  },
-  {
    "task": "mobile-shop",
    "category_hint": "Mobile",
    "mp4": null,
@@ -106,18 +94,6 @@
    "what_happens": {
     "en": "The agent sits in a video stand-up meeting with a shared project status board.",
     "zh": "智能体参加视频站会，屏幕上共享着项目进度表。"
-   }
-  },
-  {
-   "task": "live-coding-logq",
-   "category_hint": "Live coding",
-   "mp4": null,
-   "gif": null,
-   "poster": null,
-   "seconds": 8,
-   "what_happens": {
-    "en": "The agent writes a log-query solution in an online coding interview while chatting with the interviewer.",
-    "zh": "智能体在在线编程面试中编写日志查询代码，并与面试官对话。"
    }
   },
   {

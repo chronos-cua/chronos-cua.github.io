@@ -1,42 +1,6 @@
 {
  "clips": [
   {
-   "task": "refund-chat",
-   "category_hint": "desk",
-   "mp4": null,
-   "poster": null,
-   "gif": null,
-   "seconds": 8,
-   "what_happens": {
-    "en": "The agent chats with a store supervisor to secure a $12.95 refund to the customer's card.",
-    "zh": "智能体在客服聊天中与主管交涉，争取把 12.95 美元退回到客户的卡上。"
-   }
-  },
-  {
-   "task": "spreadsheet-ops",
-   "category_hint": "desk",
-   "mp4": null,
-   "poster": null,
-   "gif": null,
-   "seconds": 8,
-   "what_happens": {
-    "en": "The agent updates a stock spreadsheet while new order messages keep arriving in the side feed.",
-    "zh": "智能体在更新库存表格，同时侧栏不断涌入新的订单消息。"
-   }
-  },
-  {
-   "task": "travel-rebook",
-   "category_hint": "desk",
-   "mp4": null,
-   "poster": null,
-   "gif": null,
-   "seconds": 8,
-   "what_happens": {
-    "en": "After a flight cancellation, the agent reviews the new itinerary, seats, hotel and car for a family trip.",
-    "zh": "航班取消后，智能体核对一家人的新行程、座位、酒店和租车。"
-   }
-  },
-  {
    "task": "mobile-shop",
    "category_hint": "mobile",
    "mp4": null,
@@ -82,18 +46,6 @@
    "what_happens": {
     "en": "The agent, acting as interviewer, reviews a candidate's shared resume during a live video interview.",
     "zh": "智能体担任面试官，在实时视频面试中查看候选人共享的简历。"
-   }
-  },
-  {
-   "task": "live-coding-logq",
-   "category_hint": "live",
-   "mp4": null,
-   "poster": null,
-   "gif": null,
-   "seconds": 8,
-   "what_happens": {
-    "en": "In a live coding interview, the agent's log-query solution passes all three levels and the interviewer asks a follow-up.",
-    "zh": "在实时编程面试中，智能体的日志查询解法通过全部三级测试，面试官随即追问。"
    }
   },
   {

@@ -619,3 +619,4 @@ table.lb tbody tr.hl td.ag { color: var(--brass); font-weight: 600; }
 
 .fw > .fwa:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
 .sstrip .ss.up { opacity: .7; }
+.tkup { opacity: .65; cursor: default; } .tly { font-style: normal; color: var(--mute); }
