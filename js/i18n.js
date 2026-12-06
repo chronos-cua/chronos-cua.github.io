@@ -186,9 +186,6 @@ window.LDB_UI = {
     tp_task_1: { en: "1 task", zh: "1 个任务" },
     td_back: { en: "All tasks", zh: "全部任务" },
     tp_showall: { en: "Show all tasks", zh: "显示全部任务" },
-    vw_eb: { en: "Video wall", zh: "视频墙" },
-    vw_h: { en: "Every suite at a glance", zh: "一览所有套件" },
-    vw_sub: { en: "{s} suites, {n} tasks. One clip per suite; click a tile for its tasks.", zh: "{s} 个套件、{n} 个任务。每个套件一段录像，点击查看其中的任务。" },
     vw_suite_all: { en: "All tasks in this suite", zh: "查看该套件的全部任务" },
     td_suite: { en: "Suite", zh: "套件" },
     td_cat: { en: "Category", zh: "类别" },
@@ -224,20 +221,21 @@ window.LDB_UI = {
   /* the task whose clip each teaser tile previews and opens */
   /* Hero and footer links. Leave a URL empty (or "#") to hide its button; the private code repo is never linked. */
   U.links = { paper: "", code: "", data: "" };
-  /* Suites, strongest first: the hero shows the first U.hero_suites, the video wall all of them (one tile per suite). */
-  U.suite_order = ["cs2", "dota2", "minecraft", "doom", "robot", "markets", "atari", "fighter", "arcade", "coop", "ddnet", "chess",
-    "sim", "psych", "desk", "voice", "stream", "dispatch", "phone", "shop", "captcha", "interview", "learn", "monitor", "ops", "assist", "office"];
-  U.hero_suites = 12;
-  /* the clip that represents each suite (bright and typical of the suite) */
-  U.suite_clip = { cs2: "cs2-dm", dota2: "dota2-last-hit", minecraft: "minecraft-zombie-arena", doom: "doom-arena", robot: "robot-foosball",
-    markets: "trading-terminal", atari: "atari-ms-pacman", fighter: "fighter-versus", arcade: "platformer", coop: "kitchen-coop", ddnet: "ddnet-hook-it",
-    chess: "chess-puzzles", sim: "air-traffic", psych: "hb-aim", desk: "live-betting", voice: "mock-interview", stream: "stream-live",
-    dispatch: "ems-dispatch", phone: "mobile-2fa-signup", shop: "shop-and-return", captcha: "captcha-gauntlet", interview: "iv-design",
-    learn: "control-room", monitor: "cctv-shift", ops: "oncall-incident", assist: "calendar-assistant", office: "spreadsheet-ops" };
+  /* Site cover: exactly one tile per suite, strongest first. A suite without an entry in U.suite_clip is left off the cover. */
+  U.suite_order = ["cs2", "dota2", "minecraft", "doom", "robot", "markets", "arcade", "atari", "fighter", "coop", "ddnet", "chess",
+    "sim", "dispatch", "monitor", "ops", "desk", "voice", "stream", "interview", "learn", "shop", "phone", "captcha", "psych", "assist"];
+  /* the cover task of each suite */
+  U.suite_clip = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena", doom: "doom-arena", robot: "robot-foosball",
+    markets: "trading-terminal", arcade: "tetris", atari: "atari-ms-pacman", fighter: "fighter-versus", coop: "kitchen-coop", ddnet: "ddnet-hook-it",
+    chess: "puzzle-storm", sim: "air-traffic", dispatch: "ems-dispatch", monitor: "cctv-shift", ops: "oncall-incident", desk: "live-betting",
+    voice: "standup-meeting", stream: "stream-live", interview: "iv-backprop", learn: "novel-game-tutorial", shop: "ticket-onsale",
+    phone: "courier-app", captcha: "captcha-gauntlet", psych: "hb-aim", assist: "group-chat-planner" };
+  /* cover suites shown as large 2x2 tiles */
+  U.cover_big = ["cs2", "dota2"];
   /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
   U.retired_tasks = [];
   /* hero tiles whose footage is intrinsically dark; they get a mild brightness lift (css: .wall .tile.lift) */
-  U.hero_dark = ["doom-arena", "dota2-last-hit"];
+  U.hero_dark = ["doom-arena", "dota2-vs-bots", "tetris", "atari-ms-pacman", "iv-backprop"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
