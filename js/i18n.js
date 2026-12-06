@@ -224,8 +224,10 @@ window.LDB_UI = {
      columns 3-5, which the title overlay leaves clear; text-heavy clips go to the cropped top/bottom rows and their far edges. */
   U.hero_tiles = [
     "calendar-assistant", "minecraft-build", "cs2-5v5-nuke", "dota2-vs-bots", "kline-trader", "captcha-gauntlet",
-    "doom-arena", "robot-drone-gates", "cs2-5v5-dust2", "cs2-dm-inferno", "dota2-last-hit", "minecraft-zombie-arena",
+    "doom-arena", "robot-drone-gates", "cs2-5v5-dust2", "cs2-dm", "dota2-last-hit", "minecraft-zombie-arena",
     "spreadsheet-ops", "robot-table-soccer", "trading-terminal", "doom-deathmatch", "robot-foosball", "hb-typing"];
+  /* hero tiles whose footage is intrinsically dark; they get a mild brightness lift (css: .wall .tile.lift) */
+  U.hero_dark = ["doom-arena", "doom-deathmatch", "dota2-last-hit", "dota2-vs-bots", "cs2-5v5-nuke", "minecraft-build"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "refund-chat", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };

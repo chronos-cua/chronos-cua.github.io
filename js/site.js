@@ -94,7 +94,7 @@
     var a = sec("motivation"), q = sec("question");
     var tiles = [];
     var HT = (U.hero_tiles || []).filter(function (id) { return S.byTask && S.byTask[id]; });
-    for (var i = 0; i < 18; i++) { var c = HT.length === 18 ? S.byTask[HT[i]] : S.clips[i % Math.max(1, S.clips.length)]; tiles.push('<div class="tile">' + (S.clips.length ? vid(c) : "") + "</div>"); }
+    for (var i = 0; i < 18; i++) { var c = HT.length === 18 ? S.byTask[HT[i]] : S.clips[i % Math.max(1, S.clips.length)]; tiles.push('<div class="tile' + (c && (U.hero_dark || []).indexOf(c.task) >= 0 ? " lift" : "") + '">' + (S.clips.length ? vid(c) : "") + "</div>"); }
     return '<section class="hero" id="top"><div class="wall" aria-hidden="true">' + tiles.join("") + "</div>" +
       '<div class="in"><h1 class="title">' + title + '<span class="subt">' + esc(subtitle) + "</span></h1>" +
       '<div class="motiv">' + (a && a.lead ? '<p class="m1">' + esc(t(a.lead)) + "</p>" : "") + (q && q.lead ? '<p class="m2">' + esc(t(q.lead)) + "</p>" : "") + "</div>" +
