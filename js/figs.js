@@ -4,7 +4,8 @@
   "use strict";
   window.LDB_FIGS = { make: function (ctx) {
     var U = window.LDB_UI, F = U.fig, t = ctx.t, esc = ctx.esc, D = ctx.D;
-    var FD = D.figures || {};
+    var FD = D.figures || {}, B = ctx.base || "";
+    function lbHref(k) { return ctx.P ? ctx.P.lb() + "?a=" + encodeURIComponent(k) : "#results"; }
     function f(k, vars) { var s = t(F[k]); if (vars) Object.keys(vars).forEach(function (v) { s = s.split("{" + v + "}").join(vars[v]); }); return esc(s); }
     function col(id) { return U.agent_colors[id] || "#8F929C"; }
     function pct(v) { return (Math.max(0, Math.min(1, v)) * 100).toFixed(2) + "%"; }
@@ -31,40 +32,31 @@
     function grid(ticks) { return ticks.map(function (v) { return '<i class="gl" style="left:' + pct(v[0]) + '"></i>'; }).join(""); }
     var T01 = [[0, "0"], [0.25, ".25"], [0.5, ".5"], [0.75, ".75"], [1, "1"]];
 
-    /* ---------- teaser ---------- */
+    /* ---------- teaser: System 2 above System 1; System 1 sends input events into the tasks, the tasks send frames and
+       sound back; the two connectors sit in their own grid cell between the System 1 box and the task panel, so their
+       ends always meet both boxes (side by side on wide screens, stacked on phones). ---------- */
     function teaser() {
-      var tz = FD.teaser || { tasks: 114, cpus: 4, mem_gib: 8, games: [], strip: [] };
+      var tz = FD.teaser || { tasks: 0, cpus: 4, mem_gib: 8, games: [] };
       var rows = lbRows().slice().sort(function (a, b) { return a.rank - b.rank; });
       var mini = rows.map(function (r) {
-        return '<a class="ml" href="#results" data-ag="' + esc(r.key || r.agent) + '"><span class="mk">' + r.rank + '</span><span class="mn">' + esc(r.agent) + '</span><span class="mt">' + grid(T01) +
+        return '<a class="ml" href="' + esc(lbHref(r.key)) + '"><span class="mk">' + r.rank + '</span><span class="mn">' + esc(r.agent) + '</span><span class="mt">' + grid(T01) +
           '<i class="ci" style="left:' + pct(r.lo) + ";width:" + pct(r.hi - r.lo) + '"></i><i class="dt" style="left:' + pct(r.score) + '"></i></span><span class="mv">' + r.score.toFixed(2) + "</span></a>";
       }).join("");
       var games = (tz.games || []).map(function (g) {
         var tid = (U.teaser_tasks || {})[g.id], nm = esc(t((F.games || {})[g.id]) || g.label);
-        if (!tid) return '<figure class="tg"><img loading="lazy" src="assets/' + esc(g.thumb) + '" alt=""><figcaption>' + nm + "</figcaption></figure>";
-        return '<figure class="tg"><button type="button" class="tzv" data-tz="' + esc(tid) + '" aria-label="' + nm + " · " + esc(t(U.t.tz_play)) + '"><img loading="lazy" src="assets/' + esc(g.thumb) + '" alt="">' +
-          '<video muted loop playsinline preload="none" data-src="assets/tasks/' + esc(tid) + '.mp4"></video><span class="tzp" aria-hidden="true"></span></button><figcaption>' + nm + "</figcaption></figure>";
-      }).join("");
-      // one example task per tile, labelled with and linking to its suite (tasks are browsed by suite only)
-      var suites = (D.suites && D.suites.suites) || [];
-      var strip = (tz.strip || []).map(function (s) {
-        var tid = (U.teaser_tasks || {})[s.id], su = suites.filter(function (x) { return (x.tasks || []).indexOf(tid) >= 0; })[0];
-        if (!su) return "";
-        return '<a class="ts tzv" href="#/suite/' + esc(su.suite) + '"><span class="tsm"><img loading="lazy" src="assets/' + esc(s.thumb) + '" alt="">' +
-          '<video muted loop playsinline preload="none" data-src="assets/tasks/' + esc(tid) + '.mp4"></video></span><span>' + esc(t(su.name)) + "</span></a>";
+        if (!tid) return '<figure class="tg"><img loading="lazy" src="' + B + "assets/" + esc(g.thumb) + '" alt=""><figcaption>' + nm + "</figcaption></figure>";
+        return '<figure class="tg"><button type="button" class="tzv" data-tz="' + esc(tid) + '" aria-label="' + nm + " · " + esc(t(U.t.tz_play)) + '"><img loading="lazy" src="' + B + "assets/" + esc(g.thumb) + '" alt="">' +
+          '<video muted loop playsinline preload="none" data-hover data-src="' + B + "assets/tasks/" + esc(tid) + '.mp4"></video><span class="tzp" aria-hidden="true"></span></button><figcaption>' + nm + "</figcaption></figure>";
       }).join("");
       return '<div class="tz rv">' +
-        '<div class="tz-a">' +
-          '<div class="s2"><span class="ic">' + ICON.term + '</span><div><b>' + f("s2") + "</b><span>" + f("s2_name") + "</span><em>" + f("s2_sub") + "</em></div></div>" +
-          '<div class="down"><span>' + f("chooses") + "</span></div>" +
-          '<div class="s1"><div class="s1h"><b>' + f("s1") + "</b><span>" + f("s1_mix") + "</span></div>" +
-            "<ul><li>" + ICON.cursor + f("s1_direct") + "</li><li>" + ICON.code + f("s1_prog") + "</li><li>" + ICON.net + f("s1_model") + "</li></ul></div>" +
-          '<p class="own">' + f("own", { cpus: tz.cpus, mem: tz.mem_gib }) + "</p>" +
-        "</div>" +
-        '<div class="tz-io" aria-hidden="true"><div class="io in"><span>' + f("frames") + '</span><i></i></div><div class="io out"><span>' + f("inputs") + "</span><i></i></div></div>" +
+        '<div class="s2"><span class="ic">' + ICON.term + '</span><div><b>' + f("s2") + "</b><span>" + f("s2_name") + "</span><em>" + f("s2_sub") + "</em></div></div>" +
+        '<div class="down"><span>' + f("chooses") + "</span></div>" +
+        '<div class="s1"><div class="s1h"><b>' + f("s1") + "</b><span>" + f("s1_mix") + "</span></div>" +
+          "<ul><li>" + ICON.cursor + f("s1_direct") + "</li><li>" + ICON.code + f("s1_prog") + "</li><li>" + ICON.net + f("s1_model") + "</li></ul></div>" +
+        '<p class="own">' + f("own", { cpus: tz.cpus, mem: tz.mem_gib }) + "</p>" +
+        '<div class="tz-io" aria-hidden="true"><div class="io fwd"><span>' + f("inputs") + '</span><i></i></div><div class="io back"><span>' + f("frames") + "</span><i></i></div></div>" +
         '<div class="tz-b"><div class="tgs">' + games + "</div></div>" +
         '<div class="tz-c"><div class="mini">' + mini + '</div><div class="mini-ax"><span></span><span></span>' + axisTicks(T01) + '<span></span></div><p class="mcap">' + f("rel_over", { n: tz.tasks }) + "</p></div>" +
-        '<div class="tz-d">' + strip + "</div>" +
       "</div>";
     }
 
@@ -161,7 +153,7 @@
           '<div class="ar r"><span>' + f("fw_keys") + "</span><i></i><em>" + f("fw_keys_s") + "</em></div>" +
           '<div class="ar l"><span>' + f("fw_frames", { w: p.screen_w, h: p.screen_h }) + "</span><i></i></div>" +
           '<div class="ar l dim"><span>' + f("fw_meta") + "</span><i></i></div></div>" +
-        '<div class="fw-r bx"><b>' + f("fw_desk") + '</b><img loading="lazy" src="assets/thumbs/desktop.jpg" alt=""><span>' + f("fw_desk_1") + '</span><span class="mute">' + f("fw_desk_2") + "</span></div>" +
+        '<div class="fw-r bx"><b>' + f("fw_desk") + '</b><img loading="lazy" src="' + B + 'assets/thumbs/desktop.jpg" alt=""><span>' + f("fw_desk_1") + '</span><span class="mute">' + f("fw_desk_2") + "</span></div>" +
       "</div>";
       return a + "</div>";
     }

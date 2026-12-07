@@ -1,7 +1,7 @@
 {
  "tasks_summed": 92,
  "families": 88,
- "snapshot": "2026-12-04 interim run, rescored over the current task set (retired, interface-check and not-counted tasks excluded)",
+ "snapshot": "2026-12-04, rescored over the current task set (retired, interface-check and not-counted tasks excluded)",
  "metric": "relative score = expected win rate vs the field (0-1)",
  "rows": [
   {

@@ -3,7 +3,7 @@
 window.LDB_UI = {
   t: {
     nav_overview: { en: "Overview", zh: "概览" },
-    nav_tasks: { en: "Tasks", zh: "任务" },
+    nav_tasks: { en: "Suites", zh: "套件" },
     nav_method: { en: "Method", zh: "方法" },
     nav_results: { en: "Leaderboard", zh: "排行榜" },
     nav_findings: { en: "Findings", zh: "发现" },
@@ -27,7 +27,7 @@ window.LDB_UI = {
     eb_method: { en: "Method", zh: "方法" },
     eb_results: { en: "Leaderboard", zh: "排行榜" },
     h_results: { en: "How the agents rank", zh: "智能体排名" },
-    lb_note: { en: "Relative score = expected win rate vs the field. Interim run, rescored over the current task set.", zh: "相对分 = 对全场的期望胜率。阶段性结果，已按当前任务集重新计分。" },
+    lb_note: { en: "Relative score = expected win rate against the other agents, over the scored tasks in the leaderboard table.", zh: "相对分 = 对其他智能体的期望胜率，按排行榜所汇总的计分任务计算。" },
     lb_rank: { en: "#", zh: "#" },
     lb_agent: { en: "Agent", zh: "智能体" },
     lb_harness: { en: "Harness", zh: "运行框架" },
@@ -37,8 +37,8 @@ window.LDB_UI = {
     eb_figs: { en: "Results", zh: "结果图" },
     eb_findings: { en: "Findings", zh: "发现" },
     h_findings: { en: "What the numbers say", zh: "数字说明了什么" },
-    interim: { en: "Interim", zh: "阶段性" },
-    findings_note: { en: "Snapshot of a run in progress; final numbers will replace these.", zh: "评测进行中的快照，最终数据将替换。" },
+    
+    findings_note: { en: "Every number is computed over the scored tasks in the leaderboard table.", zh: "所有数字均基于排行榜所汇总的计分任务。" },
     eb_cite: { en: "Cite", zh: "引用" },
     copy: { en: "Copy", zh: "复制" },
     copied: { en: "Copied", zh: "已复制" },
@@ -54,17 +54,16 @@ window.LDB_UI = {
     { fig: "overall", label: { en: "Overall", zh: "总榜" } },
     { fig: "capability", label: { en: "By capability", zh: "按能力" } },
     { fig: "rounds", label: { en: "Across rounds", zh: "各轮对比" } },
-    { fig: "human_ref", label: { en: "Vs. humans", zh: "对比人类" } },
     { fig: "harness", label: { en: "Harness ablation", zh: "框架消融" } }
   ],
   fig_cap: {
     teaser: { en: "A coding agent acts as System 2 and chooses its own System 1: direct input, a program it writes, or a policy it trains.", zh: "编程智能体作为“系统 2”，自选“系统 1”：直接操作、自写程序或自训策略。" },
     framework: { en: "Tasks run in real time on a shared desktop; the agent observes the screen and audio and acts through mouse, keyboard and voice.", zh: "任务在共享桌面上实时运行；智能体观察屏幕与音频，并通过鼠标、键盘和语音行动。" },
     paradigm: { en: "One action per model call, versus a workspace where the agent writes and runs its own controllers.", zh: "每次模型调用一个动作，对比智能体自写自跑控制器的工作区。" },
-    leaderboard: { en: "Overall relative score with 95% intervals, and per-category scores (interim).", zh: "总相对分（95% 区间）与分类得分（阶段性）。" },
-    capability_breakdown: { en: "Scores grouped by the task taxonomy (interim).", zh: "按任务分类汇总的得分（阶段性）。" },
-    round_boards: { en: "First, middle and last round: who gains over a task (interim).", zh: "首轮、中轮、末轮：谁在任务中进步（阶段性）。" },
-    human_reference: { en: "Agent scores against published human references (interim).", zh: "智能体对比公开的人类参考成绩（阶段性）。" },
+    leaderboard: { en: "Overall relative score with 95% intervals, and per-category scores.", zh: "总相对分（95% 区间）与分类得分。" },
+    capability_breakdown: { en: "Scores grouped by the task taxonomy.", zh: "按任务分类汇总的得分。" },
+    round_boards: { en: "First, middle and last round: who gains over a task.", zh: "首轮、中轮、末轮：谁在任务中进步。" },
+    human_reference: { en: "Agent scores against published human references.", zh: "智能体对比公开的人类参考成绩。" },
     harness_ablation: { en: "Same model, same tasks: Claude Code vs. a GUI-only harness.", zh: "同一模型、同样任务：Claude Code 对纯 GUI 框架。" }
   },
   cat_short: {
@@ -89,7 +88,7 @@ window.LDB_UI = {
     s1_direct: { en: "plays directly", zh: "直接操作" }, s1_prog: { en: "runs programs it writes", zh: "运行自写程序" }, s1_model: { en: "trains or downloads other models", zh: "训练或下载其他模型" },
     own: { en: "own computer: {cpus} CPU cores, {mem} GiB, no GPU, internet", zh: "自有电脑：{cpus} 核 CPU、{mem} GiB 内存、无 GPU、可联网" },
     frames: { en: "frames, sound", zh: "画面、声音" }, inputs: { en: "input events", zh: "输入事件" },
-    rel_over: { en: "relative score over the {n} tasks scored so far (interim)", zh: "目前已计分的 {n} 个任务上的相对分（阶段性）" },
+    rel_over: { en: "relative score over {n} scored tasks", zh: "{n} 个计分任务上的相对分" },
     rel: { en: "Relative score", zh: "相对分" },
     strip: {
       reflex2d: { en: "2D Action Control", zh: "2D 动作操控" }, game3d: { en: "3D Aiming & Navigation", zh: "3D 瞄准与导航" },
@@ -227,4 +226,49 @@ window.LDB_UI = {
     "sub-second": { en: "under a second", zh: "一秒以内" }, seconds: { en: "seconds", zh: "数秒" }, slow: { en: "tens of seconds", zh: "数十秒" }, minute: { en: "about a minute", zh: "约一分钟" },
     none: { en: "none", zh: "无" }, bot: { en: "scripted bots", zh: "脚本机器人" }, agent: { en: "another agent", zh: "另一智能体" }
   };
+})(window.LDB_UI);
+
+/* the multi-page site: home sections, leaderboard, suites, tasks, run and how pages */
+(function (U) {
+  var T = {
+    nav_tasks2: { en: "Tasks", zh: "任务" }, nav_how: { en: "How it works", zh: "工作原理" },
+    hero_lb: { en: "See the leaderboard", zh: "查看排行榜" }, hero_tasks: { en: "Browse the tasks", zh: "浏览任务" },
+    n_tasks: { en: "tasks", zh: "个任务" }, n_tasks_sub: { en: "{s} of them scored", zh: "其中 {s} 个计分" },
+    n_suites: { en: "suites", zh: "个套件" }, n_suites_sub: { en: "across {c} capability categories", zh: "覆盖 {c} 个能力类别" },
+    n_agents: { en: "coding agents", zh: "个编程智能体" },
+    n_trials: { en: "trials", zh: "个试次" }, n_trials_sub: { en: "{r} recorded rounds", zh: "共 {r} 轮录制" },
+    n_hours: { en: "hours of real-time play", zh: "小时实时操作" },
+    nums_line: { en: "Every agent works through the same screen, speakers, mouse and keyboard; the leaderboard sums {n} of the scored tasks into one relative score per agent.", zh: "所有智能体都通过同样的屏幕、扬声器、鼠标和键盘工作；排行榜把其中 {n} 个计分任务汇总为每个智能体的相对分。" },
+    h_lb_home: { en: "Leaderboard", zh: "排行榜" }, lb_view: { en: "View", zh: "视图" }, lb_full: { en: "Full leaderboard", zh: "完整排行榜" },
+    hb_desc: { en: "Relative score over {n} tasks: an agent's expected share of wins against the others, with its 95% interval.", zh: "{n} 个任务上的相对分：智能体对其他智能体的期望胜率，附 95% 区间。" },
+    hb_desc_c: { en: "{c}: relative score over its {n} tasks.", zh: "{c}：该类别 {n} 个任务上的相对分。" },
+    hb_hint: { en: "Open a row for that agent's nine category scores.", zh: "展开一行，查看该智能体的九项类别得分。" },
+    h_div: { en: "Task diversity", zh: "任务多样性" },
+    div_sub: { en: "{c} capability categories, with decisions due in under a second to about a minute. Open a category for its tasks.", zh: "{c} 个能力类别，决策窗口从一秒以内到约一分钟。点开类别查看其任务。" },
+    h_suites_home: { en: "The suites", zh: "全部套件" }, suites_all: { en: "Every suite", zh: "所有套件" },
+    h_how_home: { en: "The unified framework", zh: "统一框架" }, how_more: { en: "How ChronOS works", zh: "ChronOS 如何运作" },
+    h_how: { en: "How ChronOS works", zh: "ChronOS 如何运作" },
+    h_by_suite: { en: "Suite by suite", zh: "逐个套件" },
+    sub_by_suite: { en: "Each agent's mean relative score over the scored tasks of a suite.", zh: "各智能体在每个套件计分任务上的平均相对分。" },
+    sm_note: { en: "Mean of per-task relative scores; a dash means no scored result.", zh: "按任务相对分取平均；短横表示无计分结果。" },
+    filter: { en: "Filter", zh: "筛选" }, all: { en: "All", zh: "全部" },
+    su_notfound: { en: "No such suite.", zh: "未找到该套件。" },
+    f_tasks: { en: "Tasks", zh: "任务" }, f_scored: { en: "{n} scored", zh: "{n} 个计分" }, f_cats: { en: "Categories", zh: "类别" }, f_cat: { en: "Category", zh: "类别" },
+    f_runs: { en: "Recorded", zh: "录制" },
+    su_results: { en: "Results", zh: "结果" }, su_results_sub: { en: "Mean relative score over this suite's {n} scored tasks.", zh: "本套件 {n} 个计分任务上的平均相对分。" },
+    su_tasks: { en: "Tasks", zh: "任务" },
+    tk_h: { en: "Every task", zh: "全部任务" }, tk_sub: { en: "The {n} tasks with recorded trials ({s} scored) of the {all} in the benchmark; the newest are listed on their suite pages. Search by name, or filter by category, suite and scoring.", zh: "基准共 {all} 个任务，此处列出已有录制试次的 {n} 个（{s} 个计分）；最新任务见各套件页面。可按名称搜索，或按类别、套件与计分方式筛选。" },
+    tk_search: { en: "Search tasks", zh: "搜索任务" }, all_suites: { en: "All suites", zh: "全部套件" }, all_tally: { en: "Any scoring", zh: "任意计分方式" },
+    tl_scored: { en: "scored", zh: "计分" }, tk_n: { en: "{n} of {all} tasks", zh: "{all} 个任务中的 {n} 个" }, tk_none: { en: "No task matches.", zh: "没有匹配的任务。" },
+    nf_h: { en: "Page not found", zh: "页面不存在" }, nf_home: { en: "Home", zh: "首页" },
+    td_results: { en: "Results on this task", zh: "本任务结果" },
+    td_results_sub: { en: "Relative score: the agent's share of wins against every other agent on this task, round by round.", zh: "相对分：智能体在本任务上逐轮对其他智能体的胜率。" },
+    td_mean: { en: "mean round score {v}", zh: "平均每轮得分 {v}" },
+    rn_agent: { en: "Agent", zh: "智能体" }, rn_trial_f: { en: "Trial", zh: "试次" }, rn_opp: { en: "Opponent", zh: "对手" },
+    rn_best: { en: "Best round", zh: "最佳一轮" }, rn_mean: { en: "Mean round", zh: "平均每轮" },
+    rn_same: { en: "Same agent, other trials:", zh: "同一智能体的其他试次：" },
+    rn_scale: { en: "Bars are scaled to the best round any agent scored on this task ({v}).", zh: "条形按任一智能体在本任务上的最佳一轮（{v}）缩放。" },
+    rn_rounds: { en: "Rounds", zh: "各轮" }, rn_rounds_sub: { en: "Each round's raw score, in the task's own units.", zh: "每轮的原始得分，以任务自身单位计。" }
+  };
+  for (var k in T) U.t[k] = T[k];
 })(window.LDB_UI);

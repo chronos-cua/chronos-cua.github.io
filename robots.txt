@@ -1,0 +1,5 @@
+# ChronOS project site: everything here is public and may be crawled, indexed and quoted.
+User-agent: *
+Allow: /
+
+Sitemap: https://chronos-cua.github.io/sitemap.xml
