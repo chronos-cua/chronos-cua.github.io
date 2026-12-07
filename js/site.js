@@ -169,6 +169,15 @@
   }
   // the scoring label on a card; the CS2 map tasks are shown plainly, without one (owner, 12-07)
   function cardTally(id) { return /^cs2-/.test(id) && tallyOf(id) === "not-counted" ? "" : tallyL(tallyOf(id)); }
+  // "Round 2 · Dust II": the CS2 rounds carry their map (data/runs.json)
+  var MAPS = { de_dust2: "Dust II", de_mirage: "Mirage", de_inferno: "Inferno", de_nuke: "Nuke" };
+  function featuredRound(id) {
+    var T = RUNS(id), f = T && T.featured; if (!f) return null;
+    var tr = (T.trials || []).filter(function (x) { return x.slug === f.slug; })[0]; if (!tr) return null;
+    var r = tr.rounds.filter(function (x) { return x.k === f.k; })[0];
+    return r ? { tr: tr, r: r } : null;
+  }
+  function roundL(r) { return fmt("rn_round", { k: r.k }) + (r.map ? " · " + (MAPS[r.map] || r.map) : ""); }
   function tkCard(id) {
     var d = TDx()[id] || {}, clip = S.byTask && S.byTask[id], tl = cardTally(id);
     return '<a class="tk tkl" href="' + esc(P.task(id)) + '" data-id="' + esc(id) + '"><span class="tkm' + (/^robot-/.test(id) ? " rb" : "") + '">' + (clip && clip.poster ? '<img loading="lazy" alt="" src="' + esc(asset(clip.poster)) + '">' + vid(clip, true) : '<span class="noimg"></span>') + "</span>" +
@@ -441,7 +450,7 @@
       all.sort(function (a, b) { var x = a[1].score, y = b[1].score; return (y == null ? -Infinity : y) - (x == null ? -Infinity : x); });
       body = '<div class="rnr flat">' + all.map(function (p) {
         return roundTile(p[0], p[1], '<span class="rdl"><i class="dot" style="background:' + agentColor(p[0].agent) + '"></i>' + esc(agentName(p[0].agent)) + "</span>" +
-          '<span class="rdm"><a href="' + esc(P.run(p[0].slug)) + '">' + esc(fmt("rn_trial", { n: p[0].n }) + oppL(p[0])) + "</a> · " + esc(fmt("rn_round", { k: p[1].k })) + "</span>" + scoreL(p[1].score));
+          '<span class="rdm"><a href="' + esc(P.run(p[0].slug)) + '">' + esc(fmt("rn_trial", { n: p[0].n }) + oppL(p[0])) + "</a> · " + esc(roundL(p[1])) + "</span>" + scoreL(p[1].score));
       }).join("") + "</div>";
     } else {
       var groups = [], at = {};
@@ -451,7 +460,7 @@
         return '<div class="rna"><h4><i class="dot" style="background:' + agentColor(g[0]) + '"></i>' + esc(agentName(g[0])) + (a.harness ? "<small>" + esc(a.harness) + "</small>" : "") + "</h4>" +
           g[1].map(function (tr) {
             return '<div class="rnt"><a class="rntl" href="' + esc(P.run(tr.slug)) + '">' + esc(fmt("rn_trial", { n: tr.n }) + oppL(tr)) + ' <span aria-hidden="true">→</span></a><div class="rnr">' +
-              tr.rounds.map(function (r) { return roundTile(tr, r, '<span class="rdm">' + esc(fmt("rn_round", { k: r.k })) + "</span>" + scoreL(r.score)); }).join("") + "</div></div>";
+              tr.rounds.map(function (r) { return roundTile(tr, r, '<span class="rdm">' + esc(roundL(r)) + "</span>" + scoreL(r.score)); }).join("") + "</div></div>";
           }).join("") + "</div>";
       }).join("");
     }
@@ -474,8 +483,11 @@
     var rsu = suiteOf(id), ids = suiteTasks(rsu);
     var i = ids.indexOf(id), prev = i > 0 ? ids[i - 1] : null, next = i < ids.length - 1 ? ids[i + 1] : null;
     var si = suiteInfo(rsu), clip = S.byTask && S.byTask[id];
-    // the featured clip: the task's best round over every agent's trials (scripts/build_rounds.py), shown without a caption
-    var media = clip && clip.mp4 ? '<div class="' + (clip.tall ? "vpt" : "vpv") + '"><video class="tdv" controls autoplay muted loop playsinline' + (clip.poster ? ' poster="' + esc(asset(clip.poster)) + '"' : "") + ' src="' + esc(asset(clip.mp4)) + '"></video></div>' : "";
+    // the featured clip: the task's best round over every agent's trials (scripts/build_rounds.py); on the CS2 tasks a line
+    // under it names the round and its map
+    var fr = featuredRound(id);
+    var media = clip && clip.mp4 ? '<div class="' + (clip.tall ? "vpt" : "vpv") + '"><video class="tdv" controls autoplay muted loop playsinline' + (clip.poster ? ' poster="' + esc(asset(clip.poster)) + '"' : "") + ' src="' + esc(asset(clip.mp4)) + '"></video></div>' +
+      (fr && fr.r.map ? '<p class="tdfc">' + esc(fmt("td_featured", { r: roundL(fr.r), a: agentName(fr.tr.agent) })) + "</p>" : "") : "";
     function fact(k, v) { return v ? "<div><dt>" + esc(L(k)) + "</dt><dd>" + v + "</dd></div>" : ""; }
     var tg = d.tags || {};
     var facts = '<dl class="tdf">' + fact("td_suite", '<a href="' + esc(P.suite(rsu)) + '">' + esc(t(si.name)) + "</a>") + fact("f_cat", r.category ? esc(catName(r.category)) : "") +
@@ -518,7 +530,7 @@
     return '<section class="sec tp td"><div class="in">' + crumb([[L("td_back"), P.suites()], [t(si.name), P.suite(su)], [tdName(id), P.task(id)], [fmt("rn_trial", { n: tr.n })]]) +
       '<h1 class="h2">' + esc(tdName(id)) + '</h1><p class="sub"><i class="dot" style="background:' + agentColor(tr.agent) + '"></i>' + esc(nm) + " · " + esc(fmt("rn_trial", { n: tr.n }) + oppL(tr)) + "</p>" +
       (t(d.summary) ? '<p class="rnsum">' + esc(t(d.summary)) + ' <a class="lnk" href="' + esc(P.task(id)) + '">' + esc(L("tz_details")) + " →</a></p>" : "") +
-      '<div class="rung"><div><h3 class="rnh3">' + esc(L("rn_rounds")) + '</h3><p class="note">' + esc(L("rn_rounds_sub")) + '</p><div class="rnr big">' + tr.rounds.map(function (r) { return roundTile(tr, r, '<span class="rdm">' + esc(fmt("rn_round", { k: r.k })) + "</span>" + scoreL(r.score) + rbar(r.score)); }).join("") + "</div>" +
+      '<div class="rung"><div><h3 class="rnh3">' + esc(L("rn_rounds")) + '</h3><p class="note">' + esc(L("rn_rounds_sub")) + '</p><div class="rnr big">' + tr.rounds.map(function (r) { return roundTile(tr, r, '<span class="rdm">' + esc(roundL(r)) + "</span>" + scoreL(r.score) + rbar(r.score)); }).join("") + "</div>" +
       (top > 0 ? '<p class="note">' + esc(fmt("rn_scale", { v: fmtNum(top) })) + "</p>" : "") + "</div>" +
       '<aside class="runside">' + side + "</aside></div>" +
       pager(prev, next, "rn_prev", "rn_next", (f.i + 1) + " / " + f.all.length) + '<p class="tdback"><a class="lnk" href="' + esc(P.task(id, "trials")) + '">← ' + esc(L("rn_back")) + "</a></p></div></section>";

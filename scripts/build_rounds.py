@@ -7,7 +7,7 @@
            "rel", "data" (the trial's data folder), "rounds": [{"k", "score", "video", "t0", "t1"}]}]}. A round with
            no "video" has no recording; a round with a null score was not reached.
 --clips    (re)make assets/tasks/<task>.mp4 and .jpg from the featured round where it changed (needs ffmpeg).
-           Tasks listed in media_config.json "hold" keep the clip they have.
+           Tasks listed in media_config.json "hold" keep the clip they have, unless named in --unhold.
 --stage    lay out the per-round videos for the HF dataset under DIR/runs/<h2>/<slug>/round<k>.{mp4,jpg}, plus
            DIR/runs/index.json. Videos are hard links to the round recordings (copies across file systems); posters
            are one frame from the middle of the round. Tasks listed in media_config.json "stage_hold" are left out.
@@ -19,6 +19,9 @@ own unit, higher is better), among rounds that were reached and have a recording
 higher relative score on the task, then to the site's agent order, the earlier trial and the earlier round. Its clip
 is a 12 s excerpt: the 12 s of the round with the most input events from the agent (the middle of the round when no
 input log exists), cropped to the screen (the recorder's status strip below it is cut), 1280x720 at most.
+A task in media_config.json "featured_pin" features the round named there instead ("slug/round", optionally
+"@start" for the clip's start in seconds into the round video). No two tasks may feature the same
+round and no two featured clips may be the same file (checked on every run). The CS2 rounds carry their map.
 """
 import argparse, bisect, hashlib, json, os, shutil, subprocess, sys, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -99,10 +102,11 @@ def blur_graph(chain, boxes):
     return ["-filter_complex", g, "-map", "[%s]" % last]
 
 
-def make_clip(task, rnd, data_dir, boxes=()):
+def make_clip(task, rnd, data_dir, boxes=(), ss=None):
     src = rnd["video"]
     w, h, dur = probe(src)
-    ss = busiest(data_dir, rnd["t0"], rnd["t1"], dur)
+    if ss is None:
+        ss = busiest(data_dir, rnd["t0"], rnd["t1"], dur)
     crop = screen_crop(w, h)
     mp4, jpg, tmp = P("assets", "tasks", task + ".mp4"), P("assets", "tasks", task + ".jpg"), P("assets", "tasks", task + ".tmp.mp4")
     sc = "scale='if(gt(iw,ih),min(1280,iw),-2)':'if(gt(iw,ih),-2,min(1280,ih))'"
@@ -126,10 +130,13 @@ def main():
     ap.add_argument("--only", help="with --clips: only these tasks (comma-separated)")
     ap.add_argument("--stage")
     ap.add_argument("--check-hf", action="store_true")
+    ap.add_argument("--unhold", help="with --clips: remake these held tasks' clips anyway (comma-separated; blur boxes apply, "
+                                     "check every frame for account names before publishing)")
     a = ap.parse_args()
 
     cfg = load(P("scripts", "media_config.json"))
     hold = cfg.get("hold", [])
+    pins = cfg.get("featured_pin", {})   # task -> "slug/round": the featured round chosen by hand
     stage_hold = cfg.get("stage_hold", [])
     src = load(a.src)
     site = load(P("data", "tasks.json"))
@@ -176,6 +183,7 @@ def main():
             rr = []
             for r in tr["rounds"]:
                 e = {"k": r["k"], "score": r.get("score")}
+                if r.get("map"): e["map"] = r["map"]   # the CS2 tasks: the round's map
                 v = hosted.get("%s/%s/round%d.mp4" % (h2(slug), slug, r["k"]))
                 if v is not None and r.get("video"): e["v"] = v or "1"
                 rr.append(e)
@@ -188,17 +196,28 @@ def main():
         out["tasks"][task] = {"trials": rows}
         if cands:
             cands.sort(key=lambda c: c[0])
-            _, tr, r, slug = cands[0]
+            pin = pins.get(task)
+            pick = [c for c in cands if pin and "%s/%d" % (c[3], c[2]["k"]) == pin.split("@")[0]] or cands
+            _, tr, r, slug = pick[0]
             featured[task] = (tr, r, slug)
             out["tasks"][task]["featured"] = {"slug": slug, "k": r["k"]}
+
+    # no two task pages may feature the same round
+    seen = {}
+    for task, (tr, r, slug) in featured.items():
+        key = (r.get("video"), r["k"])
+        if key in seen:
+            sys.exit("featured round shared by %s and %s (%s round %d): pin another in media_config.json featured_pin" % (seen[key], task, slug, r["k"]))
+        seen[key] = task
 
     # featured clips: assets/tasks/<task>.{mp4,jpg}, described in data/task_media.json
     tm = {m["task"]: m for m in load(P("data", "task_media.json"))}
     todo = [t for t, (tr, r, slug) in featured.items()
             if a.force or not os.path.exists(P("assets", "tasks", t + ".mp4")) or (tm.get(t, {}).get("run"), tm.get(t, {}).get("round")) != (slug, r["k"])]
     if a.only: todo = [t for t in todo if t in a.only.split(",")]
-    kept = sorted(t for t in todo if held(t, hold))
-    todo = [t for t in todo if not held(t, hold)]
+    unhold = (a.unhold or "").split(",")
+    kept = sorted(t for t in todo if held(t, hold) and t not in unhold)
+    todo = [t for t in todo if not held(t, hold) or t in unhold]
     if kept:
         print("held (Steam account names on screen; their earlier clip stays until the featured round is blurred and checked): " + ", ".join(kept))
     if a.clips and todo:
@@ -206,7 +225,8 @@ def main():
         def one(t):
             tr, r, slug = featured[t]
             boxes = [b for pat, bs in cfg.get("blur", {}).items() if held(t, [pat]) for b in bs]
-            info = make_clip(t, r, tr["data"], boxes)
+            pin = pins.get(t, "")
+            info = make_clip(t, r, tr["data"], boxes, float(pin.split("@")[1]) if "@" in pin else None)
             return t, {"task": t, "suite": suite_of[t], "run": slug, "round": r["k"], "start": info["start"], "seconds": CLIP_S,
                        "w": info["w"], "h": info["h"], "mp4": "tasks/%s.mp4" % t, "poster": "tasks/%s.jpg" % t}
         with ThreadPoolExecutor(JOBS) as ex:
@@ -218,6 +238,15 @@ def main():
     if a.clips:
         save(P("data", "task_media.json"), [m for t, m in tm.items() if t in live])
     save(P("data", "runs.json"), out, compact=True)
+    # and no two featured clips may be the same file
+    by_hash = {}
+    for m in load(P("data", "task_media.json")):
+        f = P("assets", m["mp4"])
+        if os.path.exists(f):
+            by_hash.setdefault(hashlib.sha1(open(f, "rb").read()).hexdigest(), []).append(m["task"])
+    dup = [v for v in by_hash.values() if len(v) > 1]
+    if dup:
+        sys.exit("identical featured clips: %s" % dup)
 
     if a.stage:
         base = os.path.join(a.stage, cfg["prefix"])

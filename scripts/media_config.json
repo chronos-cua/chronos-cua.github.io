@@ -8,7 +8,7 @@
   "cs2-*",
   "dota2-*"
  ],
- "_blur": "Regions (x, y, w, h on the 1280x720 screen) blurred in the featured clips of these tasks, where Steam account names show.",
+ "_blur": "Regions (x, y, w, h on the 1280x720 screen) blurred in the featured clips of these tasks, where Steam account names show; on CS2 also the chat and console lines at the bottom left (join messages carry the account name).",
  "blur": {
   "cs2-*": [
    [
@@ -16,6 +16,12 @@
     90,
     280,
     230
+   ],
+   [
+    0,
+    592,
+    560,
+    56
    ]
   ],
   "dota2-*": [
@@ -70,5 +76,9 @@
     "cx": 0.34
    }
   }
+ },
+ "_featured_pin": "Featured rounds chosen by hand (task -> \"slug/round[@start s]\"), where the best round would repeat another page: cs2-5v5's best round is on Mirage, which cs2-5v5-mirage already features, so it shows a Dust II round, from 3:14 into it (owner, 12-07).",
+ "featured_pin": {
+  "cs2-5v5": "cs2-5v5--88Y4eGo/1@194"
  }
 }

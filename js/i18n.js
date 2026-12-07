@@ -167,7 +167,7 @@ window.LDB_UI = {
     rn_by_agent: { en: "By agent", zh: "按智能体" },
     rn_by_score: { en: "By score", zh: "按得分" },
     rn_trial: { en: "Trial {n}", zh: "试次 {n}" },
-    rn_round: { en: "Round {k}", zh: "第 {k} 轮" },
+    rn_round: { en: "Round {k}", zh: "第 {k} 轮" }, td_featured: { en: "Shown: {a}, {r}", zh: "片段：{a}，{r}" },
     rn_vs: { en: "vs {a}", zh: "对 {a}" },
     rn_idle: { en: "idle baseline", zh: "静止基线" },
     rn_random: { en: "random baseline", zh: "随机基线" },

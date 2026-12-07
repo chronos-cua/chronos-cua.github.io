@@ -970,3 +970,4 @@ td.hm[data-hi] { color: #0B1B3F; font-weight: 600; }
 /* robot clips keep their control panel on the right: cards show the scene */
 .sum.rb img, .sum.rb video, .tkm.rb img, .tkm.rb video { object-position: 0 50%; transform: scale(1.45); transform-origin: 0 50%; }
 .sum.rb, .tkm.rb { overflow: hidden; }
+.tdfc { margin: 8px 0 0; font-size: 13px; color: #5B606B; }
