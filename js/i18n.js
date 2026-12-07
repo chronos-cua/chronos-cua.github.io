@@ -87,6 +87,7 @@ window.LDB_UI = {
     s1: { en: "System 1", zh: "系统 1" }, s1_mix: { en: "one or a mix", zh: "任选或组合" },
     s1_direct: { en: "plays directly", zh: "直接操作" }, s1_prog: { en: "runs programs it writes", zh: "运行自写程序" }, s1_model: { en: "trains or downloads other models", zh: "训练或下载其他模型" },
     own: { en: "own computer: {cpus} CPU cores, {mem} GiB, no GPU, internet", zh: "自有电脑：{cpus} 核 CPU、{mem} GiB 内存、无 GPU、可联网" },
+    tz_tasks: { en: "Tasks · {n} scored, {s} suites", zh: "任务 · {n} 个计分、{s} 个套件" }, tz_lb: { en: "Leaderboard", zh: "排行榜" },
     frames: { en: "frames, sound", zh: "画面、声音" }, inputs: { en: "input events", zh: "输入事件" },
     rel_over: { en: "relative score over the {n} tasks in the current leaderboard", zh: "当前排行榜 {n} 个任务上的相对分" },
     rel: { en: "Relative score", zh: "相对分" },
@@ -214,6 +215,7 @@ window.LDB_UI = {
   /* Suites (names, grouping, cover clip, order) live in data/suites.json. */
   /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
   U.retired_tasks = ["robot-foosball"];
+  U.teaser_panel = ["cs2-5v5-dust2", "dota2-vs-bots", "minecraft-zombie-arena", "robot-libero-goals", "trading-terminal", "cctv-shift"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "mock-interview", work: "oncall-incident", tests: "hb-aim", robot: "robot-goalkeeper" };

@@ -15,8 +15,8 @@
   --hair-2: rgba(236, 231, 221, .16);
   --porcelain: #ECE7DD;
   --mute: #8F929C;
-  --brass: #8FB6FF;
-  --brass-soft: rgba(143, 182, 255, .16);
+  --brass: #D4AF5A;
+  --brass-soft: rgba(212, 175, 90, .16);
   --steel: #8DB4E2;
   --up: #7FC8A0;
   --down: #E59A8C;
@@ -82,8 +82,8 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
    in the middle on a soft local scrim, so the wall itself stays bright. Tile size follows the viewport so the wall
    always overfills it and stays centred. */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px var(--gx) 72px; overflow: hidden; isolation: isolate; background: var(--ink-2); }
-/* one task per tile (8 x 6, tiles 6:5): the tile size makes the grid cover the whole hero on any screen, so nothing repeats */
-.wall { --t: max(calc(100vw / var(--wc)), calc(100svh / var(--wr) * 6 / 5), 112px); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 5 / 6);
+/* one task per tile (12 x 9, tiles 6:5): the tile size makes the grid cover the whole hero on any screen, so nothing repeats */
+.wall { --t: max(calc(100vw / var(--wc)), calc(100svh / var(--wr) * 6 / 5), 96px); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 5 / 6);
   transform: translate(-50%, -50%); }
 .wall .wblk, .wall .wtil { position: absolute; inset: 0; display: grid; }
 .wall .wblk { grid-template-columns: repeat(var(--wbc), 1fr); grid-template-rows: repeat(var(--wbr), 1fr); }
@@ -106,7 +106,7 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
 .hero::after { content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 90px; background: linear-gradient(180deg, rgba(11, 12, 16, 0), var(--ink)); pointer-events: none; }
 .hero-c { position: relative; max-width: 940px; text-align: center; }
 .hero .lede2 .cl { display: inline-block; }
-/* the wordmark: a heavy, tightly set sans (owner picked between this and the earlier serif; see the 12-07 screenshots) */
+/* the wordmark: a heavy, tightly set sans, near-white "Chron" and gold "OS" (owner, 12-07) */
 .hero .title { font-family: var(--text); font-weight: 800; font-size: clamp(72px, 12vw, 188px); line-height: .92; letter-spacing: -.055em; margin: 0;
   color: #FFFFFF; text-shadow: 0 2px 6px rgba(0, 0, 0, .5), 0 0 42px rgba(0, 0, 0, .5); }
 .hero .title em { font-style: normal; font-weight: 800; color: var(--brass); padding-right: .02em; }
@@ -914,3 +914,58 @@ td.hm[data-hi] { color: #0B1B3F; font-weight: 600; }
   .br, .bax { grid-template-columns: 18px minmax(0, 1.6fr) minmax(0, 1fr) 38px; }
   .br .nm { display: block; } .br .nm > * { vertical-align: middle; } .br .nm i, .br .nm .dot { display: inline-block; margin-right: 6px; }
 }
+/* the framework figure: the task panel spans the full height of the left column; System 2, the panel and the
+   leaderboard share a top edge; the connectors sit level with System 1 */
+.tz { grid-template-areas: "s2 . b c" "dn . b c" "s1 io b c" "own . b c"; grid-template-rows: auto auto auto 1fr; align-items: start; }
+.tz-b { align-self: stretch; display: flex; flex-direction: column; }
+.tz-b .tgs { flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 10px; }
+.tz-b .tg { display: flex; flex-direction: column; min-height: 0; }
+.tz-b .tg .tzv { flex: 1; display: block; position: relative; width: 100%; min-height: 92px; border-radius: 9px; overflow: hidden; }
+.tz-b .tg img, .tz-b .tg video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border-radius: 9px; }
+.tz-b .tg figcaption { margin-top: 6px; font-size: 12.5px; font-weight: 600; color: #3B4049; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tzh { margin: 0 0 12px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #5B606B; line-height: 1.2; }
+.tz-c { justify-content: flex-start; align-self: stretch; }
+.tz-io { align-self: center; padding-bottom: 0; }
+/* mini leaderboard: full names, thin bars */
+.ml, .mini-ax { grid-template-columns: 16px max-content minmax(48px, 1fr) 32px; column-gap: 10px; }
+.mini { display: grid; grid-template-columns: 16px max-content minmax(48px, 1fr) 32px; column-gap: 10px; }
+.mini .ml { display: contents; }
+.mini .ml > span { height: 26px; display: flex; align-items: center; font-size: 13px; }
+.mini .ml .mt { position: relative; height: 26px; }
+.mini .ml:hover > span { color: #2F6FEB; }
+.mn { overflow: visible; }
+.mt .fl { position: absolute; left: 0; top: 50%; height: 6px; margin-top: -3px; border-radius: 3px; background: #2F6FEB; opacity: .85; }
+.mt .ci { height: 12px; margin-top: -6px; background: none; border-left: 1.5px solid rgba(17, 19, 24, .35); border-right: 1.5px solid rgba(17, 19, 24, .35); border-radius: 0; }
+.mt .gl { display: none; }
+.mini .mini-ax { display: contents; } .mini .mini-ax .ax { grid-column: 3; margin-top: 4px; }
+.mcap { text-align: left; }
+@media (max-width: 1100px) {
+  .tz { grid-template-areas: "s2 . b" "dn . b" "s1 io b" "own . b" "c c c"; grid-template-rows: auto auto auto 1fr auto; }
+}
+@media (max-width: 720px) {
+  .tz { grid-template-areas: "s2" "dn" "s1" "io" "b" "own" "c"; grid-template-rows: none; }
+  .tz-b .tgs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tz-b .tg .tzv { min-height: 0; aspect-ratio: 16 / 10; flex: none; }
+  .tz-io { align-self: stretch; }
+}
+/* the gold of the wordmark: "OS" in the hero title and the nav logo, and the logo dot */
+:root { --gold: #D4AF5A; --gold-ink: #A8822B; }
+.hero .title em { color: var(--gold); }
+.brand .os { color: var(--gold); }
+#nav.solid .brand .os { color: var(--gold-ink); }
+.pulse { background: var(--gold); box-shadow: 0 0 0 0 rgba(212, 175, 90, .6); }
+#nav.solid .pulse { background: var(--gold-ink); }
+/* framework figure, after review: robot clips show their scene (not the control panel), clear play buttons, the
+   hardware note under System 1 on phones, no interval ticks on the mini bars */
+.tz-b .tg .tzv.rb img, .tz-b .tg .tzv.rb video { object-position: 0 50%; transform: scale(1.3); transform-origin: 0 50%; }
+.tz .tzp { background: rgba(11, 12, 16, .55); box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+.tz .tzp::after { border-left-color: #fff; }
+.tz .tg .tzv:hover .tzp { background: #2F6FEB; }
+.mt .ci { display: none; }
+.mini { grid-template-columns: 16px max-content minmax(90px, 1fr) 32px; }
+@media (max-width: 720px) {
+  .tz { grid-template-areas: "s2" "dn" "s1" "own" "io" "b" "c"; }
+  .tz-io { margin: -4px 0 6px; }
+  .mini { grid-template-columns: 16px max-content minmax(60px, 1fr) 32px; }
+}
+.tz-b .tg figcaption { white-space: normal; line-height: 1.25; }
