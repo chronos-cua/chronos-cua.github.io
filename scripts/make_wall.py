@@ -1,9 +1,9 @@
-"""Make the hero wall: an 8 x 6 grid of task clips behind the title, written to assets/wall/ and data/wall.json.
+"""Make the hero wall: a 12 x 9 grid of task clips behind the title, written to assets/wall/ and data/wall.json.
 
-Every tile is a different task (owner, 12-07): only real software and games (ORDER, strongest first; the first
-COLS * ROWS that have a clip in assets/tasks/ are used), each clip cut to 6 s of its brightest stretch and to a
-240 x 200 tile from the middle of the frame. Tiles are packed in blocks of 4 x 3; each block is one silent 960 x 600
-H.264 loop (wall/b<r><c>.mp4) plus a JPEG poster, so the page plays 4 videos. The page sizes the tiles so the grid always
+Every tile is a different task (owner, 12-07): the real games and simulators first (REAL, strongest first, around the
+title), then the other tasks with clips in assets/tasks/ (less SKIP), each clip cut to 6 s of its brightest stretch and
+to a 240 x 200 tile from the middle of the frame. Tiles are packed in blocks of 4 x 3; each block is one silent
+960 x 600 H.264 loop (wall/b<r><c>.mp4) plus a JPEG poster, so the page plays 9 videos. The page sizes the tiles so the grid always
 covers the hero (css/site.css .wall), hence no task shows twice on any screen. Tasks of one family (all CS2 maps, all
 Atari games, the trading desks, ...) never share an edge, the strongest scenes sit outside the title area, and dark clips get a
 gamma lift so the wall reads bright. The clips in assets/tasks/ are the ones already cleared for the site
@@ -17,29 +17,32 @@ from concurrent.futures import ThreadPoolExecutor
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 wall = os.path.join(root, "assets", "wall")
 tasks_dir = os.path.join(root, "assets", "tasks")
-COLS, ROWS = 8, 6          # 48 tiles, one task each; at 1440 x 900 exactly this grid fills the screen
+COLS, ROWS = 12, 9         # 108 tiles, one task each; at 1440 x 900 exactly this grid fills the screen
 BC, BR = 4, 3              # block = BC x BR tiles = one video
 TW, TH = 240, 200          # tile size in the encoded video (6:5, cropped from the middle of the 16:9 clip)
 DUR, FPS = 6.0, 10
 SEGMENTS = [3.0, 0.5, 6.0, 1.75, 4.5, 5.25, 2.4]   # candidate clip starts (s); each tile plays the brightest one
-QUIET = (2, 3, 2, 5)       # rows r0..r1, cols c0..c1 under the title (dimmed by its scrim): the weaker scenes go there
+QUIET = (3, 5, 3, 8)       # rows r0..r1, cols c0..c1 under the title (dimmed by its scrim): the weaker scenes go there
 
-# Only real software and games go on the wall (owner, 12-07): commercial and open-source games, real Atari ROMs, robot
-# simulators and the polished desk apps. Not on it: the hand-made arcade clones, the cognitive-test boards, the form-like
-# and phone apps, and after review the stick-figure fighter, Asteroids, the table-soccer sim, and Doom co-op with a bot and Doom defend
-# (they read as repeats of Doom co-op). Strongest first; the tail fills the cells under the title.
-ORDER = ["cs2-5v5-dust2", "dota2-vs-bots", "minecraft-zombie-arena", "robot-drone-gates", "doom-deathmatch", "dota2-last-hit",
-         "minecraft-build", "cs2-5v5-inferno", "robot-goalkeeper", "atari-ms-pacman", "dota2-stack-camps", "ddnet-hook-it",
-         "fighter-vs-cpu", "cs2-dm-nuke", "robot-humanoid-slalom", "minecraft-techtree", "atari-seaquest", "cs2-5v5-mirage",
-         "robot-dog-course", "doom-coop", "trading-terminal", "atari-qbert", "minecraft-coop-build", "robot-libero-goals",
-         "cs2-5v5-nuke", "atari-enduro", "atari-battle-zone", "kline-trader", "cs2-5v5", "atari-montezuma", "doom-arena",
-         "atari-private-eye", "cctv-shift", "cs2-dm-inferno", "atari-frostbite", "options-desk", "minecraft-lumberjack",
-         "atari-name-this-game", "cs2-dm-mirage", "iv-backprop", "atari-venture", "cs2-dm-dust2", "minecraft-craft-rush",
-         "atari-breakout", "cs2-dm", "perp-desk", "minecraft-coop-build-bot", "market-watch"]
+# Every tile a different task (owner, 12-07: dense small tiles; our own arcade games, apps and tests may fill it). The real
+# games and simulators come first and take the cells around the title; the hand-made games and apps follow, and the
+# cells under the title take the tail. Left off: tasks whose clip is mostly blank or plain text.
+REAL = ["cs2-5v5-dust2", "dota2-vs-bots", "minecraft-zombie-arena", "robot-drone-gates", "doom-deathmatch", "dota2-last-hit",
+        "minecraft-build", "cs2-5v5-inferno", "robot-goalkeeper", "atari-ms-pacman", "dota2-stack-camps", "ddnet-hook-it",
+        "fighter-vs-cpu", "cs2-dm-nuke", "robot-humanoid-slalom", "minecraft-techtree", "atari-seaquest", "cs2-5v5-mirage",
+        "robot-dog-course", "doom-coop", "trading-terminal", "atari-qbert", "minecraft-coop-build", "robot-libero-goals",
+        "cs2-5v5-nuke", "atari-enduro", "atari-battle-zone", "kline-trader", "cs2-5v5", "atari-montezuma", "doom-arena",
+        "atari-private-eye", "cctv-shift", "cs2-dm-inferno", "atari-frostbite", "options-desk", "minecraft-lumberjack",
+        "atari-name-this-game", "cs2-dm-mirage", "iv-backprop", "atari-venture", "cs2-dm-dust2", "minecraft-craft-rush",
+        "atari-breakout", "cs2-dm", "perp-desk", "minecraft-coop-build-bot", "market-watch", "robot-table-soccer",
+        "fighter-versus", "fighter-combo-trial"]
+SKIP = {"dino-run", "reaction-test", "trail-making-a", "trail-making-b", "hb-typing", "hb-aim", "onboarding-course",
+        "symbol-digit", "doom-defend", "doom-coop-bot", "atari-asteroids"}
 # clip starts picked by eye where the brightest stretch is a close-up or a damage flash (Doom arena: its first half has a
 # "CRASHED" banner)
 SEG_FIX = {"cs2-dm": 6.4, "cs2-5v5-nuke": 1.75, "cs2-dm-dust2": 6.0, "cs2-5v5-dust2": 0.5, "minecraft-lumberjack": 0.5, "doom-arena": 6.0}
-DESKS = {"trading-terminal", "kline-trader", "options-desk", "perp-desk", "market-watch"}
+DESKS = {"trading-terminal", "kline-trader", "options-desk", "perp-desk", "market-watch", "kline-spot", "margin-desk",
+         "exec-vwap", "futures-cup", "prop-challenge", "trade-surveillance", "tender-offers", "live-betting", "bracket-desk"}
 
 
 def family(t):
@@ -69,13 +72,14 @@ def segments(lum):
 
 def layout(media, dark):
     """Row-major list of COLS*ROWS distinct task ids: the strongest tasks outside the title area, no two tasks of one
-    family side by side (diagonally only when nothing else fits), and no two dark clips side by side."""
-    have = {m["task"] for m in media}
-    pick = [t for t in ORDER if t in have][:COLS * ROWS]
+    family side by side (diagonally only when nothing else fits), and dark clips kept apart where possible."""
+    have = [m["task"] for m in media]
+    pick = ([t for t in REAL if t in have] + sorted(t for t in have if t not in REAL and t not in SKIP))[:COLS * ROWS]
     assert len(pick) == COLS * ROWS, "only %d eligible tasks with clips for %d tiles" % (len(pick), COLS * ROWS)
     quiet = lambda r, c: QUIET[0] <= r <= QUIET[1] and QUIET[2] <= c <= QUIET[3]
-    cells = [(r, c) for r in range(ROWS) for c in range(COLS) if not quiet(r, c)] + \
-            [(r, c) for r in range(ROWS) for c in range(COLS) if quiet(r, c)]
+    cy, cx = (ROWS - 1) / 2, (COLS - 1) / 2   # strongest first, nearest the title
+    near = sorted(((r, c) for r in range(ROWS) for c in range(COLS)), key=lambda p: (p[0] - cy) ** 2 + ((p[1] - cx) * 0.6) ** 2)
+    cells = [p for p in near if not quiet(*p)] + [p for p in near if quiet(*p)]
     rnd = random.Random(20261207)
     for attempt in range(4000):
         grid, left, ok = {}, list(pick), True
@@ -84,11 +88,12 @@ def layout(media, dark):
             side = [grid[(rr, cc)] for rr, cc in ((r - 1, c), (r + 1, c), (r, c - 1), (r, c + 1)) if (rr, cc) in grid]
             head = left[:6] if attempt else left[:1]   # mostly in strength order, with a little shuffle on retries
             cand = [t for t in rnd.sample(head, len(head)) + left[6:]
-                    if all(family(u) != family(t) for u in side) and not (t in dark and any(u in dark for u in side))]
+                    if all(family(u) != family(t) for u in side)]
             # diagonal neighbours of one family only when nothing else fits; then keep a family's tiles out of each
             # other's row and two-cell surroundings, so similar scenes (Dota maps, trading charts, Doom) spread out
             far = [u for (rr, cc), u in grid.items() if rr == r or (abs(rr - r) <= 2 and abs(cc - c) <= 2)]
-            cand.sort(key=lambda t: (sum(family(u) == family(t) for u in near), sum(family(u) == family(t) for u in far)))
+            cand.sort(key=lambda t: (sum(family(u) == family(t) for u in near), t in dark and any(u in dark for u in side),
+                                     sum(family(u) == family(t) for u in far)))
             if not cand:
                 ok = False
                 break
@@ -96,31 +101,36 @@ def layout(media, dark):
             left.remove(cand[0])
         if ok:
             return spread([grid[(r, c)] for r in range(ROWS) for c in range(COLS)], dark, quiet, rnd)
-    raise SystemExit("no layout keeps the families apart; relax ORDER")
+    raise SystemExit("no layout keeps the families apart; relax the families")
 
 
 def spread(order, dark, quiet, rnd):
-    """Swap tiles while it lowers the cost: one family side by side (or two dark clips) 100, diagonally 10, in one row or
-    within two cells 1 each; swaps stay on the same side of the title area (strong scenes outside it)."""
+    """Swap tiles while it lowers the cost: one family side by side 100, two dark clips side by side 20, diagonally 10, in one row or
+    within two cells 1 each. Swaps keep each tile's side of the title area and its tier (real games stay near the title)."""
     pos = [(i // COLS, i % COLS) for i in range(len(order))]
+    pairs = []
+    for i in range(len(order)):
+        for j in range(i + 1, len(order)):
+            dr, dc = abs(pos[i][0] - pos[j][0]), abs(pos[i][1] - pos[j][1])
+            if dr == 0 or (dr <= 2 and dc <= 2):
+                pairs.append((i, j, dr, dc))
     def cost(o):
         k = 0
-        for i in range(len(o)):
-            for j in range(i + 1, len(o)):
-                (r1, c1), (r2, c2) = pos[i], pos[j]
-                dr, dc = abs(r1 - r2), abs(c1 - c2)
-                same = family(o[i]) == family(o[j])
-                if dr + dc == 1 and (same or (o[i] in dark and o[j] in dark)):
-                    k += 100
-                elif same and dr == 1 and dc == 1:
-                    k += 10
-                elif same and (dr == 0 or (dr <= 2 and dc <= 2)):
-                    k += 1
+        for i, j, dr, dc in pairs:
+            same = family(o[i]) == family(o[j])
+            if dr + dc == 1 and same:
+                k += 100
+            elif dr + dc == 1 and o[i] in dark and o[j] in dark:
+                k += 20
+            elif same and dr == 1 and dc == 1:
+                k += 10
+            elif same:
+                k += 1
         return k
     best = cost(order)
-    for _ in range(6000):
+    for _ in range(4000):
         i, j = rnd.randrange(len(order)), rnd.randrange(len(order))
-        if i == j or quiet(*pos[i]) != quiet(*pos[j]):
+        if i == j or quiet(*pos[i]) != quiet(*pos[j]) or (order[i] in REAL) != (order[j] in REAL):
             continue
         order[i], order[j] = order[j], order[i]
         k = cost(order)
@@ -179,7 +189,8 @@ def main():
              if os.path.exists(os.path.join(tasks_dir, m["task"] + ".mp4"))]
     by = {m["task"]: m for m in media}
     with ThreadPoolExecutor(a.jobs) as ex:
-        lum = dict(zip([t for t in by if t in ORDER], ex.map(luma, [t for t in by if t in ORDER])))
+        cand = [t for t in by if t not in SKIP]
+        lum = dict(zip(cand, ex.map(luma, cand)))
     global SEG
     SEG = {t: [SEG_FIX[t]] if t in SEG_FIX else segments(v) for t, v in lum.items()}
     lum = {t: sum(v) / len(v) for t, v in lum.items()}

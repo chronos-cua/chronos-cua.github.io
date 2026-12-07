@@ -40,13 +40,15 @@
       var rows = lbRows().slice().sort(function (a, b) { return a.rank - b.rank; });
       var mini = rows.map(function (r) {
         return '<a class="ml" href="' + esc(lbHref(r.key)) + '"><span class="mk">' + r.rank + '</span><span class="mn">' + esc(r.agent) + '</span><span class="mt">' + grid(T01) +
-          '<i class="ci" style="left:' + pct(r.lo) + ";width:" + pct(r.hi - r.lo) + '"></i><i class="dt" style="left:' + pct(r.score) + '"></i></span><span class="mv">' + r.score.toFixed(2) + "</span></a>";
+          '<i class="fl" style="width:' + pct(r.score) + '"></i><i class="ci" style="left:' + pct(r.lo) + ";width:" + pct(r.hi - r.lo) + '"></i></span><span class="mv">' + r.score.toFixed(2) + "</span></a>";
       }).join("");
-      var games = (tz.games || []).map(function (g) {
-        var tid = (U.teaser_tasks || {})[g.id], nm = esc(t((F.games || {})[g.id]) || g.label);
-        if (!tid) return '<figure class="tg"><img loading="lazy" src="' + B + "assets/" + esc(g.thumb) + '" alt=""><figcaption>' + nm + "</figcaption></figure>";
-        return '<figure class="tg"><button type="button" class="tzv" data-tz="' + esc(tid) + '" aria-label="' + nm + " · " + esc(t(U.t.tz_play)) + '"><img loading="lazy" src="' + B + "assets/" + esc(g.thumb) + '" alt="">' +
-          '<video muted loop playsinline preload="none" data-hover data-src="' + B + "assets/tasks/" + esc(tid) + '.mp4"></video><span class="tzp" aria-hidden="true"></span></button><figcaption>' + nm + "</figcaption></figure>";
+      // the task panel: a mosaic of real task clips from different suites (U.teaser_panel), labelled by suite
+      var SD = D.suites || {}, sus = SD.suites || [], TT = (D.tasks && D.tasks.tasks) || {};
+      var media = {}; (D.task_media || []).forEach(function (m) { media[m.task] = m; });
+      var games = (U.teaser_panel || []).filter(function (id) { return media[id]; }).map(function (tid) {
+        var su = sus.filter(function (s) { return s.suite === (TT[tid] || {}).suite; })[0], nm = esc(su ? t(su.name) : ctx.taskName(tid));
+        return '<figure class="tg"><button type="button" class="tzv' + (tid.indexOf("robot-") === 0 ? " rb" : "") + '" data-tz="' + esc(tid) + '" aria-label="' + esc(ctx.taskName(tid)) + " · " + esc(t(U.t.tz_play)) + '"><img loading="lazy" src="' + B + "assets/" + esc(media[tid].poster) + '" alt="">' +
+          '<video muted loop playsinline preload="none" data-hover data-src="' + B + "assets/" + esc(media[tid].mp4) + '"></video><span class="tzp" aria-hidden="true"></span></button><figcaption>' + nm + "</figcaption></figure>";
       }).join("");
       return '<div class="tz rv">' +
         '<div class="s2"><span class="ic">' + ICON.term + '</span><div><b>' + f("s2") + "</b><span>" + f("s2_name") + "</span><em>" + f("s2_sub") + "</em></div></div>" +
@@ -55,8 +57,8 @@
           "<ul><li>" + ICON.cursor + f("s1_direct") + "</li><li>" + ICON.code + f("s1_prog") + "</li><li>" + ICON.net + f("s1_model") + "</li></ul></div>" +
         '<p class="own">' + f("own", { cpus: tz.cpus, mem: tz.mem_gib }) + "</p>" +
         '<div class="tz-io" aria-hidden="true"><div class="io fwd"><span>' + f("inputs") + '</span><i></i></div><div class="io back"><span>' + f("frames") + "</span><i></i></div></div>" +
-        '<div class="tz-b"><div class="tgs">' + games + "</div></div>" +
-        '<div class="tz-c"><div class="mini">' + mini + '</div><div class="mini-ax"><span></span><span></span>' + axisTicks(T01) + '<span></span></div><p class="mcap">' + f("rel_over", { n: tz.tasks }) + "</p></div>" +
+        '<div class="tz-b"><p class="tzh">' + f("tz_tasks", { n: (SD.counts || {}).scored || "", s: sus.length }) + '</p><div class="tgs">' + games + "</div></div>" +
+        '<div class="tz-c"><p class="tzh">' + f("tz_lb") + '</p><div class="mini">' + mini + '<div class="mini-ax"><span></span><span></span>' + axisTicks(T01) + '<span></span></div></div><p class="mcap">' + f("rel_over", { n: tz.tasks }) + "</p></div>" +
       "</div>";
     }
 

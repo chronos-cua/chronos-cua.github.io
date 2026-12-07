@@ -45,7 +45,7 @@ TEMPLATE = """<!doctype html>
 <body data-page="{page}">
 <a class="skip" href="#main">Skip to content</a>
 <header id="nav">
-  <a class="brand" href="{p}"><span class="pulse" aria-hidden="true"></span>ChronOS</a>
+  <a class="brand" href="{p}"><span class="pulse" aria-hidden="true"></span><span>Chron<span class="os">OS</span></span></a>
   <nav class="links" id="navlinks" aria-label="Pages"></nav>
   <button id="btn-lang" class="lang" type="button" aria-label="Switch language / 切换语言">
     <span data-l="zh">中文</span><span class="sep" aria-hidden="true"></span><span data-l="en">EN</span>
