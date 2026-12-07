@@ -45,10 +45,13 @@
         return '<figure class="tg"><button type="button" class="tzv" data-tz="' + esc(tid) + '" aria-label="' + nm + " · " + esc(t(U.t.tz_play)) + '"><img loading="lazy" src="assets/' + esc(g.thumb) + '" alt="">' +
           '<video muted loop playsinline preload="none" data-src="assets/tasks/' + esc(tid) + '.mp4"></video><span class="tzp" aria-hidden="true"></span></button><figcaption>' + nm + "</figcaption></figure>";
       }).join("");
+      // one example task per tile, labelled with and linking to its suite (tasks are browsed by suite only)
+      var suites = (D.suites && D.suites.suites) || [];
       var strip = (tz.strip || []).map(function (s) {
-        var tid = (U.teaser_tasks || {})[s.id];
-        return '<a class="ts tzv" href="#/tasks/' + esc(s.id) + '"><span class="tsm"><img loading="lazy" src="assets/' + esc(s.thumb) + '" alt="">' +
-          (tid ? '<video muted loop playsinline preload="none" data-src="assets/tasks/' + esc(tid) + '.mp4"></video>' : "") + '</span><span>' + esc(t(F.strip[s.id])) + "</span></a>";
+        var tid = (U.teaser_tasks || {})[s.id], su = suites.filter(function (x) { return (x.tasks || []).indexOf(tid) >= 0; })[0];
+        if (!su) return "";
+        return '<a class="ts tzv" href="#/suite/' + esc(su.suite) + '"><span class="tsm"><img loading="lazy" src="assets/' + esc(s.thumb) + '" alt="">' +
+          '<video muted loop playsinline preload="none" data-src="assets/tasks/' + esc(tid) + '.mp4"></video></span><span>' + esc(t(su.name)) + "</span></a>";
       }).join("");
       return '<div class="tz rv">' +
         '<div class="tz-a">' +
