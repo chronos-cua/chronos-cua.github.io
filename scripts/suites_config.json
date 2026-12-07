@@ -1,5 +1,8 @@
 {
  "_note": "Display config for data/suites.json: cover order, cover task, large tiles and one-line descriptions. Names and membership come from the repo's docs/task_set.json.",
+ "drop": [
+  "robot-foosball"
+ ],
  "order": [
   {
    "suite": "fps",
@@ -52,7 +55,7 @@
   },
   {
    "suite": "fighting",
-   "cover": "fighter-versus",
+   "cover": "fighter-vs-cpu",
    "big": false,
    "desc": {
     "en": "A 2D fighting game where inputs are read frame by frame: combos, CPU fights and agent-versus-agent bouts.",
@@ -61,7 +64,7 @@
   },
   {
    "suite": "platformer",
-   "cover": "platformer",
+   "cover": "ddnet-hook-it",
    "big": false,
    "desc": {
     "en": "Running, jumping and grappling through levels, from a side-scrolling platformer and an endless runner to DDNet maps.",
@@ -79,7 +82,7 @@
   },
   {
    "suite": "arcade",
-   "cover": "snake",
+   "cover": "maze-chase",
    "big": false,
    "desc": {
     "en": "Fast arcade games and drills: paddles, bullets, snakes, mazes, rhythm lanes and targets.",
@@ -115,7 +118,7 @@
   },
   {
    "suite": "calls",
-   "cover": "stream-live",
+   "cover": "standup-meeting",
    "big": false,
    "desc": {
     "en": "Phone calls, a stand-up meeting, a group chat and a live stream, heard and answered by voice or text.",
@@ -124,7 +127,7 @@
   },
   {
    "suite": "shopping",
-   "cover": "ticket-onsale",
+   "cover": "auction-house",
    "big": false,
    "desc": {
     "en": "Online stores, ticket sales, auctions, refunds and returns, where stock, prices and replies change while the agent works.",
@@ -151,21 +154,26 @@
   },
   {
    "suite": "humanbench",
-   "cover": "hb-aim",
+   "cover": "hb-visual",
    "big": false,
    "desc": {
-    "en": "Standard reaction, memory, attention and typing tests, on a desktop or a phone, timed as they are for people.",
-    "zh": "在电脑或手机上进行的标准反应、记忆、注意力与打字测试，计时方式与人类受试者相同。"
+    "en": "Standard reaction, memory, attention and typing tests on a desktop or a phone, each run against its usual time limits.",
+    "zh": "在电脑或手机上进行的标准反应、记忆、注意力与打字测试，均按各自通常的时限进行。"
+   },
+   "name": {
+    "en": "Reaction & Memory Tests",
+    "zh": "反应与记忆测试"
    }
   },
   {
    "suite": "vision",
-   "cover": "captcha-gauntlet",
+   "cover": "captcha-delivery",
    "big": false,
    "desc": {
     "en": "Human-verification challenges and visual recognition: CAPTCHAs, sorting photos and reading parcel codes.",
     "zh": "人机验证与视觉识别：验证码、照片分拣与包裹编码识别。"
    }
   }
- ]
+ ],
+ "_drop": "Tasks left off the site although docs/task_set.json still lists them (owner, 12-07: robot-foosball)."
 }

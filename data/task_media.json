@@ -9,7 +9,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/aim-trainer.mp4",
-  "poster": "tasks/aim-trainer.jpg"
+  "poster": "tasks/aim-trainer.jpg",
+  "clean": 1
  },
  {
   "task": "breakout",
@@ -21,7 +22,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/breakout.mp4",
-  "poster": "tasks/breakout.jpg"
+  "poster": "tasks/breakout.jpg",
+  "clean": 1
  },
  {
   "task": "bullet-dodge",
@@ -33,7 +35,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/bullet-dodge.mp4",
-  "poster": "tasks/bullet-dodge.jpg"
+  "poster": "tasks/bullet-dodge.jpg",
+  "clean": 1
  },
  {
   "task": "dino-run",
@@ -45,7 +48,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/dino-run.mp4",
-  "poster": "tasks/dino-run.jpg"
+  "poster": "tasks/dino-run.jpg",
+  "clean": 1
  },
  {
   "task": "flappy-bird",
@@ -57,7 +61,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/flappy-bird.mp4",
-  "poster": "tasks/flappy-bird.jpg"
+  "poster": "tasks/flappy-bird.jpg",
+  "clean": 1
  },
  {
   "task": "hextris",
@@ -69,7 +74,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hextris.mp4",
-  "poster": "tasks/hextris.jpg"
+  "poster": "tasks/hextris.jpg",
+  "clean": 1
  },
  {
   "task": "maze-chase",
@@ -81,7 +87,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/maze-chase.mp4",
-  "poster": "tasks/maze-chase.jpg"
+  "poster": "tasks/maze-chase.jpg",
+  "clean": 1
  },
  {
   "task": "mine-sweep",
@@ -93,7 +100,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/mine-sweep.mp4",
-  "poster": "tasks/mine-sweep.jpg"
+  "poster": "tasks/mine-sweep.jpg",
+  "clean": 1
  },
  {
   "task": "platformer",
@@ -105,7 +113,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/platformer.mp4",
-  "poster": "tasks/platformer.jpg"
+  "poster": "tasks/platformer.jpg",
+  "clean": 1
  },
  {
   "task": "reaction-test",
@@ -117,7 +126,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/reaction-test.mp4",
-  "poster": "tasks/reaction-test.jpg"
+  "poster": "tasks/reaction-test.jpg",
+  "clean": 1
  },
  {
   "task": "rhythm-lanes",
@@ -129,7 +139,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/rhythm-lanes.mp4",
-  "poster": "tasks/rhythm-lanes.jpg"
+  "poster": "tasks/rhythm-lanes.jpg",
+  "clean": 1
  },
  {
   "task": "snake",
@@ -141,7 +152,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/snake.mp4",
-  "poster": "tasks/snake.jpg"
+  "poster": "tasks/snake.jpg",
+  "clean": 1
  },
  {
   "task": "tetris",
@@ -153,7 +165,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/tetris.mp4",
-  "poster": "tasks/tetris.jpg"
+  "poster": "tasks/tetris.jpg",
+  "clean": 1
  },
  {
   "task": "group-chat-planner",
@@ -165,7 +178,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/group-chat-planner.mp4",
-  "poster": "tasks/group-chat-planner.jpg"
+  "poster": "tasks/group-chat-planner.jpg",
+  "clean": 1
  },
  {
   "task": "atari-asteroids",
@@ -177,7 +191,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-asteroids.mp4",
-  "poster": "tasks/atari-asteroids.jpg"
+  "poster": "tasks/atari-asteroids.jpg",
+  "clean": 1
  },
  {
   "task": "atari-battle-zone",
@@ -189,7 +204,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-battle-zone.mp4",
-  "poster": "tasks/atari-battle-zone.jpg"
+  "poster": "tasks/atari-battle-zone.jpg",
+  "clean": 1
  },
  {
   "task": "atari-breakout",
@@ -201,7 +217,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-breakout.mp4",
-  "poster": "tasks/atari-breakout.jpg"
+  "poster": "tasks/atari-breakout.jpg",
+  "clean": 1
  },
  {
   "task": "atari-enduro",
@@ -213,7 +230,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-enduro.mp4",
-  "poster": "tasks/atari-enduro.jpg"
+  "poster": "tasks/atari-enduro.jpg",
+  "clean": 1
  },
  {
   "task": "atari-frostbite",
@@ -225,7 +243,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-frostbite.mp4",
-  "poster": "tasks/atari-frostbite.jpg"
+  "poster": "tasks/atari-frostbite.jpg",
+  "clean": 1
  },
  {
   "task": "atari-montezuma",
@@ -237,7 +256,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-montezuma.mp4",
-  "poster": "tasks/atari-montezuma.jpg"
+  "poster": "tasks/atari-montezuma.jpg",
+  "clean": 1
  },
  {
   "task": "atari-ms-pacman",
@@ -249,7 +269,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-ms-pacman.mp4",
-  "poster": "tasks/atari-ms-pacman.jpg"
+  "poster": "tasks/atari-ms-pacman.jpg",
+  "clean": 1
  },
  {
   "task": "atari-name-this-game",
@@ -261,7 +282,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-name-this-game.mp4",
-  "poster": "tasks/atari-name-this-game.jpg"
+  "poster": "tasks/atari-name-this-game.jpg",
+  "clean": 1
  },
  {
   "task": "atari-private-eye",
@@ -273,7 +295,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-private-eye.mp4",
-  "poster": "tasks/atari-private-eye.jpg"
+  "poster": "tasks/atari-private-eye.jpg",
+  "clean": 1
  },
  {
   "task": "atari-qbert",
@@ -285,7 +308,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-qbert.mp4",
-  "poster": "tasks/atari-qbert.jpg"
+  "poster": "tasks/atari-qbert.jpg",
+  "clean": 1
  },
  {
   "task": "atari-seaquest",
@@ -297,7 +321,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-seaquest.mp4",
-  "poster": "tasks/atari-seaquest.jpg"
+  "poster": "tasks/atari-seaquest.jpg",
+  "clean": 1
  },
  {
   "task": "atari-venture",
@@ -309,7 +334,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/atari-venture.mp4",
-  "poster": "tasks/atari-venture.jpg"
+  "poster": "tasks/atari-venture.jpg",
+  "clean": 1
  },
  {
   "task": "captcha-delivery",
@@ -321,7 +347,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/captcha-delivery.mp4",
-  "poster": "tasks/captcha-delivery.jpg"
+  "poster": "tasks/captcha-delivery.jpg",
+  "clean": 1
  },
  {
   "task": "captcha-gauntlet",
@@ -333,7 +360,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/captcha-gauntlet.mp4",
-  "poster": "tasks/captcha-gauntlet.jpg"
+  "poster": "tasks/captcha-gauntlet.jpg",
+  "clean": 1
  },
  {
   "task": "puzzle-storm",
@@ -345,7 +373,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/puzzle-storm.mp4",
-  "poster": "tasks/puzzle-storm.jpg"
+  "poster": "tasks/puzzle-storm.jpg",
+  "clean": 1
  },
  {
   "task": "kitchen-coop",
@@ -357,7 +386,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/kitchen-coop.mp4",
-  "poster": "tasks/kitchen-coop.jpg"
+  "poster": "tasks/kitchen-coop.jpg",
+  "clean": 1
  },
  {
   "task": "kitchen-coop-bot",
@@ -369,7 +399,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/kitchen-coop-bot.mp4",
-  "poster": "tasks/kitchen-coop-bot.jpg"
+  "poster": "tasks/kitchen-coop-bot.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-5v5",
@@ -382,7 +413,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-5v5.mp4",
-  "poster": "tasks/cs2-5v5.jpg"
+  "poster": "tasks/cs2-5v5.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-5v5-dust2",
@@ -395,7 +427,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-5v5-dust2.mp4",
-  "poster": "tasks/cs2-5v5-dust2.jpg"
+  "poster": "tasks/cs2-5v5-dust2.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-5v5-inferno",
@@ -408,7 +441,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-5v5-inferno.mp4",
-  "poster": "tasks/cs2-5v5-inferno.jpg"
+  "poster": "tasks/cs2-5v5-inferno.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-5v5-mirage",
@@ -421,7 +455,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-5v5-mirage.mp4",
-  "poster": "tasks/cs2-5v5-mirage.jpg"
+  "poster": "tasks/cs2-5v5-mirage.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-5v5-nuke",
@@ -434,7 +469,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-5v5-nuke.mp4",
-  "poster": "tasks/cs2-5v5-nuke.jpg"
+  "poster": "tasks/cs2-5v5-nuke.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-dm",
@@ -447,7 +483,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-dm.mp4",
-  "poster": "tasks/cs2-dm.jpg"
+  "poster": "tasks/cs2-dm.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-dm-dust2",
@@ -460,7 +497,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-dm-dust2.mp4",
-  "poster": "tasks/cs2-dm-dust2.jpg"
+  "poster": "tasks/cs2-dm-dust2.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-dm-inferno",
@@ -473,7 +511,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-dm-inferno.mp4",
-  "poster": "tasks/cs2-dm-inferno.jpg"
+  "poster": "tasks/cs2-dm-inferno.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-dm-mirage",
@@ -486,7 +525,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-dm-mirage.mp4",
-  "poster": "tasks/cs2-dm-mirage.jpg"
+  "poster": "tasks/cs2-dm-mirage.jpg",
+  "clean": 1
  },
  {
   "task": "cs2-dm-nuke",
@@ -499,7 +539,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cs2-dm-nuke.mp4",
-  "poster": "tasks/cs2-dm-nuke.jpg"
+  "poster": "tasks/cs2-dm-nuke.jpg",
+  "clean": 1
  },
  {
   "task": "ddnet-hook-it",
@@ -511,7 +552,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/ddnet-hook-it.mp4",
-  "poster": "tasks/ddnet-hook-it.jpg"
+  "poster": "tasks/ddnet-hook-it.jpg",
+  "clean": 1
  },
  {
   "task": "appointment-call",
@@ -523,7 +565,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/appointment-call.mp4",
-  "poster": "tasks/appointment-call.jpg"
+  "poster": "tasks/appointment-call.jpg",
+  "clean": 1
  },
  {
   "task": "dispute-call",
@@ -535,7 +578,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/dispute-call.mp4",
-  "poster": "tasks/dispute-call.jpg"
+  "poster": "tasks/dispute-call.jpg",
+  "clean": 1
  },
  {
   "task": "flash-deals",
@@ -547,7 +591,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/flash-deals.mp4",
-  "poster": "tasks/flash-deals.jpg"
+  "poster": "tasks/flash-deals.jpg",
+  "clean": 1
  },
  {
   "task": "live-betting",
@@ -559,7 +604,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/live-betting.mp4",
-  "poster": "tasks/live-betting.jpg"
+  "poster": "tasks/live-betting.jpg",
+  "clean": 1
  },
  {
   "task": "mobile-flash-deals",
@@ -568,10 +614,11 @@
   "round": 1,
   "start": 88.67,
   "seconds": 12,
-  "w": 576,
-  "h": 1280,
+  "w": 572,
+  "h": 1200,
   "mp4": "tasks/mobile-flash-deals.mp4",
-  "poster": "tasks/mobile-flash-deals.jpg"
+  "poster": "tasks/mobile-flash-deals.jpg",
+  "clean": 1
  },
  {
   "task": "price-negotiation",
@@ -583,7 +630,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/price-negotiation.mp4",
-  "poster": "tasks/price-negotiation.jpg"
+  "poster": "tasks/price-negotiation.jpg",
+  "clean": 1
  },
  {
   "task": "ems-dispatch",
@@ -595,7 +643,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/ems-dispatch.mp4",
-  "poster": "tasks/ems-dispatch.jpg"
+  "poster": "tasks/ems-dispatch.jpg",
+  "clean": 1
  },
  {
   "task": "doom-arena",
@@ -607,7 +656,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/doom-arena.mp4",
-  "poster": "tasks/doom-arena.jpg"
+  "poster": "tasks/doom-arena.jpg",
+  "clean": 1
  },
  {
   "task": "doom-coop",
@@ -619,7 +669,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/doom-coop.mp4",
-  "poster": "tasks/doom-coop.jpg"
+  "poster": "tasks/doom-coop.jpg",
+  "clean": 1
  },
  {
   "task": "doom-coop-bot",
@@ -631,7 +682,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/doom-coop-bot.mp4",
-  "poster": "tasks/doom-coop-bot.jpg"
+  "poster": "tasks/doom-coop-bot.jpg",
+  "clean": 1
  },
  {
   "task": "doom-deathmatch",
@@ -643,7 +695,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/doom-deathmatch.mp4",
-  "poster": "tasks/doom-deathmatch.jpg"
+  "poster": "tasks/doom-deathmatch.jpg",
+  "clean": 1
  },
  {
   "task": "doom-defend",
@@ -655,7 +708,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/doom-defend.mp4",
-  "poster": "tasks/doom-defend.jpg"
+  "poster": "tasks/doom-defend.jpg",
+  "clean": 1
  },
  {
   "task": "dota2-last-hit",
@@ -668,7 +722,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/dota2-last-hit.mp4",
-  "poster": "tasks/dota2-last-hit.jpg"
+  "poster": "tasks/dota2-last-hit.jpg",
+  "clean": 1
  },
  {
   "task": "dota2-stack-camps",
@@ -681,7 +736,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/dota2-stack-camps.mp4",
-  "poster": "tasks/dota2-stack-camps.jpg"
+  "poster": "tasks/dota2-stack-camps.jpg",
+  "clean": 1
  },
  {
   "task": "dota2-vs-bots",
@@ -694,7 +750,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/dota2-vs-bots.mp4",
-  "poster": "tasks/dota2-vs-bots.jpg"
+  "poster": "tasks/dota2-vs-bots.jpg",
+  "clean": 1
  },
  {
   "task": "fighter-combo-trial",
@@ -706,7 +763,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/fighter-combo-trial.mp4",
-  "poster": "tasks/fighter-combo-trial.jpg"
+  "poster": "tasks/fighter-combo-trial.jpg",
+  "clean": 1
  },
  {
   "task": "fighter-versus",
@@ -718,7 +776,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/fighter-versus.mp4",
-  "poster": "tasks/fighter-versus.jpg"
+  "poster": "tasks/fighter-versus.jpg",
+  "clean": 1
  },
  {
   "task": "fighter-vs-cpu",
@@ -730,7 +789,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/fighter-vs-cpu.mp4",
-  "poster": "tasks/fighter-vs-cpu.jpg"
+  "poster": "tasks/fighter-vs-cpu.jpg",
+  "clean": 1
  },
  {
   "task": "iv-backprop",
@@ -742,7 +802,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/iv-backprop.mp4",
-  "poster": "tasks/iv-backprop.jpg"
+  "poster": "tasks/iv-backprop.jpg",
+  "clean": 1
  },
  {
   "task": "iv-flow",
@@ -754,7 +815,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/iv-flow.mp4",
-  "poster": "tasks/iv-flow.jpg"
+  "poster": "tasks/iv-flow.jpg",
+  "clean": 1
  },
  {
   "task": "iv-mldebug",
@@ -766,7 +828,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/iv-mldebug.mp4",
-  "poster": "tasks/iv-mldebug.jpg"
+  "poster": "tasks/iv-mldebug.jpg",
+  "clean": 1
  },
  {
   "task": "iv-store",
@@ -778,7 +841,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/iv-store.mp4",
-  "poster": "tasks/iv-store.jpg"
+  "poster": "tasks/iv-store.jpg",
+  "clean": 1
  },
  {
   "task": "control-room",
@@ -790,7 +854,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/control-room.mp4",
-  "poster": "tasks/control-room.jpg"
+  "poster": "tasks/control-room.jpg",
+  "clean": 1
  },
  {
   "task": "novel-game-tutorial",
@@ -802,7 +867,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/novel-game-tutorial.mp4",
-  "poster": "tasks/novel-game-tutorial.jpg"
+  "poster": "tasks/novel-game-tutorial.jpg",
+  "clean": 1
  },
  {
   "task": "onboarding-course",
@@ -814,7 +880,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/onboarding-course.mp4",
-  "poster": "tasks/onboarding-course.jpg"
+  "poster": "tasks/onboarding-course.jpg",
+  "clean": 1
  },
  {
   "task": "bracket-desk",
@@ -826,7 +893,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/bracket-desk.mp4",
-  "poster": "tasks/bracket-desk.jpg"
+  "poster": "tasks/bracket-desk.jpg",
+  "clean": 1
  },
  {
   "task": "exec-vwap",
@@ -838,7 +906,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/exec-vwap.mp4",
-  "poster": "tasks/exec-vwap.jpg"
+  "poster": "tasks/exec-vwap.jpg",
+  "clean": 1
  },
  {
   "task": "futures-cup",
@@ -850,7 +919,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/futures-cup.mp4",
-  "poster": "tasks/futures-cup.jpg"
+  "poster": "tasks/futures-cup.jpg",
+  "clean": 1
  },
  {
   "task": "kline-spot",
@@ -862,7 +932,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/kline-spot.mp4",
-  "poster": "tasks/kline-spot.jpg"
+  "poster": "tasks/kline-spot.jpg",
+  "clean": 1
  },
  {
   "task": "kline-trader",
@@ -874,7 +945,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/kline-trader.mp4",
-  "poster": "tasks/kline-trader.jpg"
+  "poster": "tasks/kline-trader.jpg",
+  "clean": 1
  },
  {
   "task": "margin-desk",
@@ -886,7 +958,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/margin-desk.mp4",
-  "poster": "tasks/margin-desk.jpg"
+  "poster": "tasks/margin-desk.jpg",
+  "clean": 1
  },
  {
   "task": "market-watch",
@@ -898,7 +971,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/market-watch.mp4",
-  "poster": "tasks/market-watch.jpg"
+  "poster": "tasks/market-watch.jpg",
+  "clean": 1
  },
  {
   "task": "options-desk",
@@ -910,7 +984,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/options-desk.mp4",
-  "poster": "tasks/options-desk.jpg"
+  "poster": "tasks/options-desk.jpg",
+  "clean": 1
  },
  {
   "task": "perp-desk",
@@ -922,7 +997,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/perp-desk.mp4",
-  "poster": "tasks/perp-desk.jpg"
+  "poster": "tasks/perp-desk.jpg",
+  "clean": 1
  },
  {
   "task": "prop-challenge",
@@ -934,7 +1010,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/prop-challenge.mp4",
-  "poster": "tasks/prop-challenge.jpg"
+  "poster": "tasks/prop-challenge.jpg",
+  "clean": 1
  },
  {
   "task": "tender-offers",
@@ -946,7 +1023,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/tender-offers.mp4",
-  "poster": "tasks/tender-offers.jpg"
+  "poster": "tasks/tender-offers.jpg",
+  "clean": 1
  },
  {
   "task": "trade-surveillance",
@@ -958,7 +1036,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/trade-surveillance.mp4",
-  "poster": "tasks/trade-surveillance.jpg"
+  "poster": "tasks/trade-surveillance.jpg",
+  "clean": 1
  },
  {
   "task": "trading-terminal",
@@ -970,7 +1049,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/trading-terminal.mp4",
-  "poster": "tasks/trading-terminal.jpg"
+  "poster": "tasks/trading-terminal.jpg",
+  "clean": 1
  },
  {
   "task": "minecraft-build",
@@ -982,7 +1062,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/minecraft-build.mp4",
-  "poster": "tasks/minecraft-build.jpg"
+  "poster": "tasks/minecraft-build.jpg",
+  "clean": 1
  },
  {
   "task": "minecraft-coop-build",
@@ -994,7 +1075,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/minecraft-coop-build.mp4",
-  "poster": "tasks/minecraft-coop-build.jpg"
+  "poster": "tasks/minecraft-coop-build.jpg",
+  "clean": 1
  },
  {
   "task": "minecraft-coop-build-bot",
@@ -1006,7 +1088,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/minecraft-coop-build-bot.mp4",
-  "poster": "tasks/minecraft-coop-build-bot.jpg"
+  "poster": "tasks/minecraft-coop-build-bot.jpg",
+  "clean": 1
  },
  {
   "task": "minecraft-craft-rush",
@@ -1018,7 +1101,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/minecraft-craft-rush.mp4",
-  "poster": "tasks/minecraft-craft-rush.jpg"
+  "poster": "tasks/minecraft-craft-rush.jpg",
+  "clean": 1
  },
  {
   "task": "minecraft-lumberjack",
@@ -1030,7 +1114,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/minecraft-lumberjack.mp4",
-  "poster": "tasks/minecraft-lumberjack.jpg"
+  "poster": "tasks/minecraft-lumberjack.jpg",
+  "clean": 1
  },
  {
   "task": "minecraft-techtree",
@@ -1042,7 +1127,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/minecraft-techtree.mp4",
-  "poster": "tasks/minecraft-techtree.jpg"
+  "poster": "tasks/minecraft-techtree.jpg",
+  "clean": 1
  },
  {
   "task": "minecraft-zombie-arena",
@@ -1054,7 +1140,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/minecraft-zombie-arena.mp4",
-  "poster": "tasks/minecraft-zombie-arena.jpg"
+  "poster": "tasks/minecraft-zombie-arena.jpg",
+  "clean": 1
  },
  {
   "task": "cctv-shift",
@@ -1066,7 +1153,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/cctv-shift.mp4",
-  "poster": "tasks/cctv-shift.jpg"
+  "poster": "tasks/cctv-shift.jpg",
+  "clean": 1
  },
  {
   "task": "oncall-incident",
@@ -1078,7 +1166,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/oncall-incident.mp4",
-  "poster": "tasks/oncall-incident.jpg"
+  "poster": "tasks/oncall-incident.jpg",
+  "clean": 1
  },
  {
   "task": "courier-app",
@@ -1087,10 +1176,11 @@
   "round": 2,
   "start": 203.87,
   "seconds": 12,
-  "w": 576,
-  "h": 1280,
+  "w": 572,
+  "h": 1200,
   "mp4": "tasks/courier-app.mp4",
-  "poster": "tasks/courier-app.jpg"
+  "poster": "tasks/courier-app.jpg",
+  "clean": 1
  },
  {
   "task": "mobile-2fa-signup",
@@ -1099,10 +1189,11 @@
   "round": 1,
   "start": 42.3,
   "seconds": 12,
-  "w": 576,
-  "h": 1280,
+  "w": 572,
+  "h": 1200,
   "mp4": "tasks/mobile-2fa-signup.mp4",
-  "poster": "tasks/mobile-2fa-signup.jpg"
+  "poster": "tasks/mobile-2fa-signup.jpg",
+  "clean": 1
  },
  {
   "task": "phone-taps",
@@ -1111,10 +1202,11 @@
   "round": 3,
   "start": 90.37,
   "seconds": 12,
-  "w": 576,
-  "h": 1280,
+  "w": 572,
+  "h": 1200,
   "mp4": "tasks/phone-taps.mp4",
-  "poster": "tasks/phone-taps.jpg"
+  "poster": "tasks/phone-taps.jpg",
+  "clean": 1
  },
  {
   "task": "phone-typing",
@@ -1123,10 +1215,11 @@
   "round": 3,
   "start": 42.6,
   "seconds": 12,
-  "w": 576,
-  "h": 1280,
+  "w": 572,
+  "h": 1200,
   "mp4": "tasks/phone-typing.mp4",
-  "poster": "tasks/phone-typing.jpg"
+  "poster": "tasks/phone-typing.jpg",
+  "clean": 1
  },
  {
   "task": "hb-aim",
@@ -1138,7 +1231,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-aim.mp4",
-  "poster": "tasks/hb-aim.jpg"
+  "poster": "tasks/hb-aim.jpg",
+  "clean": 1
  },
  {
   "task": "hb-chimp",
@@ -1150,7 +1244,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-chimp.mp4",
-  "poster": "tasks/hb-chimp.jpg"
+  "poster": "tasks/hb-chimp.jpg",
+  "clean": 1
  },
  {
   "task": "hb-number",
@@ -1162,7 +1257,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-number.mp4",
-  "poster": "tasks/hb-number.jpg"
+  "poster": "tasks/hb-number.jpg",
+  "clean": 1
  },
  {
   "task": "hb-reaction",
@@ -1174,7 +1270,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-reaction.mp4",
-  "poster": "tasks/hb-reaction.jpg"
+  "poster": "tasks/hb-reaction.jpg",
+  "clean": 1
  },
  {
   "task": "hb-sequence",
@@ -1186,7 +1283,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-sequence.mp4",
-  "poster": "tasks/hb-sequence.jpg"
+  "poster": "tasks/hb-sequence.jpg",
+  "clean": 1
  },
  {
   "task": "hb-typing",
@@ -1198,7 +1296,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-typing.mp4",
-  "poster": "tasks/hb-typing.jpg"
+  "poster": "tasks/hb-typing.jpg",
+  "clean": 1
  },
  {
   "task": "hb-verbal",
@@ -1210,7 +1309,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-verbal.mp4",
-  "poster": "tasks/hb-verbal.jpg"
+  "poster": "tasks/hb-verbal.jpg",
+  "clean": 1
  },
  {
   "task": "hb-visual",
@@ -1222,7 +1322,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/hb-visual.mp4",
-  "poster": "tasks/hb-visual.jpg"
+  "poster": "tasks/hb-visual.jpg",
+  "clean": 1
  },
  {
   "task": "symbol-digit",
@@ -1234,7 +1335,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/symbol-digit.mp4",
-  "poster": "tasks/symbol-digit.jpg"
+  "poster": "tasks/symbol-digit.jpg",
+  "clean": 1
  },
  {
   "task": "trail-making-a",
@@ -1246,7 +1348,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/trail-making-a.mp4",
-  "poster": "tasks/trail-making-a.jpg"
+  "poster": "tasks/trail-making-a.jpg",
+  "clean": 1
  },
  {
   "task": "trail-making-b",
@@ -1258,7 +1361,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/trail-making-b.mp4",
-  "poster": "tasks/trail-making-b.jpg"
+  "poster": "tasks/trail-making-b.jpg",
+  "clean": 1
  },
  {
   "task": "robot-dog-course",
@@ -1270,7 +1374,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/robot-dog-course.mp4",
-  "poster": "tasks/robot-dog-course.jpg"
+  "poster": "tasks/robot-dog-course.jpg",
+  "clean": 1
  },
  {
   "task": "robot-drone-gates",
@@ -1282,19 +1387,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/robot-drone-gates.mp4",
-  "poster": "tasks/robot-drone-gates.jpg"
- },
- {
-  "task": "robot-foosball",
-  "suite": "robot",
-  "run": "robot-foosball--XLHtpV4",
-  "round": 3,
-  "start": 77.33,
-  "seconds": 12,
-  "w": 1280,
-  "h": 720,
-  "mp4": "tasks/robot-foosball.mp4",
-  "poster": "tasks/robot-foosball.jpg"
+  "poster": "tasks/robot-drone-gates.jpg",
+  "clean": 1
  },
  {
   "task": "robot-goalkeeper",
@@ -1306,7 +1400,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/robot-goalkeeper.mp4",
-  "poster": "tasks/robot-goalkeeper.jpg"
+  "poster": "tasks/robot-goalkeeper.jpg",
+  "clean": 1
  },
  {
   "task": "robot-humanoid-slalom",
@@ -1318,7 +1413,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/robot-humanoid-slalom.mp4",
-  "poster": "tasks/robot-humanoid-slalom.jpg"
+  "poster": "tasks/robot-humanoid-slalom.jpg",
+  "clean": 1
  },
  {
   "task": "robot-libero-goals",
@@ -1330,7 +1426,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/robot-libero-goals.mp4",
-  "poster": "tasks/robot-libero-goals.jpg"
+  "poster": "tasks/robot-libero-goals.jpg",
+  "clean": 1
  },
  {
   "task": "robot-table-soccer",
@@ -1342,7 +1439,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/robot-table-soccer.mp4",
-  "poster": "tasks/robot-table-soccer.jpg"
+  "poster": "tasks/robot-table-soccer.jpg",
+  "clean": 1
  },
  {
   "task": "auction-house",
@@ -1354,7 +1452,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/auction-house.mp4",
-  "poster": "tasks/auction-house.jpg"
+  "poster": "tasks/auction-house.jpg",
+  "clean": 1
  },
  {
   "task": "mobile-shop",
@@ -1363,10 +1462,11 @@
   "round": 2,
   "start": 122.75,
   "seconds": 12,
-  "w": 576,
-  "h": 1280,
+  "w": 572,
+  "h": 1200,
   "mp4": "tasks/mobile-shop.mp4",
-  "poster": "tasks/mobile-shop.jpg"
+  "poster": "tasks/mobile-shop.jpg",
+  "clean": 1
  },
  {
   "task": "shop-and-return",
@@ -1378,7 +1478,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/shop-and-return.mp4",
-  "poster": "tasks/shop-and-return.jpg"
+  "poster": "tasks/shop-and-return.jpg",
+  "clean": 1
  },
  {
   "task": "ticket-onsale",
@@ -1390,7 +1491,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/ticket-onsale.mp4",
-  "poster": "tasks/ticket-onsale.jpg"
+  "poster": "tasks/ticket-onsale.jpg",
+  "clean": 1
  },
  {
   "task": "air-traffic",
@@ -1402,7 +1504,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/air-traffic.mp4",
-  "poster": "tasks/air-traffic.jpg"
+  "poster": "tasks/air-traffic.jpg",
+  "clean": 1
  },
  {
   "task": "stream-live",
@@ -1414,7 +1517,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/stream-live.mp4",
-  "poster": "tasks/stream-live.jpg"
+  "poster": "tasks/stream-live.jpg",
+  "clean": 1
  },
  {
   "task": "mock-interview",
@@ -1426,7 +1530,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/mock-interview.mp4",
-  "poster": "tasks/mock-interview.jpg"
+  "poster": "tasks/mock-interview.jpg",
+  "clean": 1
  },
  {
   "task": "mock-interview-tech",
@@ -1438,7 +1543,8 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/mock-interview-tech.mp4",
-  "poster": "tasks/mock-interview-tech.jpg"
+  "poster": "tasks/mock-interview-tech.jpg",
+  "clean": 1
  },
  {
   "task": "standup-meeting",
@@ -1450,6 +1556,7 @@
   "w": 1280,
   "h": 720,
   "mp4": "tasks/standup-meeting.mp4",
-  "poster": "tasks/standup-meeting.jpg"
+  "poster": "tasks/standup-meeting.jpg",
+  "clean": 1
  }
 ]

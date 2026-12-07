@@ -180,7 +180,7 @@ window.LDB_UI = {
     tp_tasks_n: { en: "{n} tasks", zh: "{n} 个任务" },
     tp_task_1: { en: "1 task", zh: "1 个任务" },
     td_back: { en: "All suites", zh: "全部套件" },
-    vw_upcoming: { en: "new task", zh: "新任务" },
+    vw_upcoming: { en: "new task", zh: "新任务" }, su_upnext: { en: "Also in this suite, not yet recorded:", zh: "本套件另含（尚无录像）：" },
     tl_check: { en: "interface check, not scored", zh: "接口检查，不计分" },
     tl_notcounted: { en: "not counted", zh: "不计入总分" },
     td_tally: { en: "Scoring", zh: "计分" },
@@ -222,7 +222,7 @@ window.LDB_UI = {
     "game-3d": { en: "3D game", zh: "3D 游戏" }, phone: { en: "phone", zh: "手机" },
     mouse: { en: "mouse", zh: "鼠标" }, keys: { en: "keyboard", zh: "键盘" }, "mouse-rel": { en: "relative mouse", zh: "相对鼠标" },
     voice: { en: "voice", zh: "语音" }, touch: { en: "touch", zh: "触屏" },
-    hard: { en: "hard real time", zh: "硬实时" }, soft: { en: "soft real time", zh: "软实时" }, "self-paced": { en: "clock-bound, self-paced", zh: "限时、自定节奏" },
+    hard: { en: "hard real time", zh: "硬实时" }, soft: { en: "soft real time", zh: "软实时" }, "self-paced": { en: "self-paced", zh: "自定节奏" },
     "sub-second": { en: "under a second", zh: "一秒以内" }, seconds: { en: "seconds", zh: "数秒" }, slow: { en: "tens of seconds", zh: "数十秒" }, minute: { en: "about a minute", zh: "约一分钟" },
     none: { en: "none", zh: "无" }, bot: { en: "scripted bots", zh: "脚本机器人" }, agent: { en: "another agent", zh: "另一智能体" }
   };
@@ -232,7 +232,7 @@ window.LDB_UI = {
 (function (U) {
   var T = {
     nav_tasks2: { en: "Tasks", zh: "任务" }, nav_how: { en: "How it works", zh: "工作原理" },
-    hero_lb: { en: "See the leaderboard", zh: "查看排行榜" }, hero_tasks: { en: "Browse the tasks", zh: "浏览任务" },
+    hero_lb: { en: "See the leaderboard", zh: "查看排行榜" }, hero_tasks: { en: "Browse the tasks", zh: "浏览任务" }, hero_suites: { en: "Browse the suites", zh: "浏览套件" },
     n_tasks: { en: "tasks", zh: "个任务" }, n_tasks_sub: { en: "{s} of them scored", zh: "其中 {s} 个计分" },
     n_suites: { en: "suites", zh: "个套件" }, n_suites_sub: { en: "across {c} capability categories", zh: "覆盖 {c} 个能力类别" },
     n_agents: { en: "coding agents", zh: "个编程智能体" },
@@ -268,7 +268,9 @@ window.LDB_UI = {
     rn_best: { en: "Best round", zh: "最佳一轮" }, rn_mean: { en: "Mean round", zh: "平均每轮" },
     rn_same: { en: "Same agent, other trials:", zh: "同一智能体的其他试次：" },
     rn_scale: { en: "Bars are scaled to the best round any agent scored on this task ({v}).", zh: "条形按任一智能体在本任务上的最佳一轮（{v}）缩放。" },
-    rn_rounds: { en: "Rounds", zh: "各轮" }, rn_rounds_sub: { en: "Each round's raw score, in the task's own units.", zh: "每轮的原始得分，以任务自身单位计。" }
+    rn_rounds: { en: "Rounds", zh: "各轮" },
+    tk_var1: { en: "+1 variant", zh: "另有 1 个变体" }, tk_varn: { en: "+{n} variants", zh: "另有 {n} 个变体" },
+    td_variants: { en: "Variants, not counted:", zh: "变体（不计入总分）：" }, td_variant_of: { en: "A not-counted variant of", zh: "不计分变体，主任务：" }, rn_rounds_sub: { en: "Each round's raw score, in the task's own units.", zh: "每轮的原始得分，以任务自身单位计。" }
   };
   for (var k in T) U.t[k] = T[k];
 })(window.LDB_UI);

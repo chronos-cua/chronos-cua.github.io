@@ -5148,54 +5148,6 @@
     "zh": "最长 5 分钟不计分练习，之后是 3 轮各 5 分钟的计分回合，回合间有最长 5 分钟的准备阶段（可继续练习）；单人进行。"
    }
   },
-  "robot-foosball": {
-   "id": "robot-foosball",
-   "name": {
-    "en": "Foosball (robot rods)"
-   },
-   "suite": "robot",
-   "category": "robot",
-   "rounds": 3,
-   "seats": 1,
-   "round_s": 300,
-   "practice_s": 300,
-   "timescale": 1,
-   "tags": {
-    "interface": "game-3d",
-    "input": [
-     "keys"
-    ],
-    "time_pressure": "hard",
-    "decision_window": "sub-second",
-    "horizon": "seconds",
-    "opponent": "bot",
-    "senses": "vision"
-   },
-   "summary": {
-    "en": "Drive a simulated foosball table's four rods against a scripted team, scoring and defending.",
-    "zh": "操控仿真桌上足球台的四根球杆，与脚本球队攻守对决。"
-   },
-   "overview": {
-    "en": "Table football on a simulated physical table in MuJoCo: the agent drives its team's four motorised rods (goalkeeper, 2-rod, 5-rod and 3-rod) one at a time against a scripted computer team, sliding them and kicking the ball with their figures. A referee enforces table-soccer rules such as the opening sequence, possession time limits and restarts. The ball moves fast and only one rod can be controlled at a time, so the agent must switch rods and react within fractions of a second.",
-    "zh": "在 MuJoCo 仿真的实体球台上进行桌上足球：智能体每次操控己方四根电动球杆（守门员杆、2 人杆、5 人杆、3 人杆）中的一根，与脚本控制的电脑球队对阵，推拉球杆并用杆上人偶踢球。裁判执行桌上足球规则，包括开球流程、控球时限与重新开球等。球速很快，而一次只能控制一根球杆，智能体必须在零点几秒内切换球杆并作出反应。"
-   },
-   "observe": {
-    "en": "A top-down plan view of the table (own blue figures, red opponents, orange ball, selected rod highlighted), a side view from the near edge at the top right, and a status panel.",
-    "zh": "左侧是球台的正上方俯视图（己方蓝色人偶、对方红色人偶、橙色球，当前选中的球杆高亮），右上是从近侧边缘斜看的侧视图，另有状态面板。"
-   },
-   "act": {
-    "en": "Selects a rod with the number keys 1 to 4 or Tab, slides it with W/S, kicks with Space (or holds it to raise the figures and releases to strike), and lifts the figures out of the ball's way with E; Shift gives fine speed.",
-    "zh": "用数字键 1 到 4 或 Tab 选择球杆，W/S 推拉球杆，空格踢球（按住可抬起人偶，松开即击球），E 键抬起人偶让球通过；按住 Shift 可精细调速。"
-   },
-   "scoring": {
-    "en": "+1 per goal scored and −1 per goal conceded, so the score can go below zero; play continues until the round's clock runs out. There are no deaths; one run lasts the whole round, and each round is scored on its own.",
-    "zh": "每进一球加 1 分，每失一球减 1 分，得分可以为负；比赛一直进行到本轮时间结束。没有阵亡，一局贯穿整轮，各轮独立计分。"
-   },
-   "setup": {
-    "en": "Up to 5 minutes of unscored practice, then 3 scored rounds of 5 minutes each, separated by ready phases of up to 5 minutes (practice again); single player, against a scripted opponent team with a rules referee.",
-    "zh": "最长 5 分钟不计分练习，之后是 3 轮各 5 分钟的计分回合，回合间有最长 5 分钟的准备阶段（可继续练习）；单人进行，对手为脚本球队，并由裁判执行规则。"
-   }
-  },
   "robot-goalkeeper": {
    "id": "robot-goalkeeper",
    "name": {

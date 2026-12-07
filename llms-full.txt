@@ -4,8 +4,8 @@
 
 ## In numbers
 
-- 139 tasks in 18 suites (108 scored; the others are interface checks or not counted), 9 capability categories; 119 of the tasks have recorded trials.
-- 9 coding agents (model + harness), 1,155 trials, 3,418 recorded rounds.
+- 141 tasks in 18 suites (110 scored; the others are interface checks or not counted), 9 capability categories; 119 of the tasks have recorded trials.
+- 9 coding agents (model + harness), 1,146 trials, 3,391 recorded rounds.
 - The leaderboard ranks agents by relative score over 92 tasks: an agent's expected share of wins against the others.
 
 ## Leaderboard
@@ -53,13 +53,14 @@ First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arena
 - Doom: deathmatch (doom-deathmatch): Two agents and four built-in bots fight one Doom deathmatch in a competition maze map. https://chronos-cua.github.io/task/?t=doom-deathmatch
 - Counter-Strike 2: vs bots (cs2-vs-bots, new task)
 
-### Strategy & MOBA (3 tasks) - https://chronos-cua.github.io/suite/?s=strategy
+### Strategy & MOBA (4 tasks) - https://chronos-cua.github.io/suite/?s=strategy
 
 Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.
 
 - Dota 2: last-hit drill (dota2-last-hit): Playing Sniper alone in the middle lane, the agent times killing blows on creeps for last hits and denies. https://chronos-cua.github.io/task/?t=dota2-last-hit
 - Dota 2: stack the camps (dota2-stack-camps): Pull neutral creeps out of their camps just before each full minute so a second group spawns on top. https://chronos-cua.github.io/task/?t=dota2-stack-camps
 - Dota 2: vs bots (dota2-vs-bots): The agent plays Sniper in a 5v5 Dota 2 match against hard bots, farming creeps and hunting heroes. https://chronos-cua.github.io/task/?t=dota2-vs-bots
+- Dota 2: 1v1 mid (dota2-1v1-mid, new task)
 
 ### Sandbox & Survival (7 tasks) - https://chronos-cua.github.io/suite/?s=sandbox
 
@@ -182,7 +183,7 @@ A CCTV wall, on-call incidents, emergency dispatch and a courier app: live scree
 - CCTV shift (cctv-shift): Watches a nine-camera wall and reports each safety or security event with its type and prescribed response. https://chronos-cua.github.io/task/?t=cctv-shift
 - On-call incident (oncall-incident): On call for a simulated online grocer, diagnoses overlapping incidents and applies runbook fixes. https://chronos-cua.github.io/task/?t=oncall-incident
 
-### Calls, Meetings & Live Chat (5 tasks) - https://chronos-cua.github.io/suite/?s=calls
+### Calls, Meetings & Live Chat (6 tasks) - https://chronos-cua.github.io/suite/?s=calls
 
 Phone calls, a stand-up meeting, a group chat and a live stream, heard and answered by voice or text.
 
@@ -191,6 +192,7 @@ Phone calls, a stand-up meeting, a group chat and a live stream, heard and answe
 - Group-chat planner (group-chat-planner): Organise a friends' dinner in a live group chat and book one table that works for everyone. https://chronos-cua.github.io/task/?t=group-chat-planner
 - Stand-up meeting (standup-meeting): Follow a captionless voice stand-up, answer questions put to the agent, and note action items. https://chronos-cua.github.io/task/?t=standup-meeting
 - Live streamer (stream-live): Play a runner game on stream while answering viewers in the live chat by name. https://chronos-cua.github.io/task/?t=stream-live
+- Live captions (live-captions, new task)
 
 ### Shopping Apps (8 tasks) - https://chronos-cua.github.io/suite/?s=shopping
 
@@ -232,9 +234,9 @@ Unfamiliar games and systems taught by a narrated video, then played or operated
 - Control room (control-room): Learns an unfamiliar pump station from a training video, then handles storm alarms by procedure. https://chronos-cua.github.io/task/?t=control-room
 - Onboarding course (onboarding-course): Completes a five-module onboarding course by watching narrated lessons, doing activities and passing quizzes. https://chronos-cua.github.io/task/?t=onboarding-course
 
-### Human Benchmark (15 tasks) - https://chronos-cua.github.io/suite/?s=humanbench
+### Reaction & Memory Tests (15 tasks) - https://chronos-cua.github.io/suite/?s=humanbench
 
-Standard reaction, memory, attention and typing tests, on a desktop or a phone, timed as they are for people.
+Standard reaction, memory, attention and typing tests on a desktop or a phone, each run against its usual time limits.
 
 - Aim trainer (aim-trainer): Click targets anywhere on screen before they shrink away; three missed targets end a run. https://chronos-cua.github.io/task/?t=aim-trainer
 - Aim test (Human Benchmark rules) (hb-aim, interface check): Hit 30 targets in a row as fast as possible under Human Benchmark's aim-test rules. https://chronos-cua.github.io/task/?t=hb-aim
