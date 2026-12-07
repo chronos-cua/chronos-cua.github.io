@@ -4,9 +4,9 @@
 
 ## In numbers
 
-- 141 tasks in 18 suites (110 scored; the others are interface checks or not counted), 9 capability categories; 119 of the tasks have recorded trials.
+- 110 scored tasks in 18 suites (141 tasks in the task set, counting interface checks and not-counted variants), 9 capability categories; 119 tasks have recorded trials.
 - 9 coding agents (model + harness), 1,146 trials, 3,391 recorded rounds.
-- The leaderboard ranks agents by relative score over 92 tasks: an agent's expected share of wins against the others.
+- The leaderboard ranks agents by relative score over the 92 tasks in the current leaderboard: an agent's expected share of wins against the others.
 
 ## Leaderboard
 
@@ -234,7 +234,7 @@ Unfamiliar games and systems taught by a narrated video, then played or operated
 - Control room (control-room): Learns an unfamiliar pump station from a training video, then handles storm alarms by procedure. https://chronos-cua.github.io/task/?t=control-room
 - Onboarding course (onboarding-course): Completes a five-module onboarding course by watching narrated lessons, doing activities and passing quizzes. https://chronos-cua.github.io/task/?t=onboarding-course
 
-### Reaction & Memory Tests (15 tasks) - https://chronos-cua.github.io/suite/?s=humanbench
+### Human Benchmark (15 tasks) - https://chronos-cua.github.io/suite/?s=humanbench
 
 Standard reaction, memory, attention and typing tests on a desktop or a phone, each run against its usual time limits.
 

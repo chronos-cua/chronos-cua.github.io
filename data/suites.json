@@ -569,8 +569,8 @@
   {
    "suite": "humanbench",
    "name": {
-    "en": "Reaction & Memory Tests",
-    "zh": "反应与记忆测试"
+    "en": "Human Benchmark",
+    "zh": "Human Benchmark"
    },
    "desc": {
     "en": "Standard reaction, memory, attention and typing tests on a desktop or a phone, each run against its usual time limits.",

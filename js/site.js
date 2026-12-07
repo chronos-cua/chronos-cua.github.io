@@ -231,7 +231,7 @@
     var T = totals();
     function n(v, k, sub) { return '<div class="cnt"><dt>' + int(v) + "</dt><dd>" + esc(L(k)) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</dd></div>"; }
     return '<section class="sec counts" id="numbers"><div class="in"><dl class="cntrow rv">' +
-      n(T.tasks, "n_tasks", fmt("n_tasks_sub", { s: T.scored })) + n(T.suites, "n_suites", fmt("n_suites_sub", { c: T.cats })) + n(T.agents, "n_agents") +
+      n(T.scored, "n_scored", fmt("n_scored_sub", { all: T.tasks, r: T.live })) + n(T.suites, "n_suites", fmt("n_suites_sub", { c: T.cats })) + n(T.agents, "n_agents") +
       n(T.trials, "n_trials", fmt("n_trials_sub", { r: int(T.rounds) })) + n(T.hours, "n_hours") + "</dl>" +
       '<p class="cntnote rv">' + esc(fmt("nums_line", { n: T.board })) + "</p></div></section>";
   }
@@ -279,7 +279,7 @@
       '<div class="dvg rv">' + cats + "</div>" + '<div class="daxes rv">' + axis("interface", "td_iface") + axis("input", "td_input", true) + axis("decision_window", "td_window") + axis("time_pressure", "td_pressure") + axis("opponent", "td_opp") + "</div></div></section>";
   }
   function suitesSec() {
-    return '<section class="sec" id="suites"><div class="in">' + sechead("", esc(L("h_suites_home")), fmt("tp_sub", { n: totals().tasks, s: totals().suites })) +
+    return '<section class="sec" id="suites"><div class="in">' + sechead("", esc(L("h_suites_home")), fmt("tp_sub", { n: totals().scored, s: totals().suites })) +
       '<div class="sug rv">' + coverSuites().map(suiteCard).join("") + "</div>" + more(P.suites(), L("suites_all")) + "</div></section>";
   }
   function howSec() {
@@ -323,7 +323,7 @@
         cats.map(function (c) { return heat((r.cats || {})[c], c === cat); }).join("") + "</tr>";
     }).join("");
     return '<div class="lbwrap rv on"><div class="lbscroll"><table class="lb"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>" +
-      '<div class="lbfoot"><span>' + esc(cat === "overall" ? L("lb_note") : L("lb_cat_note") + " " + L("lb_note")) + '</span><span class="k">0.1 <span class="ramp"></span> 0.9 · ' + esc(L("lb_sort")) + "</span></div></div>";
+      '<div class="lbfoot"><span>' + esc(cat === "overall" ? fmt("lb_note", { n: totals().board }) : L("lb_cat_note") + " " + fmt("lb_note", { n: totals().board })) + '</span><span class="k">0.1 <span class="ramp"></span> 0.9 · ' + esc(L("lb_sort")) + "</span></div></div>";
   }
   var CAPK = { overall: "leaderboard", capability: "capability_breakdown", rounds: "round_boards", human_ref: "human_reference", harness: "harness_ablation" };
   // suite by suite: each agent's mean relative score over a suite's scored tasks
@@ -335,7 +335,7 @@
     return '<div class="lbwrap rv"><div class="lbscroll"><table class="lb sm2"><thead><tr><th scope="col">' + esc(L("td_suite")) + "</th>" + ags.map(function (k) { return '<th scope="col" class="hmh"><i class="dot" style="background:' + agentColor(k) + '"></i>' + esc(agentName(k)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       ss.map(function (su) {
         var n = suiteTasks(su).filter(function (id) { return tallyOf(id) === "scored"; }).length;
-        return '<tr><td class="ag"><a href="' + esc(P.suite(su)) + '">' + esc(t(suiteInfo(su).name)) + "</a><small>" + esc(nTasks(n)) + "</small></td>" + ags.map(function (k) { return cell(M[su][k]); }).join("") + "</tr>";
+        return '<tr><td class="ag"><a href="' + esc(P.suite(su)) + '">' + esc(t(suiteInfo(su).name)) + "</a><small>" + esc(fmt("sm_n", { n: n })) + "</small></td>" + ags.map(function (k) { return cell(M[su][k]); }).join("") + "</tr>";
       }).join("") + '</tbody></table></div><div class="lbfoot"><span>' + esc(L("sm_note")) + '</span><span class="k">0.1 <span class="ramp"></span> 0.9</span></div></div>';
   }
   function findingsBlock() {
@@ -348,7 +348,7 @@
   }
   function leaderboardPage() {
     var tabs = U.fig_tabs;
-    return pagehead(L("nav_results"), L("h_results"), L("lb_note")) +
+    return pagehead(L("nav_results"), L("h_results"), fmt("lb_note", { n: totals().board })) +
       '<section class="sec tight" id="board"><div class="in">' + lbTabs() + '<div id="lbslot">' + lbTable() + "</div></div></section>" +
       '<section class="sec" id="by-suite"><div class="in">' + sechead("", esc(L("h_by_suite")), L("sub_by_suite")) + suiteMatrix() + "</div></section>" +
       '<section class="sec" id="figures"><div class="in">' + sechead("", esc(L("eb_figs")), "") +
@@ -359,7 +359,7 @@
 
   /* ---------- suites page, suite page ---------- */
   function suitesPage() {
-    return pagehead(L("tp_eb"), L("tp_h"), fmt("tp_sub", { n: totals().tasks, s: totals().suites })) +
+    return pagehead(L("tp_eb"), L("tp_h"), fmt("tp_sub", { n: totals().scored, s: totals().suites })) +
       '<section class="sec tight"><div class="in"><div class="sug" id="sugrid">' + coverSuites().map(suiteCard).join("") + "</div></div></section>";
   }
   function suitePage(su) {
@@ -371,7 +371,7 @@
     var nS = ids.filter(function (x) { return tallyOf(x) === "scored"; }).length, nT = 0, nR = 0;
     ids.forEach(function (x) { var r = RUNS(x); (r && r.trials || []).forEach(function (tr) { nT++; nR += tr.rounds.length; }); });
     function fact(k, v) { return v ? "<tr><th>" + esc(L(k)) + "</th><td>" + v + "</td></tr>" : ""; }
-    var facts = '<table class="facts">' + fact("f_tasks", esc(nTasks(ids.length + up.length)) + (nS !== ids.length ? " · " + esc(fmt("f_scored", { n: nS })) : "")) +
+    var facts = '<table class="facts">' + fact("f_tasks", esc(nTasks(ids.length + up.length)) + (" · " + esc(fmt("f_scored", { n: (SU(su) || {}).scored != null ? SU(su).scored : nS })))) +
       fact("f_cats", Object.keys(cats).map(function (k) { return esc(catName(k)); }).join(" · ")) +
       fact("f_runs", nT ? esc(fmt("rn_count", { t: int(nT), r: int(nR) })) : "") + "</table>";
     var M = meanRel(ids), res = bars(AG().map(function (a) { var o = M[a.key]; return { key: a.key, v: o ? o.v : null }; }), { cls: "sb" });
@@ -391,7 +391,7 @@
     var su = Q.get("s") || "";
     S.tf = S.tf || { q: Q.get("q") || "", s: coverSuites().indexOf(su) >= 0 ? su : "", tl: "" };
     var f = S.tf;
-    return pagehead(L("nav_tasks2"), L("tk_h"), fmt("tk_sub", { n: totals().live, s: totals().liveScored, all: totals().tasks })) +
+    return pagehead(L("nav_tasks2"), L("tk_h"), fmt("tk_sub", { n: totals().live, s: totals().liveScored, sc: totals().scored })) +
       '<section class="sec tight"><div class="in"><div class="tkbar"><input type="search" id="tkq" placeholder="' + esc(L("tk_search")) + '" aria-label="' + esc(L("tk_search")) + '" value="' + esc(f.q) + '">' +
       '<select id="tks" aria-label="' + esc(L("td_suite")) + '"><option value="">' + esc(L("all_suites")) + "</option>" + coverSuites().map(function (x) { return '<option value="' + esc(x) + '"' + (f.s === x ? " selected" : "") + ">" + esc(t(suiteInfo(x).name)) + "</option>"; }).join("") + "</select>" +
       '<select id="tkt" aria-label="' + esc(L("td_tally")) + '"><option value="">' + esc(L("all_tally")) + '</option><option value="scored"' + (f.tl === "scored" ? " selected" : "") + ">" + esc(L("tl_scored")) + '</option><option value="interface-check"' + (f.tl === "interface-check" ? " selected" : "") + ">" + esc(L("tl_check")) + '</option><option value="not-counted"' + (f.tl === "not-counted" ? " selected" : "") + ">" + esc(L("tl_notcounted")) + "</option></select></div>" +
