@@ -30,7 +30,11 @@
   },
   {
    "suite": "robot",
-   "cover": "robot-foosball",
+   "cover": "robot-goalkeeper",
+   "name": {
+    "en": "Play Machine",
+    "zh": "操控机器"
+   },
    "big": true,
    "desc": {
     "en": "Simulated robots driven live through a teleoperation screen: legs, drones, arms and table games.",

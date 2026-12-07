@@ -57,7 +57,7 @@ for c in cfg["order"]:
     have = [t for t in members if t in site]
     assert c["cover"] in have, (c["suite"], c["cover"])
     out["suites"].append({
-        "suite": c["suite"], "name": {"en": s["name"], "zh": s["name_zh"]}, "desc": c["desc"], "cover": c["cover"], "big": c["big"],
+        "suite": c["suite"], "name": c.get("name") or {"en": s["name"], "zh": s["name_zh"]}, "desc": c["desc"], "cover": c["cover"], "big": c["big"],
         "tasks": have, "tally": {t: by_task[t]["tally"] for t in members if by_task[t]["tally"] != "scored"},
         "upcoming": [{"id": t, "name": {"en": by_task[t]["title"]}, "tally": by_task[t]["tally"]} for t in members if t not in site],
         "scored": s["scored"]})

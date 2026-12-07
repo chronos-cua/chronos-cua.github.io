@@ -467,7 +467,7 @@
   }
   function taskPage(id) {
     var d = TDx()[id], r = TR(id);
-    if (!d || !r) return notFound(L("td_notfound"));
+    if (!d || !r || (U.retired_tasks || []).indexOf(id) >= 0) return notFound(L("td_notfound"));
     var rsu = suiteOf(id), ids = suiteTasks(rsu);
     var i = ids.indexOf(id), prev = i > 0 ? ids[i - 1] : null, next = i < ids.length - 1 ? ids[i + 1] : null;
     var si = suiteInfo(rsu), clip = S.byTask && S.byTask[id];
@@ -552,7 +552,7 @@
     else if (PAGE === "suites") html = suitesPage();
     else if (PAGE === "suite") { var su = Q.get("s") || Q.get("id") || ""; html = suitePage(su); if (SU(su)) title = t(suiteInfo(su).name); }
     else if (PAGE === "tasks") html = tasksPage();
-    else if (PAGE === "task") { var id = Q.get("t") || ""; html = taskPage(id); if (TR(id)) title = tdName(id); }
+    else if (PAGE === "task") { var id = Q.get("t") || ""; html = taskPage(id); if (TR(id) && liveTasks().indexOf(id) >= 0) title = tdName(id); }
     else if (PAGE === "run") { var f = findRun(Q.get("r") || ""); html = runPage(Q.get("r") || ""); if (f) title = tdName(f.task) + " · " + agentName(f.tr.agent); }
     else if (PAGE === "how") html = howPage();
     else html = notFound();

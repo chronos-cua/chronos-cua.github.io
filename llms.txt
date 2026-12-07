@@ -4,7 +4,7 @@
 
 ## In numbers
 
-- 140 tasks in 18 suites (109 scored; the others are interface checks or not counted), 9 capability categories; 120 of the tasks have recorded trials.
+- 139 tasks in 18 suites (108 scored; the others are interface checks or not counted), 9 capability categories; 119 of the tasks have recorded trials.
 - 9 coding agents (model + harness), 1,155 trials, 3,418 recorded rounds.
 - The leaderboard ranks agents by relative score over 92 tasks: an agent's expected share of wins against the others.
 

@@ -27,7 +27,7 @@ EDGE = (0, ROWS - 1)       # rows off-screen on most desktops: the weaker scenes
 # Only real software and games go on the wall (owner, 12-07): commercial and open-source games, real Atari ROMs, robot
 # simulators, the Android emulator and the polished desk apps. The simple hand-made arcade clones, the cognitive-test
 # boards and the form-like apps stay off it. Weight = how many tiles a task may take; repeats use different clip segments.
-PRIMARY = ["cs2-5v5-dust2", "dota2-vs-bots", "minecraft-zombie-arena", "robot-foosball", "dota2-last-hit",
+PRIMARY = ["cs2-5v5-dust2", "dota2-vs-bots", "minecraft-zombie-arena", "dota2-last-hit",
            "minecraft-build", "doom-deathmatch", "robot-drone-gates", "cs2-5v5-inferno", "dota2-stack-camps",
            "ddnet-hook-it", "atari-ms-pacman", "robot-goalkeeper", "cs2-dm-nuke", "minecraft-techtree",
            "robot-humanoid-slalom", "fighter-vs-cpu", "cs2-5v5-mirage", "robot-dog-course", "doom-coop",

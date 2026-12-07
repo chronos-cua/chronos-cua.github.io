@@ -4,7 +4,7 @@
 
 ## In numbers
 
-- 140 tasks in 18 suites (109 scored; the others are interface checks or not counted), 9 capability categories; 120 of the tasks have recorded trials.
+- 139 tasks in 18 suites (108 scored; the others are interface checks or not counted), 9 capability categories; 119 of the tasks have recorded trials.
 - 9 coding agents (model + harness), 1,155 trials, 3,418 recorded rounds.
 - The leaderboard ranks agents by relative score over 92 tasks: an agent's expected share of wins against the others.
 
@@ -73,13 +73,12 @@ Minecraft: building, crafting, gathering and surviving, alone or with a partner.
 - Minecraft: build together (minecraft-coop-build): Two agents build wool blueprints together in Minecraft, each holding half the colors and coordinating by chat. https://chronos-cua.github.io/task/?t=minecraft-coop-build
 - Minecraft: build together with a scripted partner (minecraft-coop-build-bot): The agent builds wool blueprints in Minecraft with a scripted partner that holds the other half of the colors. https://chronos-cua.github.io/task/?t=minecraft-coop-build-bot
 
-### Robot Teleoperation (7 tasks) - https://chronos-cua.github.io/suite/?s=robot
+### Play Machine (6 tasks) - https://chronos-cua.github.io/suite/?s=robot
 
 Simulated robots driven live through a teleoperation screen: legs, drones, arms and table games.
 
 - Dog course (quadruped robot) (robot-dog-course): Steer a simulated Unitree Go1 robot dog through a course of gates, in order, lap after lap. https://chronos-cua.github.io/task/?t=robot-dog-course
 - Drone gates (quadrotor) (robot-drone-gates): Fly a simulated Skydio X2 quadrotor through a course of gates at varying heights. https://chronos-cua.github.io/task/?t=robot-drone-gates
-- Foosball (robot rods) (robot-foosball): Drive a simulated foosball table's four rods against a scripted team, scoring and defending. https://chronos-cua.github.io/task/?t=robot-foosball
 - Goalkeeper (humanoid robot) (robot-goalkeeper): Step a simulated Unitree H1 humanoid across the goal to block shots from three ball machines. https://chronos-cua.github.io/task/?t=robot-goalkeeper
 - Humanoid slalom (humanoid robot) (robot-humanoid-slalom): Walk a simulated Unitree G1 humanoid through a cone slalom, passing each cone on its side. https://chronos-cua.github.io/task/?t=robot-humanoid-slalom
 - LIBERO goals (robot arm) (robot-libero-goals): Teleoperate a simulated Franka arm through LIBERO-Goal's kitchen-table goals, one after another. https://chronos-cua.github.io/task/?t=robot-libero-goals
