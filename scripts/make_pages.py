@@ -126,7 +126,7 @@ def main():
         "its speakers and act through mouse and keyboard (touch and voice where a task has them), on tasks that keep running in "
         "real time. The agent decides how to play: directly, through programs it writes, or through models it trains.\n\n"
         "## In numbers\n\n"
-        "- %d scored tasks in %d suites (%d tasks in the task set, counting interface checks and not-counted variants), %d capability categories; %d tasks have recorded trials.\n"
+        "- %d scored tasks in %d suites (%d tasks in the task set, counting interface checks and not-counted tasks), %d capability categories; %d tasks have recorded trials.\n"
         "- %d coding agents (model + harness), %s trials, %s recorded rounds.\n"
         "- The leaderboard ranks agents by relative score over the %d tasks in the current leaderboard: an agent's expected share of wins against the others.\n\n"
         "## Leaderboard\n\n%s\n\n"

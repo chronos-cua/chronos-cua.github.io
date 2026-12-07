@@ -4,7 +4,7 @@
 
 ## In numbers
 
-- 112 scored tasks in 18 suites (142 tasks in the task set, counting interface checks and not-counted variants), 9 capability categories; 119 tasks have recorded trials.
+- 112 scored tasks in 18 suites (142 tasks in the task set, counting interface checks and not-counted tasks), 9 capability categories; 119 tasks have recorded trials.
 - 9 coding agents (model + harness), 1,146 trials, 3,391 recorded rounds.
 - The leaderboard ranks agents by relative score over the 92 tasks in the current leaderboard: an agent's expected share of wins against the others.
 
@@ -36,16 +36,16 @@
 
 First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.
 
-- Counter-Strike 2: 5v5 with bot teammates, map rotation (cs2-5v5): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on rotating maps. https://chronos-cua.github.io/task/?t=cs2-5v5
-- Counter-Strike 2: 5v5 with bot teammates, Dust II (cs2-5v5-dust2, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Dust II. https://chronos-cua.github.io/task/?t=cs2-5v5-dust2
-- Counter-Strike 2: 5v5 with bot teammates, Inferno (cs2-5v5-inferno, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Inferno. https://chronos-cua.github.io/task/?t=cs2-5v5-inferno
-- Counter-Strike 2: 5v5 with bot teammates, Mirage (cs2-5v5-mirage, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Mirage. https://chronos-cua.github.io/task/?t=cs2-5v5-mirage
-- Counter-Strike 2: 5v5 with bot teammates, Nuke (cs2-5v5-nuke, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Nuke. https://chronos-cua.github.io/task/?t=cs2-5v5-nuke
-- Counter-Strike 2: deathmatch, map rotation (cs2-dm): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on rotating maps. https://chronos-cua.github.io/task/?t=cs2-dm
-- Counter-Strike 2: deathmatch, Dust II (cs2-dm-dust2, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Dust II. https://chronos-cua.github.io/task/?t=cs2-dm-dust2
-- Counter-Strike 2: deathmatch, Inferno (cs2-dm-inferno, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Inferno. https://chronos-cua.github.io/task/?t=cs2-dm-inferno
-- Counter-Strike 2: deathmatch, Mirage (cs2-dm-mirage, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Mirage. https://chronos-cua.github.io/task/?t=cs2-dm-mirage
-- Counter-Strike 2: deathmatch, Nuke (cs2-dm-nuke, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Nuke. https://chronos-cua.github.io/task/?t=cs2-dm-nuke
+- Counter-Strike 2: 5v5 with bot teammates, map rotation (cs2-5v5): CS2 5v5 on rotating maps: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5
+- Counter-Strike 2: 5v5 with bot teammates, Dust II (cs2-5v5-dust2, not counted): CS2 5v5 on Dust II: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-dust2
+- Counter-Strike 2: 5v5 with bot teammates, Inferno (cs2-5v5-inferno, not counted): CS2 5v5 on Inferno: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-inferno
+- Counter-Strike 2: 5v5 with bot teammates, Mirage (cs2-5v5-mirage, not counted): CS2 5v5 on Mirage: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-mirage
+- Counter-Strike 2: 5v5 with bot teammates, Nuke (cs2-5v5-nuke, not counted): CS2 5v5 on Nuke: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-nuke
+- Counter-Strike 2: deathmatch, map rotation (cs2-dm): CS2 deathmatch on rotating maps: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm
+- Counter-Strike 2: deathmatch, Dust II (cs2-dm-dust2, not counted): CS2 deathmatch on Dust II: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm-dust2
+- Counter-Strike 2: deathmatch, Inferno (cs2-dm-inferno, not counted): CS2 deathmatch on Inferno: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm-inferno
+- Counter-Strike 2: deathmatch, Mirage (cs2-dm-mirage, not counted): CS2 deathmatch on Mirage: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm-mirage
+- Counter-Strike 2: deathmatch, Nuke (cs2-dm-nuke, not counted): CS2 deathmatch on Nuke: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm-nuke
 - Doom: arena (doom-arena): The agent roams a Doom arena, hunting an ever-growing horde of monsters while staying alive. https://chronos-cua.github.io/task/?t=doom-arena
 - Doom: defend the center (doom-defend): Rooted in the center of a round room, the agent turns and shoots monsters closing in from every side. https://chronos-cua.github.io/task/?t=doom-defend
 - Doom: co-op (doom-coop): Two agents hold a pillared Doom hall together against escalating monster waves, with friendly fire on. https://chronos-cua.github.io/task/?t=doom-coop
@@ -203,7 +203,7 @@ Online stores, ticket sales, auctions, refunds and returns, where stock, prices 
 - Price negotiation (price-negotiation): Haggle with sellers on a second-hand marketplace to buy two items under the customer's limits. https://chronos-cua.github.io/task/?t=price-negotiation
 - Flash deals (flash-deals): Snaps up every shopping-list item in the right color, size and price during a web store's lightning deals. https://chronos-cua.github.io/task/?t=flash-deals
 - Mobile 2FA sign-up (several apps on a phone) (mobile-2fa-signup): Signs up for three services on an Android phone, passing SMS, email and authenticator checks before codes expire. https://chronos-cua.github.io/task/?t=mobile-2fa-signup
-- Flash deals on the phone (mobile-flash-deals): Grabs every shopping-list item in the right variant and price during flash deals in an Android shopping app. https://chronos-cua.github.io/task/?t=mobile-flash-deals
+- Flash deals on the phone (mobile-flash-deals): Grabs every shopping-list item in the right size, colour and price during flash deals in an Android shopping app. https://chronos-cua.github.io/task/?t=mobile-flash-deals
 - Shop and return on the phone (mobile-shop): Handles a household's emailed shopping and return errands by touch in a store's Android app. https://chronos-cua.github.io/task/?t=mobile-shop
 - Shop and return (shop-and-return): Handles a household's emailed purchases, returns and cancellations in a web store with real product photos. https://chronos-cua.github.io/task/?t=shop-and-return
 - Ticket on-sale (ticket-onsale): Races thousands of other fans to buy four adjacent concert seats as close to the stage as the budget allows. https://chronos-cua.github.io/task/?t=ticket-onsale

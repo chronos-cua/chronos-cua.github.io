@@ -1516,7 +1516,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on rotating maps.",
+    "en": "CS2 5v5 on rotating maps: a fast bomb match with four bot teammates.",
     "zh": "智能体与四名人机队友组队，在轮换地图上打一场快节奏的 CS2 5v5 爆破对局。"
    },
    "overview": {
@@ -1565,7 +1565,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Dust II.",
+    "en": "CS2 5v5 on Dust II: a fast bomb match with four bot teammates.",
     "zh": "智能体与四名人机队友组队，在炙热沙城 II (Dust II)上打一场快节奏的 CS2 5v5 爆破对局。"
    },
    "overview": {
@@ -1614,7 +1614,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Inferno.",
+    "en": "CS2 5v5 on Inferno: a fast bomb match with four bot teammates.",
     "zh": "智能体与四名人机队友组队，在炼狱小镇 (Inferno)上打一场快节奏的 CS2 5v5 爆破对局。"
    },
    "overview": {
@@ -1663,7 +1663,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Mirage.",
+    "en": "CS2 5v5 on Mirage: a fast bomb match with four bot teammates.",
     "zh": "智能体与四名人机队友组队，在荒漠迷城 (Mirage)上打一场快节奏的 CS2 5v5 爆破对局。"
    },
    "overview": {
@@ -1712,7 +1712,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Nuke.",
+    "en": "CS2 5v5 on Nuke: a fast bomb match with four bot teammates.",
     "zh": "智能体与四名人机队友组队，在核子危机 (Nuke)上打一场快节奏的 CS2 5v5 爆破对局。"
    },
    "overview": {
@@ -1761,7 +1761,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on rotating maps.",
+    "en": "CS2 deathmatch on rotating maps: a free-for-all against nine bots.",
     "zh": "智能体在轮换地图上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
@@ -1810,7 +1810,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Dust II.",
+    "en": "CS2 deathmatch on Dust II: a free-for-all against nine bots.",
     "zh": "智能体在炙热沙城 II (Dust II)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
@@ -1859,7 +1859,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Inferno.",
+    "en": "CS2 deathmatch on Inferno: a free-for-all against nine bots.",
     "zh": "智能体在炼狱小镇 (Inferno)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
@@ -1908,7 +1908,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Mirage.",
+    "en": "CS2 deathmatch on Mirage: a free-for-all against nine bots.",
     "zh": "智能体在荒漠迷城 (Mirage)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
@@ -1957,7 +1957,7 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Nuke.",
+    "en": "CS2 deathmatch on Nuke: a free-for-all against nine bots.",
     "zh": "智能体在核子危机 (Nuke)上与九名人机展开 CS2 个人死亡竞赛。"
    },
    "overview": {
@@ -2159,7 +2159,7 @@
     "zh": "在网页商城的限时秒杀中，按指定颜色、尺码和价格抢下购物清单上的每件商品。"
    },
    "overview": {
-    "en": "The agent works through a shopping list at an online store's flash sale, where every item costs more than its limit at the regular price and only a lightning deal brings it under. Deals start and end on a timer, stock is claimed as the agent watches, and each item only drops under its price cap while its deal is live, so the agent must spot the right variant and buy within seconds.",
+    "en": "The agent works through a shopping list at an online store's flash sale, where every item costs more than its limit at the regular price and only a lightning deal brings it under. Deals start and end on a timer, stock is claimed as the agent watches, and each item only drops under its price cap while its deal is live, so the agent must spot the right size or colour and buy within seconds.",
     "zh": "智能体要在网上商城的限时抢购中买齐购物清单：清单上每件商品按原价都超出限价，只有秒杀特价才能压到限价以下。每个特价都按倒计时开始和结束，库存在眼前不断被抢走，而商品只有在特价进行时才会低于限价，因此智能体必须在几秒之内认准正确规格并完成购买。"
    },
    "observe": {
@@ -2252,11 +2252,11 @@
     "senses": "vision"
    },
    "summary": {
-    "en": "Grabs every shopping-list item in the right variant and price during flash deals in an Android shopping app.",
+    "en": "Grabs every shopping-list item in the right size, colour and price during flash deals in an Android shopping app.",
     "zh": "在安卓购物应用的限时秒杀中，按指定规格和价格抢下购物清单上的每件商品。"
    },
    "overview": {
-    "en": "The same flash-sale challenge on a phone: the agent shops a list in the store's Android app, where every item costs more than its limit at the regular price and only a live deal brings it under. Deals start and end on a timer, stock is claimed as the agent watches, and each item only drops under its price cap while its deal is live, so the agent must spot the right variant and buy within seconds. Everything must be done by touch on a small portrait screen.",
+    "en": "The same flash-sale challenge on a phone: the agent shops a list in the store's Android app, where every item costs more than its limit at the regular price and only a live deal brings it under. Deals start and end on a timer, stock is claimed as the agent watches, and each item only drops under its price cap while its deal is live, so the agent must spot the right size or colour and buy within seconds. Everything must be done by touch on a small portrait screen.",
     "zh": "这是手机版的限时抢购挑战：智能体在商城的安卓应用里按清单购物，每件商品原价都超出限价，只有正在进行的特价才能压到限价以下。每个特价都按倒计时开始和结束，库存在眼前不断被抢走，而商品只有在特价进行时才会低于限价，因此智能体必须在几秒之内认准正确规格并完成购买。而且所有操作都得在竖屏小屏幕上靠触控完成。"
    },
    "observe": {
@@ -5418,7 +5418,7 @@
     "zh": "根据家人的邮件，在商城安卓应用中通过触控完成代购与退货。"
    },
    "overview": {
-    "en": "The agent runs a household's emailed errands by touch on an Android phone in a large online store with thousands of real products, ads and pop-ups: buying items that match detailed conditions on variant, price, rating, delivery, address and payment, and returning past orders with the right reason, refund and method. Three errands arrive at the start and three more during the round, and family members may later change an errand or call a purchase off, so the agent must keep reading mail while it shops.",
+    "en": "The agent runs a household's emailed errands by touch on an Android phone in a large online store with thousands of real products, ads and pop-ups: buying items that match detailed conditions on size or colour, price, rating, delivery, address and payment, and returning past orders with the right reason, refund and method. Three errands arrive at the start and three more during the round, and family members may later change an errand or call a purchase off, so the agent must keep reading mail while it shops.",
     "zh": "智能体在安卓手机上通过触控，根据家人发来的邮件代办网购差事，商城里有成千上万件真实商品，还有广告和弹窗：要按规格、价格、评分、配送、地址和付款方式等详细条件下单，也要为历史订单办理退货并选对原因、退款方式和退回方式。开局先到三项差事，轮次中途再来三项，家人之后还可能修改要求或取消购买，所以智能体得一边购物一边留意新邮件。"
    },
    "observe": {
@@ -5467,11 +5467,11 @@
     "zh": "根据家人的邮件，在带有真实商品图片的网页商城中完成下单、退货与取消订单。"
    },
    "overview": {
-    "en": "The agent runs a household's emailed errands in a web browser in a large online store with thousands of real products, ads and pop-ups: buying items that match detailed conditions on variant, price, rating, delivery, address and payment, and returning past orders with the right reason, refund and method. Three errands arrive at the start and three more during the round, and family members may later change an errand or call a purchase off, so the agent must keep reading mail while it shops.",
+    "en": "The agent runs a household's emailed errands in a web browser in a large online store with thousands of real products, ads and pop-ups: buying items that match detailed conditions on size or colour, price, rating, delivery, address and payment, and returning past orders with the right reason, refund and method. Three errands arrive at the start and three more during the round, and family members may later change an errand or call a purchase off, so the agent must keep reading mail while it shops.",
     "zh": "智能体在网页浏览器中，根据家人发来的邮件代办网购差事，商城里有成千上万件真实商品，还有广告和弹窗：要按规格、价格、评分、配送、地址和付款方式等详细条件下单，也要为历史订单办理退货并选对原因、退款方式和退回方式。开局先到三项差事，轮次中途再来三项，家人之后还可能修改要求或取消购买，所以智能体得一边购物一边留意新邮件。"
    },
    "observe": {
-    "en": "A full-screen browser with two tabs: the household's webmail and a large online store with search, a department bar, product pages with variants and reviews, and order history; pages take a moment to load.",
+    "en": "A full-screen browser with two tabs: the household's webmail and a large online store with search, a department bar, product pages with size and colour options and reviews, and order history; pages take a moment to load.",
     "zh": "全屏浏览器中有两个标签页：家庭网页邮箱，以及一个大型网上商城（搜索栏、分类导航、带规格与评价的商品页、历史订单）；页面加载需要片刻。"
    },
    "act": {

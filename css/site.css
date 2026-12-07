@@ -861,8 +861,6 @@ td.hm[data-hi] { color: #fff; }
 .tkb { flex: 1; }
 .tks1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 .tkc2 { margin-top: auto; }
-.tdvar { margin: 14px 0 0; font-size: 14px; color: var(--mute); }
-.tdvar a { color: var(--porcelain); }
 .tkb b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tks1 { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; }
 .tkc2 { min-height: 1.45em; }

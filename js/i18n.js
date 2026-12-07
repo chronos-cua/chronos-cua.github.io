@@ -272,8 +272,7 @@ window.LDB_UI = {
     rn_same: { en: "Same agent, other trials:", zh: "同一智能体的其他试次：" },
     rn_scale: { en: "Bars are scaled to the best round any agent scored on this task ({v}).", zh: "条形按任一智能体在本任务上的最佳一轮（{v}）缩放。" },
     rn_rounds: { en: "Rounds", zh: "各轮" },
-    tk_var1: { en: "+1 variant", zh: "另有 1 个变体" }, tk_varn: { en: "+{n} variants", zh: "另有 {n} 个变体" },
-    td_variants: { en: "Variants, not counted:", zh: "变体（不计入总分）：" }, td_variant_of: { en: "A not-counted variant of", zh: "不计分变体，主任务：" }, rn_rounds_sub: { en: "Each round's raw score, in the task's own units.", zh: "每轮的原始得分，以任务自身单位计。" }
+    rn_rounds_sub: { en: "Each round's raw score, in the task's own units.", zh: "每轮的原始得分，以任务自身单位计。" }
   };
   for (var k in T) U.t[k] = T[k];
 })(window.LDB_UI);
