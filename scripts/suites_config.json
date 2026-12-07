@@ -7,6 +7,10 @@
   {
    "suite": "fps",
    "cover": "cs2-5v5-dust2",
+   "name": {
+    "en": "FPS",
+    "zh": "FPS"
+   },
    "big": true,
    "desc": {
     "en": "First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.",
@@ -16,6 +20,10 @@
   {
    "suite": "strategy",
    "cover": "dota2-vs-bots",
+   "name": {
+    "en": "MOBA",
+    "zh": "MOBA"
+   },
    "big": true,
    "desc": {
     "en": "Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.",
@@ -25,6 +33,10 @@
   {
    "suite": "sandbox",
    "cover": "minecraft-zombie-arena",
+   "name": {
+    "en": "Sandbox",
+    "zh": "沙盒"
+   },
    "big": true,
    "desc": {
     "en": "Minecraft: building, crafting, gathering and surviving, alone or with a partner.",
@@ -56,6 +68,10 @@
   {
    "suite": "fighting",
    "cover": "fighter-vs-cpu",
+   "name": {
+    "en": "Fighting",
+    "zh": "格斗"
+   },
    "big": false,
    "desc": {
     "en": "A 2D fighting game where inputs are read frame by frame: combos, CPU fights and agent-versus-agent bouts.",
@@ -65,6 +81,10 @@
   {
    "suite": "platformer",
    "cover": "ddnet-hook-it",
+   "name": {
+    "en": "Platformer",
+    "zh": "平台跳跃"
+   },
    "big": false,
    "desc": {
     "en": "Running, jumping and grappling through levels, from a side-scrolling platformer and an endless runner to DDNet maps.",
@@ -74,6 +94,10 @@
   {
    "suite": "puzzle",
    "cover": "mine-sweep",
+   "name": {
+    "en": "Puzzle",
+    "zh": "益智"
+   },
    "big": false,
    "desc": {
     "en": "Falling blocks, minefields and chess puzzles solved against a time limit.",
@@ -83,6 +107,10 @@
   {
    "suite": "arcade",
    "cover": "maze-chase",
+   "name": {
+    "en": "Arcade",
+    "zh": "街机"
+   },
    "big": false,
    "desc": {
     "en": "Fast arcade games and drills: paddles, bullets, snakes, mazes, rhythm lanes and targets.",
@@ -92,6 +120,10 @@
   {
    "suite": "simulation",
    "cover": "kitchen-coop",
+   "name": {
+    "en": "Simulation",
+    "zh": "模拟经营"
+   },
    "big": false,
    "desc": {
     "en": "A shared kitchen run with a partner and an air-traffic radar to keep moving safely.",

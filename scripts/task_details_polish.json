@@ -3,7 +3,7 @@
   "fps": {
    "name": {
     "en": "FPS",
-    "zh": "第一人称射击"
+    "zh": "FPS"
    },
    "desc": {
     "en": "First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.",
@@ -12,8 +12,8 @@
   },
   "strategy": {
    "name": {
-    "en": "Strategy",
-    "zh": "策略"
+    "en": "MOBA",
+    "zh": "MOBA"
    },
    "desc": {
     "en": "Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.",
@@ -32,8 +32,8 @@
   },
   "fighter": {
    "name": {
-    "en": "Fighting Games",
-    "zh": "格斗游戏"
+    "en": "Fighting",
+    "zh": "格斗"
    },
    "desc": {
     "en": "A 2D fighting game where inputs are read frame by frame: combos, CPU fights and agent-versus-agent bouts.",
@@ -42,7 +42,7 @@
   },
   "platformer": {
    "name": {
-    "en": "Platformers",
+    "en": "Platformer",
     "zh": "平台跳跃"
    },
    "desc": {
@@ -52,8 +52,8 @@
   },
   "puzzle": {
    "name": {
-    "en": "Puzzle Games",
-    "zh": "益智游戏"
+    "en": "Puzzle",
+    "zh": "益智"
    },
    "desc": {
     "en": "Falling blocks, brick walls, minefields and chess puzzles solved against the clock.",
@@ -62,8 +62,8 @@
   },
   "arcade": {
    "name": {
-    "en": "Arcade Action",
-    "zh": "街机动作"
+    "en": "Arcade",
+    "zh": "街机"
    },
    "desc": {
     "en": "Fast arcade games and drills: bullets, snakes, mazes, rhythm lanes and targets.",
