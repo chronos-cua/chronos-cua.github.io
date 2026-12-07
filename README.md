@@ -12,7 +12,7 @@ Plain HTML, CSS and JS with no build step, served as-is by GitHub Pages. The onl
 - `data/*.json`: page content, leaderboard and findings. After editing, run `python3 scripts/make_inline.py`
   to refresh `data/inline.js` (used when the page is opened from disk).
 - `data/suites.json`: the suites (order, EN/ZH names, membership, cover task) used by the task browser.
-- `data/wall.json` + `assets/wall/`: the hero wall, a 16 x 16 grid of task tiles encoded as 16 block videos with posters;
+- `data/wall.json` + `assets/wall/`: the hero wall, an 8 x 6 grid of large tiles (real software and games only, one task each) encoded as 2 block videos with posters;
   after `assets/tasks/` changes, run `python3 scripts/make_wall.py` (then `make_inline.py`).
 - `data/runs.json`: every trial and round of every task (agent, trial, round, raw score), written by
   `python3 scripts/build_rounds.py --src <round table>` (see its docstring). The same script picks each task's featured round

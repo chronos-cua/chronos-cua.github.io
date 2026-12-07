@@ -205,17 +205,17 @@
   // The wall is decorative (aria-hidden, out of the tab order); a click on a tile opens that task.
   function heroWall() {
     var W = S.D.wall; if (!W || !W.tiles) return "";
-    var nb = W.cols / W.block, Qz = W.quiet || [-1, -1, -1, -1];
-    // the middle block columns load first; the outer ones lazily (on phones they are off-screen)
+    var bc = W.bc || W.block, br = W.br || W.block, nbc = W.cols / bc, nbr = W.rows / br, Qz = W.quiet || [-1, -1, -1, -1];
+    // the middle block columns load first; with more than two block columns the outer ones load lazily (off-screen on phones)
     var blocks = W.blocks.map(function (b, i) {
-      var outer = i % nb === 0 || i % nb === nb - 1;
+      var outer = nbc > 2 && (i % nbc === 0 || i % nbc === nbc - 1);
       return '<div class="wbk"><img alt="" ' + (outer ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async" src="' + BASE + "assets/wall/" + b + '.jpg"><video class="wv" muted loop playsinline preload="none" data-src="' + BASE + "assets/wall/" + b + '.mp4"></video></div>';
     }).join("");
     var tiles = W.tiles.map(function (id, i) {
       var r = Math.floor(i / W.cols), c = i % W.cols, q = r >= Qz[0] && r <= Qz[1] && c >= Qz[2] && c <= Qz[3];
       return '<a href="' + esc(P.task(id)) + '" tabindex="-1"' + (q ? ' class="q"' : "") + "><span>" + esc(taskName(id)) + "</span></a>";
     }).join("");
-    return '<div class="wall" aria-hidden="true" style="--wc:' + W.cols + ";--wr:" + W.rows + ";--wb:" + nb + '"><div class="wblk">' + blocks + '</div><div class="wtil">' + tiles + "</div></div>";
+    return '<div class="wall" aria-hidden="true" style="--wc:' + W.cols + ";--wr:" + W.rows + ";--wbc:" + nbc + ";--wbr:" + nbr + '"><div class="wblk">' + blocks + '</div><div class="wtil">' + tiles + "</div></div>";
   }
   // the benchmark in numbers, every one counted from the data
   function statement() {
