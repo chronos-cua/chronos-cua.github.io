@@ -213,10 +213,10 @@ window.LDB_UI = {
   U.links = { paper: "", code: "", data: "" };
   /* Suites (names, grouping, cover clip, order) live in data/suites.json. */
   /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
-  U.retired_tasks = [];
+  U.retired_tasks = ["robot-foosball"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
-    conversation: "mock-interview", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
+    conversation: "mock-interview", work: "oncall-incident", tests: "hb-aim", robot: "robot-goalkeeper" };
   U.tag_labels = {
     "desktop-app": { en: "desktop app", zh: "桌面应用" }, "game-2d": { en: "2D game", zh: "2D 游戏" }, web: { en: "web app", zh: "网页应用" },
     "game-3d": { en: "3D game", zh: "3D 游戏" }, phone: { en: "phone", zh: "手机" },

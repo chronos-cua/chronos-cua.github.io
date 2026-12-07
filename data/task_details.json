@@ -5923,8 +5923,8 @@
   },
   "robot": {
    "name": {
-    "en": "Robot Teleoperation",
-    "zh": "机器人遥操作"
+    "en": "Play Machine",
+    "zh": "操控机器"
    },
    "desc": {
     "en": "Simulated robots driven live through a teleoperation screen: legs, drones, arms and table games.",
