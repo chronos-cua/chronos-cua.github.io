@@ -601,8 +601,8 @@
       "zh": "CS2 5v5：炙热沙城 II (Dust II)"
      },
      "desc": {
-      "en": "The 5v5 match with bot teammates played exclusively on Dust II, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Dust II（炙热沙城 II）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+      "en": "The 5v5 match with bot teammates played exclusively on Dust II.",
+      "zh": "仅在 Dust II（炙热沙城 II）地图上进行的 5v5 人机协同对战。"
      }
     },
     {
@@ -612,8 +612,8 @@
       "zh": "CS2 5v5：炼狱小镇 (Inferno)"
      },
      "desc": {
-      "en": "The 5v5 match with bot teammates played exclusively on Inferno, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Inferno（炼狱小镇）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+      "en": "The 5v5 match with bot teammates played exclusively on Inferno.",
+      "zh": "仅在 Inferno（炼狱小镇）地图上进行的 5v5 人机协同对战。"
      }
     },
     {
@@ -623,8 +623,8 @@
       "zh": "CS2 5v5：荒漠迷城 (Mirage)"
      },
      "desc": {
-      "en": "The 5v5 match with bot teammates played exclusively on Mirage, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Mirage（荒漠迷城）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+      "en": "The 5v5 match with bot teammates played exclusively on Mirage.",
+      "zh": "仅在 Mirage（荒漠迷城）地图上进行的 5v5 人机协同对战。"
      }
     },
     {
@@ -634,8 +634,8 @@
       "zh": "CS2 5v5：核子危机 (Nuke)"
      },
      "desc": {
-      "en": "The 5v5 match with bot teammates played exclusively on Nuke, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Nuke（核子危机）地图上进行的 5v5 人机协同对战，作为地图轮换模式的单图变体。"
+      "en": "The 5v5 match with bot teammates played exclusively on Nuke.",
+      "zh": "仅在 Nuke（核子危机）地图上进行的 5v5 人机协同对战。"
      }
     },
     {
@@ -656,8 +656,8 @@
       "zh": "CS2 死亡竞赛：炙热沙城 II (Dust II)"
      },
      "desc": {
-      "en": "The free-for-all deathmatch played exclusively on Dust II, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Dust II（炙热沙城 II）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+      "en": "The free-for-all deathmatch played exclusively on Dust II.",
+      "zh": "仅在 Dust II（炙热沙城 II）地图上进行的死亡竞赛。"
      }
     },
     {
@@ -667,8 +667,8 @@
       "zh": "CS2 死亡竞赛：炼狱小镇 (Inferno)"
      },
      "desc": {
-      "en": "The free-for-all deathmatch played exclusively on Inferno, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Inferno（炼狱小镇）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+      "en": "The free-for-all deathmatch played exclusively on Inferno.",
+      "zh": "仅在 Inferno（炼狱小镇）地图上进行的死亡竞赛。"
      }
     },
     {
@@ -678,8 +678,8 @@
       "zh": "CS2 死亡竞赛：荒漠迷城 (Mirage)"
      },
      "desc": {
-      "en": "The free-for-all deathmatch played exclusively on Mirage, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Mirage（荒漠迷城）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+      "en": "The free-for-all deathmatch played exclusively on Mirage.",
+      "zh": "仅在 Mirage（荒漠迷城）地图上进行的死亡竞赛。"
      }
     },
     {
@@ -689,8 +689,8 @@
       "zh": "CS2 死亡竞赛：核子危机 (Nuke)"
      },
      "desc": {
-      "en": "The free-for-all deathmatch played exclusively on Nuke, listed as a single-map variant of the map rotation.",
-      "zh": "仅在 Nuke（核子危机）地图上进行的死亡竞赛，作为地图轮换模式的单图变体。"
+      "en": "The free-for-all deathmatch played exclusively on Nuke.",
+      "zh": "仅在 Nuke（核子危机）地图上进行的死亡竞赛。"
      }
     },
     {
@@ -1342,7 +1342,7 @@
       "zh": "手机端限时抢购"
      },
      "desc": {
-      "en": "Uses an Android shopping app to buy every listed item in the right variant and price before deals sell out; points awarded per correct purchase.",
+      "en": "Uses an Android shopping app to buy every listed item in the right size, colour and price before deals sell out; points awarded per correct purchase.",
       "zh": "在安卓购物应用中，于售罄前按指定规格和价格抢购清单上的每件商品；每买对一件得分。"
      }
     },
