@@ -163,12 +163,12 @@
   // one suite = one tile: its cover task's clip (poster, plays on hover), name and task count; opens the suite's page
   function suiteCard(su) {
     var si = suiteInfo(su), id = suiteClip(su), c = S.byTask && S.byTask[id], k = suiteTasks(su).length + ((SU(su) || {}).upcoming || []).length;
-    return '<a class="su" href="' + esc(P.suite(su)) + '" data-su="' + esc(su) + '"><span class="sum">' + (c && c.poster ? '<img loading="lazy" decoding="async" alt="" src="' + esc(asset(c.poster)) + '">' + vid(c, true) : '<span class="noimg"></span>') +
+    return '<a class="su" href="' + esc(P.suite(su)) + '" data-su="' + esc(su) + '"><span class="sum">' + (c && c.poster ? '<img loading="lazy" alt="" src="' + esc(asset(c.poster)) + '">' + vid(c, true) : '<span class="noimg"></span>') +
       '</span><span class="sub2"><b>' + esc(t(si.name)) + '</b><i>' + esc(nTasks(k)) + "</i></span></a>";
   }
   function tkCard(id) {
     var d = TDx()[id] || {}, clip = S.byTask && S.byTask[id], tl = tallyL(tallyOf(id));
-    return '<a class="tk tkl" href="' + esc(P.task(id)) + '" data-id="' + esc(id) + '"><span class="tkm">' + (clip && clip.poster ? '<img loading="lazy" decoding="async" alt="" src="' + esc(asset(clip.poster)) + '">' + vid(clip, true) : '<span class="noimg"></span>') + "</span>" +
+    return '<a class="tk tkl" href="' + esc(P.task(id)) + '" data-id="' + esc(id) + '"><span class="tkm">' + (clip && clip.poster ? '<img loading="lazy" alt="" src="' + esc(asset(clip.poster)) + '">' + vid(clip, true) : '<span class="noimg"></span>') + "</span>" +
       '<span class="tkb"><b>' + esc(tdName(id)) + '</b><span class="tks1">' + esc(t(d.summary)) + "</span>" + (tl ? '<span class="tkc2"><i class="tly">' + esc(tl) + "</i></span>" : "") + "</span></a>";
   }
   // a ranked bar list: rows [{key, v (0-1), lo, hi, sub}] with the agent's colour; shared by the home board, suite and task results
