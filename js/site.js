@@ -484,10 +484,10 @@
     var i = ids.indexOf(id), prev = i > 0 ? ids[i - 1] : null, next = i < ids.length - 1 ? ids[i + 1] : null;
     var si = suiteInfo(rsu), clip = S.byTask && S.byTask[id];
     // the featured clip: the task's best round over every agent's trials (scripts/build_rounds.py); on the CS2 tasks a line
-    // under it names the round and its map
+    // under it names the map only (owner: no agent/round/score next to the featured clip)
     var fr = featuredRound(id);
     var media = clip && clip.mp4 ? '<div class="' + (clip.tall ? "vpt" : "vpv") + '"><video class="tdv" controls autoplay muted loop playsinline' + (clip.poster ? ' poster="' + esc(asset(clip.poster)) + '"' : "") + ' src="' + esc(asset(clip.mp4)) + '"></video></div>' +
-      (fr && fr.r.map ? '<p class="tdfc">' + esc(fmt("td_featured", { r: roundL(fr.r), a: agentName(fr.tr.agent) })) + "</p>" : "") : "";
+      (fr && fr.r.map ? '<p class="tdfc">' + esc(fmt("td_featured", { m: MAPS[fr.r.map] || fr.r.map })) + "</p>" : "") : "";
     function fact(k, v) { return v ? "<div><dt>" + esc(L(k)) + "</dt><dd>" + v + "</dd></div>" : ""; }
     var tg = d.tags || {};
     var facts = '<dl class="tdf">' + fact("td_suite", '<a href="' + esc(P.suite(rsu)) + '">' + esc(t(si.name)) + "</a>") + fact("f_cat", r.category ? esc(catName(r.category)) : "") +
