@@ -30,5 +30,45 @@
  "stage_hold": [
   "cs2-*",
   "dota2-*"
- ]
+ ],
+ "_clean": "scripts/clean_clips.py: the band of each featured clip kept on the site (fractions of the frame). The default bands cut the green capture frame, the harness status line and the key/mouse box in the top-right corner; tasks lists per-task overrides (y0, y1, cx) and fill boxes [x0, y0, x1, y1] where harness text is drawn into the game.",
+ "clean": {
+  "landscape": {
+   "y0": 0.135,
+   "y1": 0.997
+  },
+  "portrait": {
+   "y0": 0.06,
+   "y1": 0.997
+  },
+  "tasks": {
+   "ddnet-hook-it": {
+    "y0": 0.2
+   },
+   "fighter-*": {
+    "y1": 0.93
+   },
+   "robot-*": {
+    "y1": 0.915
+   },
+   "cs2-*": {
+    "y1": 0.962
+   },
+   "minecraft-*": {
+    "fill": [
+     [
+      0.28,
+      0.785,
+      0.72,
+      0.835
+     ]
+    ]
+   },
+   "dino-run": {
+    "y0": 0.17,
+    "y1": 0.83,
+    "cx": 0.34
+   }
+  }
+ }
 }

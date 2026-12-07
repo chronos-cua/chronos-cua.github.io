@@ -950,7 +950,7 @@
     "en": "Sharing a game with another evaluated agent as teammate or rival—spanning a shared kitchen, co-op Doom, paired Minecraft builds, deathmatch, and fighting.",
     "zh": "与另一个被测智能体同场互动，或为队友、或为对手：涵盖共享厨房、Doom 合作、Minecraft 双人建造、死斗与格斗。"
    },
-   "n_tasks": 8,
+   "n_tasks": 9,
    "tasks": [
     {
      "id": "kitchen-coop",
@@ -1322,7 +1322,7 @@
     "en": "Completing realistic jobs and errands in apps: calendars and expenses, live-coding interviews, flash sales, and a CCTV wall.",
     "zh": "在仿真应用中限时完成各类工作与日常事务：日程与报销、现场编程面试、限时抢购，以及监控墙值班。"
    },
-   "n_tasks": 19,
+   "n_tasks": 20,
    "tasks": [
     {
      "id": "flash-deals",
@@ -1724,7 +1724,7 @@
     "en": "Piloting a simulated robot arm, dog, drone, or humanoid via keyboard and mouse just like a remote operator (grocery sorting, LIBERO-Goal, humanoid goalkeeper).",
     "zh": "像远程操作员一样，通过键鼠操控仿真机械臂、机器狗、无人机或人形机器人（涵盖杂货分拣、LIBERO-Goal 基准任务及人形机器人守门）。"
    },
-   "n_tasks": 7,
+   "n_tasks": 6,
    "tasks": [
     {
      "id": "robot-dog-course",
@@ -1746,17 +1746,6 @@
      "desc": {
       "en": "Using the keyboard, the agent pilots a simulated Skydio X2 quadrotor through a circuit of gates set at varying heights; scored by gates passed in order.",
       "zh": "智能体通过键盘操控仿真 Skydio X2 四旋翼无人机，依次穿越不同高度组成的环形航门；按顺序穿过的航门数计分。"
-     }
-    },
-    {
-     "id": "robot-foosball",
-     "name": {
-      "en": "Robot Foosball",
-      "zh": "机器人桌上足球"
-     },
-     "desc": {
-      "en": "Using the keyboard, the agent controls the four motorized rods of a simulated foosball table one at a time against a scripted team; scored by goals scored minus goals conceded.",
-      "zh": "智能体通过键盘逐根操控仿真桌上足球台的四根电动球杆，与脚本控制的球队对决；按进球数减去失球数的净胜球计分。"
      }
     },
     {

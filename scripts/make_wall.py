@@ -31,14 +31,14 @@ PRIMARY = ["cs2-5v5-dust2", "dota2-vs-bots", "minecraft-zombie-arena", "dota2-la
            "minecraft-build", "doom-deathmatch", "robot-drone-gates", "cs2-5v5-inferno", "dota2-stack-camps",
            "ddnet-hook-it", "atari-ms-pacman", "robot-goalkeeper", "cs2-dm-nuke", "minecraft-techtree",
            "robot-humanoid-slalom", "fighter-vs-cpu", "cs2-5v5-mirage", "robot-dog-course", "doom-coop",
-           "atari-seaquest", "robot-table-soccer", "minecraft-coop-build", "doom-arena", "robot-libero-goals",
-           "cs2-5v5-nuke", "atari-qbert", "atari-enduro", "atari-battle-zone", "fighter-combo-trial", "cs2-5v5",
+           "atari-seaquest", "robot-table-soccer", "minecraft-coop-build", "robot-libero-goals",
+           "cs2-5v5-nuke", "atari-qbert", "atari-enduro", "atari-battle-zone", "fighter-versus", "cs2-5v5",
            "atari-montezuma", "atari-private-eye", "atari-frostbite", "atari-name-this-game", "atari-venture",
            "doom-coop-bot", "cs2-dm-inferno", "atari-asteroids", "atari-breakout", "cs2-dm-mirage", "cs2-dm-dust2", "cs2-dm",
            "minecraft-lumberjack", "minecraft-craft-rush", "minecraft-coop-build-bot", "doom-defend"]
 # tiles per task: the big 3D games and robots most, Atari a little less, the weaker scenes and desk apps least
-WEIGHT = {t: (6 if t.startswith("dota2") else 5 if t.startswith("cs2") else 4 if t.split("-")[0] in ("cs2", "minecraft", "doom", "robot", "fighter", "ddnet")
-              else 3) for t in PRIMARY}
+WEIGHT = {t: (6 if t.startswith("dota2") else 6 if t.startswith("cs2") else 5 if t.startswith("minecraft") else 4 if t.split("-")[0] in ("cs2", "minecraft", "doom", "robot", "fighter", "ddnet")
+              else 2) for t in PRIMARY}
 for t in ["minecraft-lumberjack", "minecraft-craft-rush", "minecraft-coop-build-bot", "doom-defend"]:
     WEIGHT[t] = 1
 SECONDARY = ["trading-terminal", "cctv-shift", "kline-trader", "options-desk", 
@@ -61,12 +61,20 @@ def ff(*args):
 
 
 def luma(t):
-    """Mean luma (0-255) of a clip, sampled at 1 fps on a small copy."""
+    """Per-second mean luma (0-255) of a clip, on a small copy."""
     out = subprocess.run(["nice", "-n", "15", "ffmpeg", "-v", "info", "-i", os.path.join(tasks_dir, t + ".mp4"), "-vf",
                           "fps=1,scale=160:-2,signalstats,metadata=print:key=lavfi.signalstats.YAVG", "-f", "null", "-"],
                          capture_output=True, text=True).stderr
     v = [float(l.split("=")[1]) for l in out.splitlines() if "YAVG=" in l]
-    return sum(v) / len(v) if v else 100.0
+    return v or [100.0]
+
+
+def segments(lum):
+    """SEGMENTS ordered brightest first, so a task's first tiles show its clearest stretch."""
+    def mean(s0):
+        w = lum[int(s0):int(s0 + DUR)] or lum
+        return sum(w) / len(w)
+    return sorted(SEGMENTS, key=lambda s0: -mean(s0))
 
 
 def layout(media, dark):
@@ -111,17 +119,19 @@ def layout(media, dark):
 
 def tile_filter(i, t, m, dark):
     portrait = m["h"] > m["w"]
-    g = "[%d:v]fps=%d,setpts=PTS-STARTPTS," % (i, FPS)
+    g = "[%d:v]fps=%d,setpts=PTS-STARTPTS," % (i, FPS)   # the clips are already cleaned (scripts/clean_clips.py)
     if portrait:  # a phone screen: fit the height, fill the sides with a blurred copy
         g += "split[a%d][b%d];[a%d]scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,boxblur=8:2[bg%d];" \
              "[b%d]scale=-2:%d[fg%d];[bg%d][fg%d]overlay=(W-w)/2:0," % (i, i, i, TW, TH, TW, TH, i, i, TH, i, i, i)
     else:
+        if t.startswith("robot-"):  # the robot screens keep their control panel on the right: show the scene (left 70%)
+            g += "crop=iw*0.7:ih:0:0,"
         g += "scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d," % (TW, TH, TW, TH)
     lum = dark.get(t)
     if lum is not None:  # lift shadows; stronger for the darkest clips
-        g += "eq=gamma=%.2f:saturation=1.2:contrast=1.04," % (1.25 + max(0, 50 - lum) / 80)
+        g += "eq=gamma=%.2f:saturation=1.28:contrast=1.05," % (1.25 + max(0, 50 - lum) / 80)
     else:
-        g += "eq=saturation=1.1,"
+        g += "eq=saturation=1.22:contrast=1.04:brightness=0.015,"
     return g + "format=yuv444p[t%d]" % i  # odd tile height: stack in 4:4:4, subsample once at the end
 
 
@@ -132,13 +142,13 @@ def block(br, bc, order, by, dark):
     mp4, jpg, tmp = (os.path.join(wall, name + e) for e in (".mp4", ".jpg", ".tmp.mp4"))
     ins = []
     for i, t in zip(cells, ids):   # the k-th tile of a task (in row-major order) plays the k-th segment of its clip
-        k = order[:i].count(t)   # the k-th tile of a task plays the k-th segment of its clip
-        ins += ["-ss", "%.2f" % SEGMENTS[k % len(SEGMENTS)], "-t", "%.2f" % DUR, "-i", os.path.join(tasks_dir, t + ".mp4")]
+        k = order[:i].count(t)   # the k-th tile of a task plays its k-th brightest segment
+        ins += ["-ss", "%.2f" % SEG[t][k % len(SEGMENTS)], "-t", "%.2f" % DUR, "-i", os.path.join(tasks_dir, t + ".mp4")]
     lay = "|".join("%d_%d" % (c * TW, r * TH) for r in range(BR) for c in range(BC))
     fg = ";".join(tile_filter(i, t, by[t], dark) for i, t in enumerate(ids))
     fg += ";" + "".join("[t%d]" % i for i in range(len(ids))) + "xstack=inputs=%d:layout=%s:fill=black,format=yuv420p[v]" % (len(ids), lay)
     ff(*ins, "-filter_complex", fg, "-map", "[v]", "-an", "-map_metadata", "-1", "-map_chapters", "-1",
-       "-c:v", "libx264", "-preset", "slow", "-crf", "40", "-g", str(FPS * 3), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+       "-c:v", "libx264", "-preset", "slow", "-crf", "38", "-g", str(FPS * 3), "-pix_fmt", "yuv420p", "-movflags", "+faststart",
        "-fflags", "+bitexact", tmp)
     ff("-i", tmp, "-map", "0", "-map_metadata", "-1", "-metadata:s:v", "encoder=", "-c", "copy",
        "-bsf:v", "filter_units=remove_types=6", "-movflags", "+faststart", "-fflags", "+bitexact", mp4)
@@ -157,6 +167,9 @@ def main():
     by = {m["task"]: m for m in media}
     with ThreadPoolExecutor(a.jobs) as ex:
         lum = dict(zip([t for t in by if t in PRIMARY + SECONDARY], ex.map(luma, [t for t in by if t in PRIMARY + SECONDARY])))
+    global SEG
+    SEG = {t: segments(v) for t, v in lum.items()}
+    lum = {t: sum(v) / len(v) for t, v in lum.items()}
     dark = {t: v for t, v in lum.items() if v < 60}
     order = layout(media, dark)
     for f in os.listdir(wall):

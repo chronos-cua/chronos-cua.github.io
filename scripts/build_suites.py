@@ -3,7 +3,7 @@
     python3 scripts/build_suites.py path/to/chronos-cua/docs/task_set.json
 
 Reads suite names and membership, each task's category and tally (scored / interface-check / not-counted) and the
-counts from task_set.json; cover order, cover task, large tiles and descriptions from scripts/suites_config.json.
+counts from task_set.json (less the tasks in suites_config.json "drop"); cover order, cover task, large tiles and descriptions from scripts/suites_config.json.
 Tasks in task_set.json without site data (new tasks) are listed per suite under "upcoming". Tasks the site has but
 task_set.json does not (retired or merged away) are removed from data/tasks.json, task_details.json, task_media.json
 and the content taxonomy, and every remaining task takes its category from task_set.json.
@@ -24,8 +24,14 @@ ts = load(sys.argv[1])
 cfg = load(P("scripts", "suites_config.json"))
 tasks_doc = load(P("data", "tasks.json"))
 site = tasks_doc["tasks"]
-by_task = {t["task"]: t for t in ts["tasks"]}
 ts_suites = {s["id"]: s for s in ts["suites"]}
+# tasks the site leaves out although the task set still lists them (suites_config.json "drop"): treated as retired
+for t in [x for x in ts["tasks"] if x["task"] in cfg.get("drop", [])]:
+    ts["tasks"].remove(t)
+    ts["counts"][t["tally"]] -= 1
+    ts["counts"]["task_directories"] -= 1
+    ts_suites[t["suite"]][t["tally"]] -= 1
+by_task = {t["task"]: t for t in ts["tasks"]}
 
 # prune retired / merged tasks and sync categories
 gone = sorted(t for t in site if t not in by_task)

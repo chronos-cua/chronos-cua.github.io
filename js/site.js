@@ -166,10 +166,20 @@
     return '<a class="su" href="' + esc(P.suite(su)) + '" data-su="' + esc(su) + '"><span class="sum">' + (c && c.poster ? '<img loading="lazy" alt="" src="' + esc(asset(c.poster)) + '">' + vid(c, true) : '<span class="noimg"></span>') +
       '</span><span class="sub2"><b>' + esc(t(si.name)) + '</b><i>' + esc(nTasks(k)) + "</i></span></a>";
   }
+  // a not-counted variant of a task (e.g. one CS2 map of the map-rotation task) folds under its parent in task grids
+  function parentOf(id) {
+    if (tallyOf(id) !== "not-counted") return null;
+    var su = suiteOf(id), best = null;
+    suiteTasks(su).forEach(function (p) { if (p !== id && id.indexOf(p + "-") === 0 && tallyOf(p) !== "not-counted" && (!best || p.length > best.length)) best = p; });
+    return best;
+  }
+  function variantsOf(id) { return suiteTasks(suiteOf(id)).filter(function (x) { return parentOf(x) === id; }); }
+  function topLevel(ids) { return ids.filter(function (x) { var p = parentOf(x); return !p || ids.indexOf(p) < 0; }); }
   function tkCard(id) {
-    var d = TDx()[id] || {}, clip = S.byTask && S.byTask[id], tl = tallyL(tallyOf(id));
+    var d = TDx()[id] || {}, clip = S.byTask && S.byTask[id], tl = tallyL(tallyOf(id)), nv = variantsOf(id).length;
+    if (nv) tl = fmt(nv === 1 ? "tk_var1" : "tk_varn", { n: nv });
     return '<a class="tk tkl" href="' + esc(P.task(id)) + '" data-id="' + esc(id) + '"><span class="tkm">' + (clip && clip.poster ? '<img loading="lazy" alt="" src="' + esc(asset(clip.poster)) + '">' + vid(clip, true) : '<span class="noimg"></span>') + "</span>" +
-      '<span class="tkb"><b>' + esc(tdName(id)) + '</b><span class="tks1">' + esc(t(d.summary)) + "</span>" + (tl ? '<span class="tkc2"><i class="tly">' + esc(tl) + "</i></span>" : "") + "</span></a>";
+      '<span class="tkb"><b>' + esc(tdName(id)) + '</b><span class="tks1">' + esc(t(d.summary)) + "</span>" + '<span class="tkc2">' + (tl ? '<i class="tly">' + esc(tl) + "</i>" : "") + "</span>" + "</span></a>";
   }
   // a ranked bar list: rows [{key, v (0-1), lo, hi, sub}] with the agent's colour; shared by the home board, suite and task results
   function bars(rows, opts) {
@@ -195,7 +205,7 @@
     var full = t(((S.D.content && S.D.content.meta) || {}).title) || "ChronOS: Real-Time Computer Use at the Human Interface";
     var mm = full.match(/^\s*[^:：]+\s*[:：]\s*(.+)$/), sub = mm ? mm[1] : "";
     var btns = linkBtns(true) + '<a class="btn" href="' + esc(P.lb()) + '">' + IC.lb + esc(L("hero_lb")) + "</a>" +
-      '<a class="btn" href="' + esc(P.tasks()) + '">' + IC.grid + esc(L("hero_tasks")) + "</a>";
+      '<a class="btn" href="' + esc(P.suites()) + '">' + IC.grid + esc(L("hero_suites")) + "</a>";
     return '<section class="hero" id="top">' + heroWall() +
       '<div class="hero-c"><h1 class="title">Chron<em>OS</em>' + (sub ? '<span class="lede">' + esc(sub) + "</span>" : "") + "</h1>" +
       '<div class="btns">' + btns + "</div></div></section>";
@@ -253,7 +263,7 @@
     var ids = liveTasks(), D = TDx();
     var cats = U.cat_order.map(function (c) {
       var n = ids.filter(function (id) { return catOf(id) === c; }).length;
-      return n ? '<div class="dvc"><b>' + esc(catName(c)) + "</b><i>" + esc(nTasks(n)) + "</i></div>" : "";
+      return n ? '<div class="dvc"><b>' + esc(catName(c)) + "</b><i>" + n + "<small>" + esc(nTasks(n).replace(/^\d+\s*/, "")) + "</small></i></div>" : "";
     }).join("");
     function axis(key, k, multi) {
       var cnt = {}, tot = 0;
@@ -367,13 +377,13 @@
     var M = meanRel(ids), res = bars(AG().map(function (a) { var o = M[a.key]; return { key: a.key, v: o ? o.v : null }; }), { cls: "sb" });
     return '<header class="phead suh"><div class="in"><div class="suhg"><div>' + crumb([[L("td_back"), P.suites()], [t(si.name)]]) +
       '<p class="eb">' + esc(L("su_eb")) + '</p><h1 class="h2">' + esc(t(si.name)) + "</h1>" + (si.desc ? '<p class="sub">' + esc(t(si.desc)) + "</p>" : "") + facts + "</div>" +
-      (c ? '<div class="sucov"><video class="tdv" muted loop autoplay playsinline poster="' + esc(asset(c.poster)) + '" src="' + esc(asset(c.mp4)) + '"></video><p class="figcap"><a class="lnk" href="' + esc(P.task(id)) + '">' + esc(tdName(id)) + " →</a></p></div>" : "") +
+      (c ? '<div class="sucov"><div class="vpv"><video class="tdv" muted loop autoplay playsinline poster="' + esc(asset(c.poster)) + '" src="' + esc(asset(c.mp4)) + '"></video></div><p class="figcap"><a class="lnk" href="' + esc(P.task(id)) + '">' + esc(tdName(id)) + " →</a></p></div>" : "") +
       "</div></div></header>" +
       (res ? '<section class="sec tight" id="results"><div class="in">' + sechead("", esc(L("su_results")), fmt("su_results_sub", { n: nS })) + res + more(P.lb("by-suite"), L("lb_full")) + "</div></section>" : "") +
       '<section class="sec" id="tasks"><div class="in">' + sechead("", esc(L("su_tasks")), nTasks(ids.length + up.length)) +
-      '<div class="tks">' + ids.map(tkCard).join("") + up.map(function (u) {
-        return '<span class="tk tkup"><span class="tkm"><span class="noimg"></span></span><span class="tkb"><b>' + esc(t(u.name)) + '</b><span class="tkc2">' + esc(L("vw_upcoming")) + (tallyL(u.tally) ? " · " + esc(tallyL(u.tally)) : "") + "</span></span></span>";
-      }).join("") + "</div>" + pager(prev, next, "su_prev", "su_next", (i + 1) + " / " + ss.length) + "</div></section>";
+      '<div class="tks">' + topLevel(ids).map(tkCard).join("") + "</div>" +
+      // tasks without a recorded round yet: one plain line under the grid, not empty cards
+      (up.length ? '<p class="tkupl"><b>' + esc(L("su_upnext")) + "</b> " + up.map(function (u) { return esc(t(u.name)); }).join(" · ") + "</p>" : "") + pager(prev, next, "su_prev", "su_next", (i + 1) + " / " + ss.length) + "</div></section>";
   }
 
   /* ---------- tasks page: every task, with a search box and filters (category, suite, scoring) ---------- */
@@ -398,8 +408,8 @@
     });
   }
   function drawTasks() {
-    var ids = taskMatches();
-    $("#tkn").textContent = fmt("tk_n", { n: ids.length, all: totals().live });
+    var all = taskMatches(), ids = S.tf.q ? all : topLevel(all);   // map variants fold under their parent unless searching
+    $("#tkn").textContent = fmt("tk_n", { n: all.length, all: totals().live });
     $("#tkgrid").innerHTML = ids.length ? ids.map(tkCard).join("") : '<p class="empty">' + esc(L("tk_none")) + "</p>";
     observe($("#tkgrid")); wireHover($("#tkgrid"));
     var f = S.tf, p = new URLSearchParams(); if (f.q) p.set("q", f.q); if (f.s) p.set("s", f.s);
@@ -472,7 +482,7 @@
     var i = ids.indexOf(id), prev = i > 0 ? ids[i - 1] : null, next = i < ids.length - 1 ? ids[i + 1] : null;
     var si = suiteInfo(rsu), clip = S.byTask && S.byTask[id];
     // the featured clip: the task's best round over every agent's trials (scripts/build_rounds.py), shown without a caption
-    var media = clip && clip.mp4 ? '<video class="tdv" controls autoplay muted loop playsinline' + (clip.poster ? ' poster="' + esc(asset(clip.poster)) + '"' : "") + ' src="' + esc(asset(clip.mp4)) + '"></video>' : "";
+    var media = clip && clip.mp4 ? '<div class="' + (clip.tall ? "vpt" : "vpv") + '"><video class="tdv" controls autoplay muted loop playsinline' + (clip.poster ? ' poster="' + esc(asset(clip.poster)) + '"' : "") + ' src="' + esc(asset(clip.mp4)) + '"></video></div>' : "";
     function fact(k, v) { return v ? "<div><dt>" + esc(L(k)) + "</dt><dd>" + v + "</dd></div>" : ""; }
     var tg = d.tags || {};
     var facts = '<dl class="tdf">' + fact("td_suite", '<a href="' + esc(P.suite(rsu)) + '">' + esc(t(si.name)) + "</a>") + fact("f_cat", r.category ? esc(catName(r.category)) : "") +
@@ -487,9 +497,16 @@
     return '<section class="sec tp td"><div class="in">' + crumb([[L("td_back"), P.suites()], [t(si.name), P.suite(rsu)], [tdName(id)]]) +
       '<h1 class="h2">' + esc(tdName(id)) + '</h1><p class="sub">' + esc(t(d.summary)) + "</p>" +
       '<div class="tdtop"><div class="tdmedia">' + media + "</div>" + facts + "</div>" +
+      variantLine(id) +
       '<div class="tdbody">' + block("td_overview", "overview") + block("td_observe", "observe") + block("td_act", "act") + block("td_scoring", "scoring") + block("td_setup", "setup") + "</div>" +
       (res ? '<section class="tdres"><h3>' + esc(L("td_results")) + '</h3><p class="note">' + esc(L("td_results_sub")) + "</p>" + res + "</section>" : "") +
       '<div id="rnslot">' + trialsBlock(id) + "</div>" + pn + "</div></section>";
+  }
+  function variantLine(id) {
+    var v = variantsOf(id), p = parentOf(id);
+    if (v.length) return '<p class="tdvar">' + esc(L("td_variants")) + " " + v.map(function (x) { return '<a href="' + esc(P.task(x)) + '">' + esc(tdName(x)) + "</a>"; }).join(" · ") + "</p>";
+    if (p) return '<p class="tdvar">' + esc(L("td_variant_of")) + ' <a href="' + esc(P.task(p)) + '">' + esc(tdName(p)) + "</a></p>";
+    return "";
   }
   function runPage(slug) {
     var f = findRun(slug);
