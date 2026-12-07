@@ -1,8 +1,8 @@
 {
  "meta": {
   "title": {
-   "en": "ChronOS: Real-Time Programming Through Human Interface Devices",
-   "zh": "ChronOS：通过人机接口设备的实时编程"
+   "en": "ChronOS: Real-Time Computer Use at the Human Interface",
+   "zh": "ChronOS：人机接口上的实时计算机使用"
   },
   "subtitle": {
    "en": "A benchmark of {scored} scored computer-use tasks where coding agents work strictly through a human screen and input devices",

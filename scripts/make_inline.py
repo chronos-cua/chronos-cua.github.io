@@ -2,7 +2,7 @@
 Run from the repo root after changing anything in data/:  python3 scripts/make_inline.py"""
 import json, os
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-names = ["content", "short", "leaderboard", "findings_detail", "manifest", "manifest_b", "figures", "tasks", "task_media", "task_details", "suites"]
+names = ["content", "short", "leaderboard", "findings_detail", "manifest", "manifest_b", "figures", "tasks", "task_media", "task_details", "suites", "runs"]
 out = {}
 for n in names:
     p = os.path.join(root, "data", n + ".json")
