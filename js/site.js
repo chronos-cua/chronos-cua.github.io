@@ -208,7 +208,7 @@
     // the middle block columns load first; with more than two block columns the outer ones load lazily (off-screen on phones)
     var blocks = W.blocks.map(function (b, i) {
       var outer = nbc > 2 && (i % nbc === 0 || i % nbc === nbc - 1);
-      return '<div class="wbk"><img alt="" ' + (outer ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async" src="' + BASE + "assets/wall/" + b + '.jpg"><video class="wv" muted loop playsinline preload="none" data-src="' + BASE + "assets/wall/" + b + '.mp4"></video></div>';
+      return '<div class="wbk"><img alt="" ' + (outer ? 'loading="lazy"' : 'fetchpriority="high"') + ' src="' + BASE + "assets/wall/" + b + '.jpg"><video class="wv" muted loop playsinline preload="none" data-src="' + BASE + "assets/wall/" + b + '.mp4"></video></div>';
     }).join("");
     var tiles = W.tiles.map(function (id, i) {
       var r = Math.floor(i / W.cols), c = i % W.cols, q = r >= Qz[0] && r <= Qz[1] && c >= Qz[2] && c <= Qz[3];
