@@ -215,8 +215,6 @@ window.LDB_UI = {
   /* Suites (names, grouping, cover clip, order) live in data/suites.json. */
   /* tasks retired from the benchmark: list ids here to drop them from suite tiles, counts and the task browser */
   U.retired_tasks = [];
-  /* hero tiles whose footage is intrinsically dark; they get a mild brightness lift (css: .wall .tile.lift) */
-  U.hero_dark = ["dota2-vs-bots", "atari-ms-pacman", "iv-backprop", "snake"];
   U.teaser_tasks = { cs2: "cs2-5v5-dust2", dota2: "dota2-vs-bots", minecraft: "minecraft-zombie-arena",
     reflex2d: "platformer", game3d: "doom-arena", planning: "tetris", multiagent: "kitchen-coop", money: "kline-trader",
     conversation: "mock-interview", work: "oncall-incident", tests: "hb-aim", robot: "robot-foosball" };
