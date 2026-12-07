@@ -36,12 +36,12 @@
 
 First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.
 
-- Counter-Strike 2: 5v5 with bot teammates, map rotation (cs2-5v5): CS2 5v5 on rotating maps: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5
+- Counter-Strike 2: 5v5 with bot teammates, map rotation (cs2-5v5): CS2 5v5 on rotating maps (Dust II, Mirage, Inferno, Nuke), a different map each round. https://chronos-cua.github.io/task/?t=cs2-5v5
 - Counter-Strike 2: 5v5 with bot teammates, Dust II (cs2-5v5-dust2, not counted): CS2 5v5 on Dust II: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-dust2
 - Counter-Strike 2: 5v5 with bot teammates, Inferno (cs2-5v5-inferno, not counted): CS2 5v5 on Inferno: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-inferno
 - Counter-Strike 2: 5v5 with bot teammates, Mirage (cs2-5v5-mirage, not counted): CS2 5v5 on Mirage: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-mirage
 - Counter-Strike 2: 5v5 with bot teammates, Nuke (cs2-5v5-nuke, not counted): CS2 5v5 on Nuke: a fast bomb match with four bot teammates. https://chronos-cua.github.io/task/?t=cs2-5v5-nuke
-- Counter-Strike 2: deathmatch, map rotation (cs2-dm): CS2 deathmatch on rotating maps: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm
+- Counter-Strike 2: deathmatch, map rotation (cs2-dm): CS2 deathmatch on rotating maps (Dust II, Mirage, Inferno, Nuke), a different map each round. https://chronos-cua.github.io/task/?t=cs2-dm
 - Counter-Strike 2: deathmatch, Dust II (cs2-dm-dust2, not counted): CS2 deathmatch on Dust II: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm-dust2
 - Counter-Strike 2: deathmatch, Inferno (cs2-dm-inferno, not counted): CS2 deathmatch on Inferno: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm-inferno
 - Counter-Strike 2: deathmatch, Mirage (cs2-dm-mirage, not counted): CS2 deathmatch on Mirage: a free-for-all against nine bots. https://chronos-cua.github.io/task/?t=cs2-dm-mirage

@@ -921,8 +921,8 @@
  },
  "cs2-5v5": {
   "summary": {
-   "en": "CS2 5v5 on rotating maps: a fast bomb match with four bot teammates.",
-   "zh": "智能体与四名人机队友组队，在轮换地图上打一场快节奏的 CS2 5v5 爆破对局。"
+   "en": "CS2 5v5 on rotating maps (Dust II, Mirage, Inferno, Nuke), a different map each round.",
+   "zh": "CS2 5v5 轮换地图（Dust II、Mirage、Inferno、Nuke），每轮换一张地图。"
   },
   "overview": {
    "en": "The agent plays a 5v5 bomb-defusal match of Counter-Strike 2 as a terrorist alongside four bot teammates against five CT bots that rush the attackers every round. There is no economy: everyone starts each short round (at most 75 seconds) with a rifle and armor, and one terrorist carries the bomb. Fights break out within seconds and are decided in fractions of a second, so the agent has to spot, aim and fire faster than it can deliberate. Each scored round is played on a different map from the pool of Dust II, Mirage, Inferno and Nuke, so the agent cannot rely on one layout.",
@@ -1051,8 +1051,8 @@
  },
  "cs2-dm": {
   "summary": {
-   "en": "CS2 deathmatch on rotating maps: a free-for-all against nine bots.",
-   "zh": "智能体在轮换地图上与九名人机展开 CS2 个人死亡竞赛。"
+   "en": "CS2 deathmatch on rotating maps (Dust II, Mirage, Inferno, Nuke), a different map each round.",
+   "zh": "CS2 死亡竞赛轮换地图（Dust II、Mirage、Inferno、Nuke），每轮换一张地图。"
   },
   "overview": {
    "en": "The agent joins a free-for-all Counter-Strike 2 deathmatch against nine bots, where every player is an enemy and the bots also fight each other. Everyone carries a rifle and armor with unlimited ammo, players respawn instantly at random spots, so threats can appear from any direction at any moment and duels are won or lost in fractions of a second. Each scored round is played on a different map from the pool of Dust II, Mirage, Inferno and Nuke.",

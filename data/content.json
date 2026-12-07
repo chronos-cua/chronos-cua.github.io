@@ -586,11 +586,11 @@
     {
      "id": "cs2-5v5",
      "name": {
-      "en": "CS2 5v5",
-      "zh": "CS2 5v5 团队对战"
+      "en": "CS2 5v5: rotating maps",
+      "zh": "CS2 5v5 团队对战：轮换地图"
      },
      "desc": {
-      "en": "The agent plays a 5v5 Counter-Strike 2 match with four bot teammates against bots across a rotation of maps. Score: damage dealt divided by 100, plus 2 points per bomb planted.",
+      "en": "The agent plays a 5v5 Counter-Strike 2 match with four bot teammates against bots on rotating maps (Dust II, Mirage, Inferno, Nuke), a different map each round. Score: damage dealt divided by 100, plus 2 points per bomb planted.",
       "zh": "智能体与四名人机队友组队，在轮换地图中与人机展开 CS2 5v5 对战；得分为造成的总伤害除以 100，每成功安放一枚炸弹额外加 2 分。"
      }
     },
@@ -641,11 +641,11 @@
     {
      "id": "cs2-dm",
      "name": {
-      "en": "CS2 Deathmatch",
-      "zh": "CS2 死亡竞赛"
+      "en": "CS2 Deathmatch: rotating maps",
+      "zh": "CS2 死亡竞赛：轮换地图"
      },
      "desc": {
-      "en": "The agent competes in a free-for-all Counter-Strike 2 deathmatch across a rotation of maps, where every other player is an enemy. Score: kills minus deaths.",
+      "en": "The agent competes in a free-for-all Counter-Strike 2 deathmatch on rotating maps (Dust II, Mirage, Inferno, Nuke), a different map each round, where every other player is an enemy. Score: kills minus deaths.",
       "zh": "智能体在轮换地图中参加 CS2 个人死亡竞赛，场上所有其他玩家均为敌人；得分为击杀数减去死亡数。"
      }
     },
