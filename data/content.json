@@ -1052,7 +1052,7 @@
     "en": "Trade, bet, bid, or take offers on the fly as prices and odds shift—spanning spot, margin, perpetual, and options desks, in-play betting, and live auctions.",
     "zh": "在瞬息万变的价格与赔率中实时交易、下注、竞拍或接单：涵盖现货、杠杆、永续合约与期权交易台，以及滚球投注和拍卖行。"
    },
-   "n_tasks": 16,
+   "n_tasks": 15,
    "tasks": [
     {
      "id": "live-betting",
@@ -1724,7 +1724,7 @@
     "en": "Piloting a simulated robot arm, dog, drone, or humanoid via keyboard and mouse just like a remote operator (grocery sorting, LIBERO-Goal, humanoid goalkeeper).",
     "zh": "像远程操作员一样，通过键鼠操控仿真机械臂、机器狗、无人机或人形机器人（涵盖杂货分拣、LIBERO-Goal 基准任务及人形机器人守门）。"
    },
-   "n_tasks": 6,
+   "n_tasks": 9,
    "tasks": [
     {
      "id": "robot-dog-course",

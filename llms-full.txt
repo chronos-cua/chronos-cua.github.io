@@ -4,7 +4,7 @@
 
 ## In numbers
 
-- 110 scored tasks in 18 suites (141 tasks in the task set, counting interface checks and not-counted variants), 9 capability categories; 119 tasks have recorded trials.
+- 112 scored tasks in 18 suites (142 tasks in the task set, counting interface checks and not-counted variants), 9 capability categories; 119 tasks have recorded trials.
 - 9 coding agents (model + harness), 1,146 trials, 3,391 recorded rounds.
 - The leaderboard ranks agents by relative score over the 92 tasks in the current leaderboard: an agent's expected share of wins against the others.
 
@@ -32,7 +32,7 @@
 
 ## Suites and tasks
 
-### First-Person Shooters (16 tasks) - https://chronos-cua.github.io/suite/?s=fps
+### FPS (16 tasks) - https://chronos-cua.github.io/suite/?s=fps
 
 First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.
 
@@ -53,7 +53,7 @@ First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arena
 - Doom: deathmatch (doom-deathmatch): Two agents and four built-in bots fight one Doom deathmatch in a competition maze map. https://chronos-cua.github.io/task/?t=doom-deathmatch
 - Counter-Strike 2: vs bots (cs2-vs-bots, new task)
 
-### Strategy & MOBA (4 tasks) - https://chronos-cua.github.io/suite/?s=strategy
+### MOBA (4 tasks) - https://chronos-cua.github.io/suite/?s=strategy
 
 Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.
 
@@ -62,7 +62,7 @@ Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing a
 - Dota 2: vs bots (dota2-vs-bots): The agent plays Sniper in a 5v5 Dota 2 match against hard bots, farming creeps and hunting heroes. https://chronos-cua.github.io/task/?t=dota2-vs-bots
 - Dota 2: 1v1 mid (dota2-1v1-mid, new task)
 
-### Sandbox & Survival (7 tasks) - https://chronos-cua.github.io/suite/?s=sandbox
+### Sandbox (7 tasks) - https://chronos-cua.github.io/suite/?s=sandbox
 
 Minecraft: building, crafting, gathering and surviving, alone or with a partner.
 
@@ -74,7 +74,7 @@ Minecraft: building, crafting, gathering and surviving, alone or with a partner.
 - Minecraft: build together (minecraft-coop-build): Two agents build wool blueprints together in Minecraft, each holding half the colors and coordinating by chat. https://chronos-cua.github.io/task/?t=minecraft-coop-build
 - Minecraft: build together with a scripted partner (minecraft-coop-build-bot): The agent builds wool blueprints in Minecraft with a scripted partner that holds the other half of the colors. https://chronos-cua.github.io/task/?t=minecraft-coop-build-bot
 
-### Play Machine (6 tasks) - https://chronos-cua.github.io/suite/?s=robot
+### Play Machine (9 tasks) - https://chronos-cua.github.io/suite/?s=robot
 
 Simulated robots driven live through a teleoperation screen: legs, drones, arms and table games.
 
@@ -84,8 +84,11 @@ Simulated robots driven live through a teleoperation screen: legs, drones, arms 
 - Humanoid slalom (humanoid robot) (robot-humanoid-slalom): Walk a simulated Unitree G1 humanoid through a cone slalom, passing each cone on its side. https://chronos-cua.github.io/task/?t=robot-humanoid-slalom
 - LIBERO goals (robot arm) (robot-libero-goals): Teleoperate a simulated Franka arm through LIBERO-Goal's kitchen-table goals, one after another. https://chronos-cua.github.io/task/?t=robot-libero-goals
 - Table soccer (robot arm) (robot-table-soccer): Drive a paddle-holding Sawyer arm to shoot a ball past a sweeping keeper bar into the goal. https://chronos-cua.github.io/task/?t=robot-table-soccer
+- Robot boxing (humanoid robot) (robot-boxing, new task)
+- Excavator loading (hydraulic excavator) (robot-excavator, new task)
+- RC racing (1/10 race car) (robot-rc-racing, new task)
 
-### Trading & Betting (19 tasks) - https://chronos-cua.github.io/suite/?s=trading
+### Trading & Betting (17 tasks) - https://chronos-cua.github.io/suite/?s=trading
 
 Trading, execution and betting desks on replayed intraday prices and live matches.
 
@@ -104,12 +107,10 @@ Trading, execution and betting desks on replayed intraday prices and live matche
 - Trading desk: market watch (market-watch): Minds an absent trader's crypto account on a replayed real day, executing and reporting standing orders when triggered. https://chronos-cua.github.io/task/?t=market-watch
 - Halyard: trade surveillance (trade-surveillance): Watches live order flow and opens a case for each abuse pattern in the firm's policy, ignoring look-alikes. https://chronos-cua.github.io/task/?t=trade-surveillance
 - Trading pit: one market, three agents (trading-pit, new task, not counted)
-- Live replay: three sports (live-replay, new task, not counted)
 - Live replay: CS2 (live-replay-cs2, new task)
-- Live replay: basketball (live-replay-nba, new task)
-- Live replay: football (live-replay-soccer, new task)
+- Live replay: Dota 2 (live-replay-dota2, new task)
 
-### Fighting Games (3 tasks) - https://chronos-cua.github.io/suite/?s=fighting
+### Fighting (3 tasks) - https://chronos-cua.github.io/suite/?s=fighting
 
 A 2D fighting game where inputs are read frame by frame: combos, CPU fights and agent-versus-agent bouts.
 
@@ -117,7 +118,7 @@ A 2D fighting game where inputs are read frame by frame: combos, CPU fights and 
 - Fighter vs CPU (Ikemen GO) (fighter-vs-cpu): Fight Ikemen GO's level-5 CPU fight after fight, dealing damage and winning by KO. https://chronos-cua.github.io/task/?t=fighter-vs-cpu
 - Fighter versus (Ikemen GO, two agents) (fighter-versus): Two agents duel in a 2D fighting game over netplay, scoring one point per KO win. https://chronos-cua.github.io/task/?t=fighter-versus
 
-### Platformers & Runners (4 tasks) - https://chronos-cua.github.io/suite/?s=platformer
+### Platformer (4 tasks) - https://chronos-cua.github.io/suite/?s=platformer
 
 Running, jumping and grappling through levels, from a side-scrolling platformer and an endless runner to DDNet maps.
 
@@ -126,7 +127,7 @@ Running, jumping and grappling through levels, from a side-scrolling platformer 
 - Flappy Bird (flappy-bird): Flap a falling bird through pipe gaps that scroll faster and narrow as the run goes on. https://chronos-cua.github.io/task/?t=flappy-bird
 - Platformer (Mario-like) (platformer): Run and jump through generated Mario-style levels to each flag, collecting coins and stomping enemies. https://chronos-cua.github.io/task/?t=platformer
 
-### Puzzle Games (4 tasks) - https://chronos-cua.github.io/suite/?s=puzzle
+### Puzzle (4 tasks) - https://chronos-cua.github.io/suite/?s=puzzle
 
 Falling blocks, minefields and chess puzzles solved against a time limit.
 
@@ -135,7 +136,7 @@ Falling blocks, minefields and chess puzzles solved against a time limit.
 - Puzzle storm (puzzle-storm): Race a three-minute clock to solve as many Lichess puzzles of rising difficulty as possible. https://chronos-cua.github.io/task/?t=puzzle-storm
 - Tetris (tetris): Place falling tetrominoes on a 10×20 board to clear lines before the stack reaches the top. https://chronos-cua.github.io/task/?t=tetris
 
-### Arcade & Rhythm Games (9 tasks) - https://chronos-cua.github.io/suite/?s=arcade
+### Arcade (9 tasks) - https://chronos-cua.github.io/suite/?s=arcade
 
 Fast arcade games and drills: paddles, bullets, snakes, mazes, rhythm lanes and targets.
 
@@ -149,7 +150,7 @@ Fast arcade games and drills: paddles, bullets, snakes, mazes, rhythm lanes and 
 - Dark arena (dark-arena, new task)
 - Snake with remapped keys (snake-remap, new task)
 
-### Simulation & Management (3 tasks) - https://chronos-cua.github.io/suite/?s=simulation
+### Simulation (3 tasks) - https://chronos-cua.github.io/suite/?s=simulation
 
 A shared kitchen run with a partner and an air-traffic radar to keep moving safely.
 
