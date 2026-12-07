@@ -126,9 +126,9 @@ def main():
         "its speakers and act through mouse and keyboard (touch and voice where a task has them), on tasks that keep running in "
         "real time. The agent decides how to play: directly, through programs it writes, or through models it trains.\n\n"
         "## In numbers\n\n"
-        "- %d tasks in %d suites (%d scored; the others are interface checks or not counted), %d capability categories; %d of the tasks have recorded trials.\n"
+        "- %d scored tasks in %d suites (%d tasks in the task set, counting interface checks and not-counted variants), %d capability categories; %d tasks have recorded trials.\n"
         "- %d coding agents (model + harness), %s trials, %s recorded rounds.\n"
-        "- The leaderboard ranks agents by relative score over %d tasks: an agent's expected share of wins against the others.\n\n"
+        "- The leaderboard ranks agents by relative score over the %d tasks in the current leaderboard: an agent's expected share of wins against the others.\n\n"
         "## Leaderboard\n\n%s\n\n"
         "## Pages\n\n"
         "- Home: %s\n- Leaderboard (overall, by category, suite by suite, figures, findings): %sleaderboard/\n"
@@ -136,7 +136,7 @@ def main():
         "- Tasks (search and filters): %stasks/ ; one task (description, scoring, best round, every trial): %stask/?t=<task id>\n"
         "- One trial, round by round: %srun/?r=<trial id>\n- How it works (framework, method, citation): %show/\n"
         "- Every suite and task in text: %sllms-full.txt\n"
-    ) % (TITLE, n_all, len(suites), n_scored, len(lb.get("categories", {})), len(live), len(agents), "{:,}".format(n_trials), "{:,}".format(n_rounds),
+    ) % (TITLE, n_scored, len(suites), n_all, len(lb.get("categories", {})), len(live), len(agents), "{:,}".format(n_trials), "{:,}".format(n_rounds),
          lb.get("tasks_summed", len(scored)), board, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE)
     open(os.path.join(root, "llms.txt"), "w", encoding="utf-8").write(head)
     full = [head, "\n## Suites and tasks\n"]

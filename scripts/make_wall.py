@@ -20,30 +20,30 @@ COLS, ROWS = 16, 12        # about 13 x 11 of them show on a 1440 x 900 screen, 
 BC, BR = 4, 6              # block = BC x BR tiles = one video
 TW, TH = 240, 180          # tile size in the encoded video (4:3, cropped from the middle of the 16:9 clip)
 DUR, FPS = 6.0, 10
-SEGMENTS = [3.0, 0.5, 6.0, 1.75, 4.5, 5.25]   # clip start (s) of a task's 1st, 2nd, ... tile
+SEGMENTS = [3.0, 0.5, 6.0, 1.75, 4.5, 5.25, 2.4]   # clip start (s) of a task's 1st, 2nd, ... tile
 QUIET = (4, 7, 4, 11)      # rows r0..r1, cols c0..c1 under the title (dimmed by its scrim)
 EDGE = (0, ROWS - 1)       # rows off-screen on most desktops: the weaker scenes go there
 
-# Only real software and games go on the wall (owner, 12-07): commercial and open-source games, real Atari ROMs, robot
+# Only real software and games go on the wall (owner, 12-07; the stick-figure fighter, Asteroids, the table-soccer sim and the
+# white phone apps came off after review): commercial and open-source games, real Atari ROMs, robot
 # simulators, the Android emulator and the polished desk apps. The simple hand-made arcade clones, the cognitive-test
 # boards and the form-like apps stay off it. Weight = how many tiles a task may take; repeats use different clip segments.
 PRIMARY = ["cs2-5v5-dust2", "dota2-vs-bots", "minecraft-zombie-arena", "dota2-last-hit",
            "minecraft-build", "doom-deathmatch", "robot-drone-gates", "cs2-5v5-inferno", "dota2-stack-camps",
            "ddnet-hook-it", "atari-ms-pacman", "robot-goalkeeper", "cs2-dm-nuke", "minecraft-techtree",
            "robot-humanoid-slalom", "fighter-vs-cpu", "cs2-5v5-mirage", "robot-dog-course", "doom-coop",
-           "atari-seaquest", "robot-table-soccer", "minecraft-coop-build", "robot-libero-goals",
-           "cs2-5v5-nuke", "atari-qbert", "atari-enduro", "atari-battle-zone", "fighter-versus", "cs2-5v5",
+           "atari-seaquest", "minecraft-coop-build", "robot-libero-goals",
+           "cs2-5v5-nuke", "atari-qbert", "atari-enduro", "atari-battle-zone", "cs2-5v5",
            "atari-montezuma", "atari-private-eye", "atari-frostbite", "atari-name-this-game", "atari-venture",
-           "doom-coop-bot", "cs2-dm-inferno", "atari-asteroids", "atari-breakout", "cs2-dm-mirage", "cs2-dm-dust2", "cs2-dm",
+           "doom-coop-bot", "cs2-dm-inferno", "atari-breakout", "cs2-dm-mirage", "cs2-dm-dust2", "cs2-dm",
            "minecraft-lumberjack", "minecraft-craft-rush", "minecraft-coop-build-bot", "doom-defend"]
 # tiles per task: the big 3D games and robots most, Atari a little less, the weaker scenes and desk apps least
-WEIGHT = {t: (6 if t.startswith("dota2") else 6 if t.startswith("cs2") else 5 if t.startswith("minecraft") else 4 if t.split("-")[0] in ("cs2", "minecraft", "doom", "robot", "fighter", "ddnet")
-              else 2) for t in PRIMARY}
+WEIGHT = {t: (7 if t.startswith("dota2") else 6 if t.startswith("cs2") else 5 if t.startswith("minecraft") else 4 if t.split("-")[0] in ("cs2", "minecraft", "doom", "robot", "fighter", "ddnet")
+              else 3) for t in PRIMARY}
 for t in ["minecraft-lumberjack", "minecraft-craft-rush", "minecraft-coop-build-bot", "doom-defend"]:
     WEIGHT[t] = 1
 SECONDARY = ["trading-terminal", "cctv-shift", "kline-trader", "options-desk", 
-             "mobile-shop", "iv-backprop", "perp-desk", "market-watch",
-             "mobile-flash-deals", "courier-app"]
+             "iv-backprop", "perp-desk", "market-watch"]
 WEIGHT.update({t: 2 for t in SECONDARY})
 FAMILIES = ["cs2", "dota2", "minecraft", "robot", "doom", "fighter", "atari", "hb", "iv", "mock-interview", "kitchen-coop",
             "mobile", "phone", "captcha", "kline", "trail-making", "flash-deals"]
