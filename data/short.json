@@ -93,8 +93,8 @@
     "zh": "主要实验发现"
    },
    "lead": {
-    "en": "Interim evaluation snapshot; numbers will be updated after the final run completes.",
-    "zh": "以下为阶段性评测结果，完整实验运行结束后将更新最终数据。"
+    "en": "Results over the scored tasks in the leaderboard table.",
+    "zh": "以下结果基于排行榜所汇总的计分任务。"
    },
    "findings": [
     {

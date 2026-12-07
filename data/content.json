@@ -235,8 +235,8 @@
     "zh": "核心发现"
    },
    "lead": {
-    "en": "Interim snapshot of an evaluation run still in progress; numbers will update with the final run.",
-    "zh": "以下结果基于仍在进行中的评测中期快照，最终完整运行后具体数字将有所更新。"
+    "en": "Results over the scored tasks in the leaderboard table.",
+    "zh": "以下结果基于排行榜所汇总的计分任务。"
    },
    "bullets": [],
    "findings": [
@@ -282,8 +282,8 @@
       "zh": "GPT-6.2 Sol 领跑总榜，GPT-6.1 Sol 与 Claude Opus 5.5 紧随其后"
      },
      "detail": {
-      "en": "Overall relative scores: GPT-6.2 Sol 0.82, GPT-6.1 Sol 0.75, Claude Opus 5.5 0.70, Claude Sonnet 5.5 0.58. The open-weight models (0.32 to 0.36) score close to GPT-6 Luna (0.36). Interim snapshot of a run still in progress, over the 92 scored tasks summed so far.",
-      "zh": "总体相对分依次为：GPT-6.2 Sol 0.82、GPT-6.1 Sol 0.75、Claude Opus 5.5 0.70、Claude Sonnet 5.5 0.58。三款开源权重模型（0.32 至 0.36）得分与 GPT-6 Luna（0.36）接近。数据来自仍在进行的评测中期快照，涵盖目前已汇总的 92 项计分任务。"
+      "en": "Overall relative scores: GPT-6.2 Sol 0.82, GPT-6.1 Sol 0.75, Claude Opus 5.5 0.70, Claude Sonnet 5.5 0.58. The open-weight models (0.32 to 0.36) score close to GPT-6 Luna (0.36). Over the 92 scored tasks in the leaderboard table.",
+      "zh": "总体相对分依次为：GPT-6.2 Sol 0.82、GPT-6.1 Sol 0.75、Claude Opus 5.5 0.70、Claude Sonnet 5.5 0.58。三款开源权重模型（0.32 至 0.36）得分与 GPT-6 Luna（0.36）接近。基于排行榜所汇总的 92 项计分任务。"
      },
      "number": {
       "value": "0.82",
@@ -336,8 +336,8 @@
       "zh": "当筹码变成真金白银，结论可能改写"
      },
      "detail": {
-      "en": "Four trading tasks (spot, margin, perpetual, and options desks) replay de-identified historical market data and score the money left at the end, starting from 100,000. The draft reports that no agent made money on average and that the overall leaders lose the most, but these numbers are not yet final; the trading rounds have not completed in the current snapshot.",
-      "zh": "四项交易任务（现货、杠杆、永续合约与期权交易台）回放去标识化的真实历史行情，从 100,000 初始本金起步，以期末剩余资金计分。论文初稿显示，平均而言没有智能体实现盈利，且总榜领先者亏损最多；但这些数字尚未最终定稿，当前快照中的交易轮次尚未全部跑完。"
+      "en": "Four trading tasks (spot, margin, perpetual, and options desks) replay de-identified historical market data and score the money left at the end, starting from 100,000.",
+      "zh": "四项交易任务（现货、杠杆、永续合约与期权交易台）回放去标识化的真实历史行情，从 100,000 初始本金起步，以期末剩余资金计分。"
      },
      "number": {
       "value": "100,000",
@@ -1853,21 +1853,21 @@
   {
    "id": "leaderboard",
    "caption": {
-    "en": "Relative scores (interim): overall score with 95% confidence intervals, and per-category scores. 0.5 means winning half of all comparisons.",
+    "en": "Relative scores: overall score with 95% confidence intervals, and per-category scores. 0.5 means winning half of all comparisons.",
     "zh": "相对分（中期结果）：带 95% 置信区间的总体得分及各类别得分；0.5 表示在两两比较中赢下一半对局。"
    }
   },
   {
    "id": "capability_breakdown",
    "caption": {
-    "en": "Relative scores grouped by the task taxonomy (interim, exploratory).",
+    "en": "Relative scores grouped by the task taxonomy (exploratory).",
     "zh": "按任务分类体系拆解的相对分（中期、探索性结果）。"
    }
   },
   {
    "id": "round_boards",
    "caption": {
-    "en": "Leaderboards for the first, middle, and last rounds: who gains relative to the others over a task (interim).",
+    "en": "Leaderboards for the first, middle, and last rounds: who gains relative to the others over a task.",
     "zh": "首轮、中间轮与末轮排行榜：展示哪些智能体在任务推进过程中取得相对进步（中期结果）。"
    }
   },
@@ -1881,7 +1881,7 @@
   {
    "id": "human_reference",
    "caption": {
-    "en": "Agent raw scores relative to published human references (top-10% points, Atari professional tester), on the tasks that have one (interim).",
+    "en": "Agent raw scores relative to published human references (top-10% points, Atari professional tester), on the tasks that have one.",
     "zh": "智能体原始得分与公开人类参考基准（前 10% 分位水平、Atari 职业测试员）的对比，仅限有公开人类参考的任务（中期结果）。"
    }
   }

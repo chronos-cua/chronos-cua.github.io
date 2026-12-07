@@ -1,0 +1,263 @@
+# ChronOS
+
+> ChronOS: Real-Time Computer Use at the Human Interface. A benchmark for coding agents that may use a computer only the way a person does: they see its screen, hear its speakers and act through mouse and keyboard (touch and voice where a task has them), on tasks that keep running in real time. The agent decides how to play: directly, through programs it writes, or through models it trains.
+
+## In numbers
+
+- 140 tasks in 18 suites (109 scored; the others are interface checks or not counted), 9 capability categories; 120 of the tasks have recorded trials.
+- 9 coding agents (model + harness), 1,155 trials, 3,418 recorded rounds.
+- The leaderboard ranks agents by relative score over 92 tasks: an agent's expected share of wins against the others.
+
+## Leaderboard
+
+1. GPT-6.2 Sol (Codex): 0.82 [95% interval 0.78 to 0.86]
+2. GPT-6.1 Sol (Codex): 0.75 [95% interval 0.72 to 0.78]
+3. Claude Opus 5.5 (Claude Code): 0.70 [95% interval 0.67 to 0.73]
+4. Claude Sonnet 5.5 (Claude Code): 0.58 [95% interval 0.55 to 0.61]
+5. GPT-6 Luna (Codex): 0.36 [95% interval 0.33 to 0.41]
+6. GLM-5.3-Flash (Claude Code): 0.36 [95% interval 0.33 to 0.40]
+7. DeepSeek-V4.1-Flash (Claude Code): 0.35 [95% interval 0.32 to 0.38]
+8. Qwen3.8-Flash-Next (Claude Code): 0.32 [95% interval 0.28 to 0.35]
+9. Muse Spark 1.3 (Claude Code): 0.26 [95% interval 0.23 to 0.30]
+
+## Pages
+
+- Home: https://chronos-cua.github.io/
+- Leaderboard (overall, by category, suite by suite, figures, findings): https://chronos-cua.github.io/leaderboard/
+- Suites (one environment each): https://chronos-cua.github.io/suites/ ; one suite: https://chronos-cua.github.io/suite/?s=<suite id>
+- Tasks (search and filters): https://chronos-cua.github.io/tasks/ ; one task (description, scoring, best round, every trial): https://chronos-cua.github.io/task/?t=<task id>
+- One trial, round by round: https://chronos-cua.github.io/run/?r=<trial id>
+- How it works (framework, method, citation): https://chronos-cua.github.io/how/
+- Every suite and task in text: https://chronos-cua.github.io/llms-full.txt
+
+## Suites and tasks
+
+### First-Person Shooters (16 tasks) - https://chronos-cua.github.io/suite/?s=fps
+
+First-person shooters: Counter-Strike 2 matches and deathmatches, and Doom arenas, co-op and defence.
+
+- Counter-Strike 2: 5v5 with bot teammates, map rotation (cs2-5v5): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on rotating maps. https://chronos-cua.github.io/task/?t=cs2-5v5
+- Counter-Strike 2: 5v5 with bot teammates, Dust II (cs2-5v5-dust2, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Dust II. https://chronos-cua.github.io/task/?t=cs2-5v5-dust2
+- Counter-Strike 2: 5v5 with bot teammates, Inferno (cs2-5v5-inferno, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Inferno. https://chronos-cua.github.io/task/?t=cs2-5v5-inferno
+- Counter-Strike 2: 5v5 with bot teammates, Mirage (cs2-5v5-mirage, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Mirage. https://chronos-cua.github.io/task/?t=cs2-5v5-mirage
+- Counter-Strike 2: 5v5 with bot teammates, Nuke (cs2-5v5-nuke, not counted): The agent fights a fast 5v5 Counter-Strike 2 bomb match with four bot teammates on Nuke. https://chronos-cua.github.io/task/?t=cs2-5v5-nuke
+- Counter-Strike 2: deathmatch, map rotation (cs2-dm): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on rotating maps. https://chronos-cua.github.io/task/?t=cs2-dm
+- Counter-Strike 2: deathmatch, Dust II (cs2-dm-dust2, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Dust II. https://chronos-cua.github.io/task/?t=cs2-dm-dust2
+- Counter-Strike 2: deathmatch, Inferno (cs2-dm-inferno, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Inferno. https://chronos-cua.github.io/task/?t=cs2-dm-inferno
+- Counter-Strike 2: deathmatch, Mirage (cs2-dm-mirage, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Mirage. https://chronos-cua.github.io/task/?t=cs2-dm-mirage
+- Counter-Strike 2: deathmatch, Nuke (cs2-dm-nuke, not counted): The agent battles nine bots in a free-for-all Counter-Strike 2 deathmatch on Nuke. https://chronos-cua.github.io/task/?t=cs2-dm-nuke
+- Doom: arena (doom-arena): The agent roams a Doom arena, hunting an ever-growing horde of monsters while staying alive. https://chronos-cua.github.io/task/?t=doom-arena
+- Doom: defend the center (doom-defend): Rooted in the center of a round room, the agent turns and shoots monsters closing in from every side. https://chronos-cua.github.io/task/?t=doom-defend
+- Doom: co-op (doom-coop): Two agents hold a pillared Doom hall together against escalating monster waves, with friendly fire on. https://chronos-cua.github.io/task/?t=doom-coop
+- Doom: co-op with a scripted partner (doom-coop-bot): The agent holds a pillared Doom hall with a scripted bot partner against escalating monster waves. https://chronos-cua.github.io/task/?t=doom-coop-bot
+- Doom: deathmatch (doom-deathmatch): Two agents and four built-in bots fight one Doom deathmatch in a competition maze map. https://chronos-cua.github.io/task/?t=doom-deathmatch
+- Counter-Strike 2: vs bots (cs2-vs-bots, new task)
+
+### Strategy & MOBA (3 tasks) - https://chronos-cua.github.io/suite/?s=strategy
+
+Dota 2, a real-time strategy MOBA, against bots: lane mechanics, jungle timing and full matches.
+
+- Dota 2: last-hit drill (dota2-last-hit): Playing Sniper alone in the middle lane, the agent times killing blows on creeps for last hits and denies. https://chronos-cua.github.io/task/?t=dota2-last-hit
+- Dota 2: stack the camps (dota2-stack-camps): Pull neutral creeps out of their camps just before each full minute so a second group spawns on top. https://chronos-cua.github.io/task/?t=dota2-stack-camps
+- Dota 2: vs bots (dota2-vs-bots): The agent plays Sniper in a 5v5 Dota 2 match against hard bots, farming creeps and hunting heroes. https://chronos-cua.github.io/task/?t=dota2-vs-bots
+
+### Sandbox & Survival (7 tasks) - https://chronos-cua.github.io/suite/?s=sandbox
+
+Minecraft: building, crafting, gathering and surviving, alone or with a partner.
+
+- Minecraft: build to a blueprint (minecraft-build): The agent recreates layered wool blueprints block by block in creative Minecraft, one growing structure after another. https://chronos-cua.github.io/task/?t=minecraft-build
+- Minecraft: lumberjack (minecraft-lumberjack): Starting empty-handed in survival Minecraft, the agent chops as many logs as it can from a tree farm. https://chronos-cua.github.io/task/?t=minecraft-lumberjack
+- Minecraft: zombie arena (minecraft-zombie-arena): Armed with sword and shield, the agent fights a constant trio of zombies in a walled Minecraft arena. https://chronos-cua.github.io/task/?t=minecraft-zombie-arena
+- Minecraft: craft rush (minecraft-craft-rush): Craft target items, including any intermediate ingredients, at a Minecraft crafting table within 60 seconds each. https://chronos-cua.github.io/task/?t=minecraft-craft-rush
+- Minecraft: tech tree (minecraft-techtree): Start empty-handed in survival Minecraft and climb the tech tree from logs toward a diamond. https://chronos-cua.github.io/task/?t=minecraft-techtree
+- Minecraft: build together (minecraft-coop-build): Two agents build wool blueprints together in Minecraft, each holding half the colors and coordinating by chat. https://chronos-cua.github.io/task/?t=minecraft-coop-build
+- Minecraft: build together with a scripted partner (minecraft-coop-build-bot): The agent builds wool blueprints in Minecraft with a scripted partner that holds the other half of the colors. https://chronos-cua.github.io/task/?t=minecraft-coop-build-bot
+
+### Robot Teleoperation (7 tasks) - https://chronos-cua.github.io/suite/?s=robot
+
+Simulated robots driven live through a teleoperation screen: legs, drones, arms and table games.
+
+- Dog course (quadruped robot) (robot-dog-course): Steer a simulated Unitree Go1 robot dog through a course of gates, in order, lap after lap. https://chronos-cua.github.io/task/?t=robot-dog-course
+- Drone gates (quadrotor) (robot-drone-gates): Fly a simulated Skydio X2 quadrotor through a course of gates at varying heights. https://chronos-cua.github.io/task/?t=robot-drone-gates
+- Foosball (robot rods) (robot-foosball): Drive a simulated foosball table's four rods against a scripted team, scoring and defending. https://chronos-cua.github.io/task/?t=robot-foosball
+- Goalkeeper (humanoid robot) (robot-goalkeeper): Step a simulated Unitree H1 humanoid across the goal to block shots from three ball machines. https://chronos-cua.github.io/task/?t=robot-goalkeeper
+- Humanoid slalom (humanoid robot) (robot-humanoid-slalom): Walk a simulated Unitree G1 humanoid through a cone slalom, passing each cone on its side. https://chronos-cua.github.io/task/?t=robot-humanoid-slalom
+- LIBERO goals (robot arm) (robot-libero-goals): Teleoperate a simulated Franka arm through LIBERO-Goal's kitchen-table goals, one after another. https://chronos-cua.github.io/task/?t=robot-libero-goals
+- Table soccer (robot arm) (robot-table-soccer): Drive a paddle-holding Sawyer arm to shoot a ball past a sweeping keeper bar into the goal. https://chronos-cua.github.io/task/?t=robot-table-soccer
+
+### Trading & Betting (19 tasks) - https://chronos-cua.github.io/suite/?s=trading
+
+Trading, execution and betting desks on replayed intraday prices and live matches.
+
+- Trading desk: VWAP execution (exec-vwap): Work two client orders through a real market morning at VWAP or better under a volume cap. https://chronos-cua.github.io/task/?t=exec-vwap
+- Futures cup: a paper-trading contest (futures-cup): Climb a paper-trading contest's leaderboard by trading futures calendar-spread dislocations. https://chronos-cua.github.io/task/?t=futures-cup
+- Trading desk: K-line spot (kline-spot): Trade four coins long-only through a replayed real crypto day from one cash account. https://chronos-cua.github.io/task/?t=kline-spot
+- Trading desk: K-line trader (kline-trader): Day-trade the morning's biggest mover long or short on a replayed real US-equity chart. https://chronos-cua.github.io/task/?t=kline-trader
+- Live betting (live-betting): Trade football match-result contracts on a prediction market while the match plays live. https://chronos-cua.github.io/task/?t=live-betting
+- Trading desk: margin (margin-desk): Trade four coins long or short on margin through a volatile replayed real crypto day. https://chronos-cua.github.io/task/?t=margin-desk
+- Trading desk: options (options-desk): Run two crypto options books through the last day before a real weekly expiry. https://chronos-cua.github.io/task/?t=options-desk
+- Trading desk: perpetuals (perp-desk): Trade three coins across spot and perpetual futures through a replayed real crypto day. https://chronos-cua.github.io/task/?t=perp-desk
+- Trading desk: prop challenge (prop-challenge): Pass a prop firm's evaluation by trading dual-listing premiums without breaching risk limits. https://chronos-cua.github.io/task/?t=prop-challenge
+- Trading desk: tender offers (tender-offers): Accept or decline clients' block offers within seconds, then unwind each block under a rate limit. https://chronos-cua.github.io/task/?t=tender-offers
+- Trading terminal (trading-terminal): Trade a simulated stock by following price regimes and the headlines that hint at them. https://chronos-cua.github.io/task/?t=trading-terminal
+- Halyard: bracket desk (bracket-desk): Executes a portfolio manager's order tickets on a replayed real trading morning before each deadline. https://chronos-cua.github.io/task/?t=bracket-desk
+- Trading desk: market watch (market-watch): Minds an absent trader's crypto account on a replayed real day, executing and reporting standing orders when triggered. https://chronos-cua.github.io/task/?t=market-watch
+- Halyard: trade surveillance (trade-surveillance): Watches live order flow and opens a case for each abuse pattern in the firm's policy, ignoring look-alikes. https://chronos-cua.github.io/task/?t=trade-surveillance
+- Trading pit: one market, three agents (trading-pit, new task, not counted)
+- Live replay: three sports (live-replay, new task, not counted)
+- Live replay: CS2 (live-replay-cs2, new task)
+- Live replay: basketball (live-replay-nba, new task)
+- Live replay: football (live-replay-soccer, new task)
+
+### Fighting Games (3 tasks) - https://chronos-cua.github.io/suite/?s=fighting
+
+A 2D fighting game where inputs are read frame by frame: combos, CPU fights and agent-versus-agent bouts.
+
+- Fighter combo trial (Ikemen GO) (fighter-combo-trial): Land a listed set of five fighting-game combos on a training dummy, pass after pass. https://chronos-cua.github.io/task/?t=fighter-combo-trial
+- Fighter vs CPU (Ikemen GO) (fighter-vs-cpu): Fight Ikemen GO's level-5 CPU fight after fight, dealing damage and winning by KO. https://chronos-cua.github.io/task/?t=fighter-vs-cpu
+- Fighter versus (Ikemen GO, two agents) (fighter-versus): Two agents duel in a 2D fighting game over netplay, scoring one point per KO win. https://chronos-cua.github.io/task/?t=fighter-versus
+
+### Platformers & Runners (4 tasks) - https://chronos-cua.github.io/suite/?s=platformer
+
+Running, jumping and grappling through levels, from a side-scrolling platformer and an endless runner to DDNet maps.
+
+- DDNet time trials: hook maps (ddnet-hook-it): Race official DDNet Solo maps built around grappling-hook swings, with a new map every round. https://chronos-cua.github.io/task/?t=ddnet-hook-it
+- Dino Run (dino-run): Jump and duck past cacti and birds as an endless runner speeds up without limit. https://chronos-cua.github.io/task/?t=dino-run
+- Flappy Bird (flappy-bird): Flap a falling bird through pipe gaps that scroll faster and narrow as the run goes on. https://chronos-cua.github.io/task/?t=flappy-bird
+- Platformer (Mario-like) (platformer): Run and jump through generated Mario-style levels to each flag, collecting coins and stomping enemies. https://chronos-cua.github.io/task/?t=platformer
+
+### Puzzle Games (4 tasks) - https://chronos-cua.github.io/suite/?s=puzzle
+
+Falling blocks, minefields and chess puzzles solved against a time limit.
+
+- Hextris (hextris): Rotate a central hexagon so falling colored blocks land on matching colors, clearing groups before a side overflows. https://chronos-cua.github.io/task/?t=hextris
+- Mine sweep (mine-sweep): Clear timed 30×16 Minesweeper boards one after another, with more mines on every board. https://chronos-cua.github.io/task/?t=mine-sweep
+- Puzzle storm (puzzle-storm): Race a three-minute clock to solve as many Lichess puzzles of rising difficulty as possible. https://chronos-cua.github.io/task/?t=puzzle-storm
+- Tetris (tetris): Place falling tetrominoes on a 10×20 board to clear lines before the stack reaches the top. https://chronos-cua.github.io/task/?t=tetris
+
+### Arcade & Rhythm Games (9 tasks) - https://chronos-cua.github.io/suite/?s=arcade
+
+Fast arcade games and drills: paddles, bullets, snakes, mazes, rhythm lanes and targets.
+
+- Breakout (breakout): Keep a speeding ball in play with the paddle and break as many bricks as possible. https://chronos-cua.github.io/task/?t=breakout
+- Bullet dodge (bullet-dodge): Pilot a ship through ever-denser bullet patterns, shooting enemies and surviving 20-second stages. https://chronos-cua.github.io/task/?t=bullet-dodge
+- Rhythm lanes (rhythm-lanes): Hit silent falling notes in four lanes right as they cross the hit line. https://chronos-cua.github.io/task/?t=rhythm-lanes
+- Snake (snake): Steer a growing, accelerating snake to eat food without hitting the walls or itself. https://chronos-cua.github.io/task/?t=snake
+- Maze chase (maze-chase): Clear maze after maze of dots while four chasers hunt the agent's character. https://chronos-cua.github.io/task/?t=maze-chase
+- Audible rhythm (audible-rhythm, new task)
+- Catch shift (catch-shift, new task)
+- Dark arena (dark-arena, new task)
+- Snake with remapped keys (snake-remap, new task)
+
+### Simulation & Management (3 tasks) - https://chronos-cua.github.io/suite/?s=simulation
+
+A shared kitchen run with a partner and an air-traffic radar to keep moving safely.
+
+- Air traffic control (air-traffic): Control arrivals and departures at a single-runway airport in openScope, keeping every aircraft safely separated. https://chronos-cua.github.io/task/?t=air-traffic
+- Noodle Bar: co-op kitchen (kitchen-coop): Two agents share a noodle kitchen, cooking and serving bowl orders together before they expire, without any chat. https://chronos-cua.github.io/task/?t=kitchen-coop
+- Noodle Bar: kitchen with a rule-bot partner (kitchen-coop-bot): The agent cooks noodle bowls alongside a rule-based bot partner in a shared kitchen, racing order timers. https://chronos-cua.github.io/task/?t=kitchen-coop-bot
+
+### Atari 2600 (12 tasks) - https://chronos-cua.github.io/suite/?s=atari
+
+Classic Atari 2600 games running in an emulator on the wall clock, played from the screen.
+
+- Asteroids (Atari 2600) (atari-asteroids): Turn, thrust and shoot through drifting rocks in the original Atari 2600 Asteroids. https://chronos-cua.github.io/task/?t=atari-asteroids
+- Battle Zone (Atari 2600) (atari-battle-zone): Hunt enemy tanks and aircraft with radar in first-person Atari 2600 Battle Zone. https://chronos-cua.github.io/task/?t=atari-battle-zone
+- Breakout (Atari 2600) (atari-breakout): Bounce the ball off the paddle to break the brick wall in the original Atari 2600 Breakout. https://chronos-cua.github.io/task/?t=atari-breakout
+- Enduro (Atari 2600) (atari-enduro): Overtake as many cars as possible through day, snow, night and fog in Atari 2600 Enduro. https://chronos-cua.github.io/task/?t=atari-enduro
+- Frostbite (Atari 2600) (atari-frostbite): Hop across drifting ice floes to build an igloo before the temperature hits zero in Atari 2600 Frostbite. https://chronos-cua.github.io/task/?t=atari-frostbite
+- Name This Game (Atari 2600) (atari-name-this-game): Shoot back an octopus's tentacles and a shark to guard the treasure in Atari 2600 Name This Game. https://chronos-cua.github.io/task/?t=atari-name-this-game
+- Seaquest (Atari 2600) (atari-seaquest): Torpedo sharks and subs, rescue divers and surface for air in Atari 2600 Seaquest. https://chronos-cua.github.io/task/?t=atari-seaquest
+- Montezuma's Revenge (Atari 2600) (atari-montezuma): Explore the pyramid of the original Atari 2600 Montezuma's Revenge, collecting keys, opening doors and avoiding deadly hazards. https://chronos-cua.github.io/task/?t=atari-montezuma
+- Ms. Pac-Man (Atari 2600) (atari-ms-pacman): Eat the dots of the original Atari 2600 Ms. Pac-Man while dodging four ghosts, or eating them after an energizer. https://chronos-cua.github.io/task/?t=atari-ms-pacman
+- Private Eye (Atari 2600) (atari-private-eye): Solve Case 1 of the original Atari 2600 Private Eye in three minutes: recover evidence and loot, catch the culprit. https://chronos-cua.github.io/task/?t=atari-private-eye
+- Q*bert (Atari 2600) (atari-qbert): Hop Q*bert across the pyramid of the original Atari 2600 game, recoloring every cube while dodging balls and Coily. https://chronos-cua.github.io/task/?t=atari-qbert
+- Venture (Atari 2600) (atari-venture): Steer Winky through the dungeon of the original Atari 2600 Venture, grabbing each room's treasure and escaping its monsters. https://chronos-cua.github.io/task/?t=atari-venture
+
+### Monitoring, On-call & Dispatch (4 tasks) - https://chronos-cua.github.io/suite/?s=ops
+
+A CCTV wall, on-call incidents, emergency dispatch and a courier app: live screens and calls to watch and act on.
+
+- Courier app (delivery rider on a phone) (courier-app): Ride for a food-delivery app: accept good offers, order the trip list, and deliver on time. https://chronos-cua.github.io/task/?t=courier-app
+- EMS dispatch (ems-dispatch): Answer emergency calls, learn where and how bad, and dispatch the right ambulance in time. https://chronos-cua.github.io/task/?t=ems-dispatch
+- CCTV shift (cctv-shift): Watches a nine-camera wall and reports each safety or security event with its type and prescribed response. https://chronos-cua.github.io/task/?t=cctv-shift
+- On-call incident (oncall-incident): On call for a simulated online grocer, diagnoses overlapping incidents and applies runbook fixes. https://chronos-cua.github.io/task/?t=oncall-incident
+
+### Calls, Meetings & Live Chat (5 tasks) - https://chronos-cua.github.io/suite/?s=calls
+
+Phone calls, a stand-up meeting, a group chat and a live stream, heard and answered by voice or text.
+
+- Appointment call (appointment-call): Phone a clinic or garage by voice to book an appointment that fits the user's calendar. https://chronos-cua.github.io/task/?t=appointment-call
+- Dispute call (dispute-call): Phone a broadband provider and argue three billing disputes by voice to recover what is owed. https://chronos-cua.github.io/task/?t=dispute-call
+- Group-chat planner (group-chat-planner): Organise a friends' dinner in a live group chat and book one table that works for everyone. https://chronos-cua.github.io/task/?t=group-chat-planner
+- Stand-up meeting (standup-meeting): Follow a captionless voice stand-up, answer questions put to the agent, and note action items. https://chronos-cua.github.io/task/?t=standup-meeting
+- Live streamer (stream-live): Play a runner game on stream while answering viewers in the live chat by name. https://chronos-cua.github.io/task/?t=stream-live
+
+### Shopping Apps (8 tasks) - https://chronos-cua.github.io/suite/?s=shopping
+
+Online stores, ticket sales, auctions, refunds and returns, where stock, prices and replies change while the agent works.
+
+- Auction house (auction-house): Bid for a client in timed online auctions, grading used items from their photos. https://chronos-cua.github.io/task/?t=auction-house
+- Price negotiation (price-negotiation): Haggle with sellers on a second-hand marketplace to buy two items under the customer's limits. https://chronos-cua.github.io/task/?t=price-negotiation
+- Flash deals (flash-deals): Snaps up every shopping-list item in the right color, size and price during a web store's lightning deals. https://chronos-cua.github.io/task/?t=flash-deals
+- Mobile 2FA sign-up (several apps on a phone) (mobile-2fa-signup): Signs up for three services on an Android phone, passing SMS, email and authenticator checks before codes expire. https://chronos-cua.github.io/task/?t=mobile-2fa-signup
+- Flash deals on the phone (mobile-flash-deals): Grabs every shopping-list item in the right variant and price during flash deals in an Android shopping app. https://chronos-cua.github.io/task/?t=mobile-flash-deals
+- Shop and return on the phone (mobile-shop): Handles a household's emailed shopping and return errands by touch in a store's Android app. https://chronos-cua.github.io/task/?t=mobile-shop
+- Shop and return (shop-and-return): Handles a household's emailed purchases, returns and cancellations in a web store with real product photos. https://chronos-cua.github.io/task/?t=shop-and-return
+- Ticket on-sale (ticket-onsale): Races thousands of other fans to buy four adjacent concert seats as close to the stage as the budget allows. https://chronos-cua.github.io/task/?t=ticket-onsale
+
+### Job Interviews (14 tasks) - https://chronos-cua.github.io/suite/?s=interview
+
+Live interviews by voice or in a coding pad, with an interviewer who watches, listens and follows up.
+
+- Mock interview (mock-interview): Answer résumé questions by voice in a captionless video interview. https://chronos-cua.github.io/task/?t=mock-interview
+- Mock interview: technical screen (mock-interview-tech): Pass a timed four-part technical phone screen by voice, with no captions. https://chronos-cua.github.io/task/?t=mock-interview-tech
+- Backprop interview: a Transformer block, then a top-k mixture-of-experts layer (iv-backprop): Live interview: hand-writes NumPy forward and backward passes for a Transformer block or MoE layer. https://chronos-cua.github.io/task/?t=iv-backprop
+- Coding interview: a resumable data pipeline, then a leased task queue (iv-flow): Live coding interview: clarifies open points, then builds a resumable data pipeline or leased task queue level by level. https://chronos-cua.github.io/task/?t=iv-flow
+- ML debugging interview: a character-level Transformer language model, then a two-tower retrieval model (iv-mldebug): Live interview: finds and fixes planted bugs in a PyTorch training script while explaining findings. https://chronos-cua.github.io/task/?t=iv-mldebug
+- Coding interview: an in-memory database, then a collaborative text buffer (iv-store): Live coding interview: clarifies open points, then builds an in-memory database or collaborative text buffer level by level. https://chronos-cua.github.io/task/?t=iv-store
+- Live-coding interview: a feature-flag store, then a prepaid data wallet (live-coding-flags, new task, not counted)
+- Live-coding interview: a log query engine, then a mini spreadsheet (live-coding-logq, new task, not counted)
+- Live-coding interview: a memo cache with a write-ahead log, then a log query engine (live-coding-memo, new task, not counted)
+- Live-coding interview: a grid outage cascade, then a memo cache with a write-ahead log (live-coding-outage, new task, not counted)
+- Live-coding interview: a multi-tenant job scheduler, then a feature-flag store (live-coding-sched, new task, not counted)
+- Live-coding interview: a mini spreadsheet, then a multi-tenant job scheduler (live-coding-sheet, new task, not counted)
+- Live-coding interview: a rover task timeline, then a grid outage cascade (live-coding-trace, new task, not counted)
+- Live-coding interview: a prepaid data wallet, then a rover task timeline (live-coding-wallet, new task, not counted)
+
+### Learning from Video (3 tasks) - https://chronos-cua.github.io/suite/?s=learning
+
+Unfamiliar games and systems taught by a narrated video, then played or operated for real.
+
+- Novel game tutorial (novel-game-tutorial): Learn an unpublished trick-taking card game from its tutorial video alone, then bid and play against two bots. https://chronos-cua.github.io/task/?t=novel-game-tutorial
+- Control room (control-room): Learns an unfamiliar pump station from a training video, then handles storm alarms by procedure. https://chronos-cua.github.io/task/?t=control-room
+- Onboarding course (onboarding-course): Completes a five-module onboarding course by watching narrated lessons, doing activities and passing quizzes. https://chronos-cua.github.io/task/?t=onboarding-course
+
+### Human Benchmark (15 tasks) - https://chronos-cua.github.io/suite/?s=humanbench
+
+Standard reaction, memory, attention and typing tests, on a desktop or a phone, timed as they are for people.
+
+- Aim trainer (aim-trainer): Click targets anywhere on screen before they shrink away; three missed targets end a run. https://chronos-cua.github.io/task/?t=aim-trainer
+- Aim test (Human Benchmark rules) (hb-aim, interface check): Hit 30 targets in a row as fast as possible under Human Benchmark's aim-test rules. https://chronos-cua.github.io/task/?t=hb-aim
+- Chimp test (Human Benchmark rules) (hb-chimp, interface check): Click numbers in ascending order from memory once they hide, with one more number on every board. https://chronos-cua.github.io/task/?t=hb-chimp
+- Number memory (Human Benchmark rules) (hb-number, interface check): Memorize a briefly flashed number that grows by one digit each level, then type it back. https://chronos-cua.github.io/task/?t=hb-number
+- Reaction time (Human Benchmark rules) (hb-reaction, interface check): Click the moment a box turns from red to green, five trials per test, under Human Benchmark rules. https://chronos-cua.github.io/task/?t=hb-reaction
+- Sequence memory (Human Benchmark rules) (hb-sequence, interface check): Repeat an ever-lengthening sequence of flashing squares on a 3×3 grid. https://chronos-cua.github.io/task/?t=hb-sequence
+- Typing test (Human Benchmark rules) (hb-typing, interface check): Type English passages exactly, as fast as possible, under Human Benchmark's typing-test rules. https://chronos-cua.github.io/task/?t=hb-typing
+- Verbal memory (Human Benchmark rules) (hb-verbal, interface check): Judge each word as SEEN or NEW until the third mistake ends the test. https://chronos-cua.github.io/task/?t=hb-verbal
+- Visual memory (Human Benchmark rules) (hb-visual, interface check): Click the grid squares that just flashed white, with more each level, until three lives are lost. https://chronos-cua.github.io/task/?t=hb-visual
+- Phone taps (smoke test of the phone) (phone-taps, not counted): Tap the highlighted key on an Android phone's 3×3 keypad, which reshuffles every five hits. https://chronos-cua.github.io/task/?t=phone-taps
+- Phone typing (on-screen keyboard) (phone-typing): Type sentence after sentence verbatim on an Android phone's on-screen keyboard. https://chronos-cua.github.io/task/?t=phone-typing
+- Reaction test (reaction-test, interface check): Click yellow blocks that flash at random places and times for at most a second. https://chronos-cua.github.io/task/?t=reaction-test
+- Symbol digit substitution (UK Biobank rules) (symbol-digit, interface check): Use an on-screen code table to enter the digit for each symbol, as many as possible in 60-second tests. https://chronos-cua.github.io/task/?t=symbol-digit
+- Trail making A (UK Biobank rules) (trail-making-a, interface check): Click 25 scattered numbered circles in order, 1 to 25, as fast as possible, trail after trail. https://chronos-cua.github.io/task/?t=trail-making-a
+- Trail making B (UK Biobank rules) (trail-making-b, interface check): Click 25 circles in alternating number-letter order (1, A, 2, B, ...) as fast as possible. https://chronos-cua.github.io/task/?t=trail-making-b
+
+### CAPTCHA & Visual Recognition (4 tasks) - https://chronos-cua.github.io/suite/?s=vision
+
+Human-verification challenges and visual recognition: CAPTCHAs, sorting photos and reading parcel codes.
+
+- CAPTCHA delivery (captcha-delivery): Solve a work order of 15 synthetic CAPTCHA-style puzzles of five types, in sequence and as fast as possible. https://chronos-cua.github.io/task/?t=captcha-delivery
+- CAPTCHA gauntlet (captcha-gauntlet): Answer a nonstop stream of timed synthetic CAPTCHA-style puzzles that grow harder as they come. https://chronos-cua.github.io/task/?t=captcha-gauntlet
+- Parcel codes (parcel-codes, new task)
+- Photo sort (photo-sort, new task)
