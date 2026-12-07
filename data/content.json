@@ -9,8 +9,8 @@
    "zh": "面向编程智能体的计算机操作基准：涵盖 {scored} 项计分任务，完全通过人类的屏幕与输入设备交互"
   },
   "one_liner": {
-   "en": "Put a coding agent in front of a desktop it can reach only through a screen, speakers, mouse and keyboard: it writes its own bots to keep pace, outperforms humans wherever a script suffices, and still falls far short of skilled players where it does not.",
-   "zh": "把编程智能体放到一个只能通过屏幕、扬声器、鼠标和键盘接触的桌面前：它会自己写脚本跟上节奏，在脚本能胜任的地方超越人类，但在脚本鞭长莫及之处仍远不及人类高手。"
+   "en": "A benchmark of {scored} scored computer-use tasks where coding agents work strictly through a human screen and input devices",
+   "zh": "面向编程智能体的计算机操作基准：涵盖 {scored} 项计分任务，完全通过人类的屏幕与输入设备交互"
   }
  },
  "sections": [
@@ -46,8 +46,8 @@
     "zh": "核心研究问题"
    },
    "lead": {
-    "en": "How effectively do coding agents operate computers in real time through a person's screen and input devices, how do they divide their actions between direct control and programs they write, and where do they still fall short of skilled people?",
-    "zh": "编程智能体通过人类的屏幕与外设实时操控电脑究竟表现如何？它们如何在“亲自操作”与“编写程序代劳”之间分配动作？相比熟练的人类玩家又存在哪些差距？"
+    "en": "How do coding agents divide their actions between direct control and programs they write, when the screen, speakers, mouse and keyboard are all they have?",
+    "zh": "当只有屏幕、扬声器、鼠标和键盘可用时，编程智能体如何在直接操控与自写程序之间分配动作？"
    },
    "bullets": [
     {
@@ -170,8 +170,8 @@
      "zh": "任务桌面：运行目标游戏或应用，掌管赛程阶段与计分。任务进行期间，像素画面和声音是唯一输出，外设输入事件是唯一入口。"
     },
     {
-     "en": "Observation on request: a screenshot, a burst of frames, a video clip of a region, or audio. Input enters beneath the apps along the exact path a human player uses.",
-     "zh": "按需获取观测：支持单张截图、连拍帧、局部区域视频片段或音频。控制输入从应用下层注入，与人类玩家走完全相同的系统路径。"
+     "en": "Observation on request: a screenshot, a burst of frames, a video clip of a region, or audio. Input enters beneath the apps along the same path as a physical mouse and keyboard.",
+     "zh": "按需获取观测：支持单张截图、连拍帧、局部区域视频片段或音频。控制输入从应用下层注入，与实体鼠标键盘走相同的系统路径。"
     },
     {
      "en": "Accessible via an HTTP API with a Python SDK and command-line client, or as MCP tools; OSWorld's action spaces are accepted too.",
@@ -296,24 +296,6 @@
     },
     {
      "headline": {
-      "en": "Where a program can't play the game, agents fall short of skilled people",
-      "zh": "在简单程序搞不定的游戏上，智能体仍远逊于人类高手"
-     },
-     "detail": {
-      "en": "On 8 games with a published human reference that no short script already beats (Atari games and DDNet maps), only 2 of 72 agent results reach the reference, both by GPT-6.2 Sol (Enduro and Montezuma's Revenge). By contrast, on tests a short program can saturate, such as reaction time, agents exceed human references because their bots react far faster than a single model call.",
-      "zh": "在 8 款拥有公开人类参考基准、且无法靠简短脚本取胜的游戏（Atari 游戏与 DDNet 地图）上，72 个智能体成绩中仅有 2 个达到人类参考水平，均出自 GPT-6.2 Sol（Enduro 和 Montezuma's Revenge）。相反，在反应速度这类简短程序即可拿满分的测试上，智能体能够超越人类基准，因为脚本的反应速度远快于单次模型调用。"
-     },
-     "number": {
-      "value": "2 / 72",
-      "label": {
-       "en": "agent results reaching a skilled human's score on non-scriptable games",
-       "zh": "在脚本难以取胜的游戏上达到熟练人类水平的成绩"
-      }
-     },
-     "interim": false
-    },
-    {
-     "headline": {
       "en": "Agents improve across rounds",
       "zh": "智能体在多轮迭代中持续进步"
      },
@@ -368,10 +350,6 @@
     {
      "en": "Benchmarks that force one action per model call measure something different from what users actually run.",
      "zh": "强制每次模型调用只执行一步动作的基准，测量的内容与用户实际运行的系统并不相同。"
-    },
-    {
-     "en": "Beating humans on reaction tests says little; where judgment and skill can't be scripted, agents remain well below skilled people.",
-     "zh": "在反应速度测试上胜过人类说明不了太多问题；在判断力与操作技巧无法靠脚本实现的领域，智能体距离人类高手依然很远。"
     },
     {
      "en": "ChronOS offers one unified protocol, {scored} scored tasks across 9 categories, and a cap-free win-rate ranking to track this progress.",

@@ -19,7 +19,7 @@ PAGES = [  # (path, data-page, title, description)
     ("leaderboard/", "leaderboard", "Leaderboard · ChronOS", "How the coding agents rank on ChronOS: relative scores overall, by capability category and suite by suite."),
     ("suites/", "suites", "Suites · ChronOS", "Every ChronOS suite, one environment each, with its tasks."),
     ("suite/", "suite", "Suite · ChronOS", "A ChronOS suite: its tasks and how each agent scores on them."),
-    ("tasks/", "tasks", "Tasks · ChronOS", "Every ChronOS task, searchable by name, category, suite and scoring."),
+    ("tasks/", "tasks", "Tasks · ChronOS", "Every ChronOS task, searchable by name, suite and scoring."),
     ("task/", "task", "Task · ChronOS", "A ChronOS task: what the agent sees and controls, how it is scored, its best recorded round and every trial."),
     ("run/", "run", "Trial · ChronOS", "One agent's trial on a ChronOS task, round by round."),
     ("how/", "how", "How ChronOS works", "The ChronOS framework: a coding agent as System 2 picks its own System 1, on a desktop it reaches only through human interface devices."),

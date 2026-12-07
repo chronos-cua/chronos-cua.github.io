@@ -109,6 +109,7 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
   font-variation-settings: "opsz" 144, "SOFT" 30; color: #F7F3EC; text-shadow: 0 2px 6px rgba(0, 0, 0, .55), 0 0 42px rgba(0, 0, 0, .55); }
 .hero .title em { font-style: italic; font-weight: 520; color: var(--brass); padding-right: .04em; }
 .hero .lede, .hero .lede2 { text-wrap: balance; }
+.hero .title .lede { display: block; font-size: clamp(22px, 2.6vw, 40px); max-width: 26ch; line-height: 1.2; }
 .hero .lede { margin: clamp(18px, 2.4vw, 30px) auto 0; max-width: 30ch; font-family: var(--display); font-weight: 420; font-size: clamp(21px, 2.15vw, 33px); line-height: 1.22; letter-spacing: -.01em;
   color: #F7F3EC; font-variation-settings: "opsz" 72; text-shadow: 0 1px 3px rgba(0, 0, 0, .8), 0 0 20px rgba(0, 0, 0, .6); }
 .hero .lede2 { margin: 14px auto 0; max-width: 58ch; font-size: clamp(15.5px, 1.2vw, 18px); line-height: 1.5; color: #E2DDD3; text-shadow: 0 1px 3px rgba(0, 0, 0, .85), 0 0 14px rgba(0, 0, 0, .6); }
@@ -733,7 +734,6 @@ button.rdv:hover { border-color: rgba(200, 169, 107, .7); }
 /* task diversity */
 .dvg { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
 .dvc { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border: 1px solid var(--hair); border-radius: 12px; background: var(--ink-2); text-decoration: none; transition: border-color .2s; }
-.dvc:hover { border-color: rgba(200, 169, 107, .6); }
 .dvc b { font-size: 16px; font-weight: 600; } .dvc i { font-style: normal; font-family: var(--mono); font-size: 12px; color: var(--brass); }
 .dvc span { font-size: 13px; color: var(--mute); line-height: 1.45; }
 .daxes { display: grid; gap: 16px; margin-top: 30px; }

@@ -9,8 +9,8 @@
    "zh": "通过 {scored} 项仅依赖屏幕画面与键鼠输入的任务，全面检验编程智能体的桌面操控能力。"
   },
   "one_liner": {
-   "en": "Coding agents write scripts to operate the desktop, outperforming humans where automation works but trailing where scripts fall short.",
-   "zh": "编程智能体通过编写脚本来操控桌面：在适合脚本自动化的任务上超越人类，但在脚本难以奏效的场景中仍不及人类高手。"
+   "en": "A benchmark of {scored} scored computer-use tasks where coding agents work strictly through a human screen and input devices",
+   "zh": "面向编程智能体的计算机操作基准：涵盖 {scored} 项计分任务，完全通过人类的屏幕与输入设备交互"
   }
  },
  "sections": [
@@ -21,8 +21,8 @@
     "zh": "为什么是人机接口设备？"
    },
    "lead": {
-    "en": "Humans operate computers through sight, sound, mouse and keyboard. ChronOS gives coding agents only these human interface devices and measures how they program their way through real-time tasks.",
-    "zh": "人类通过视觉、听觉、鼠标和键盘操作电脑。ChronOS 只给编程智能体这些人机接口设备，衡量它们如何通过编程完成实时任务。"
+    "en": "A benchmark of {scored} scored computer-use tasks where coding agents work strictly through a human screen and input devices",
+    "zh": "面向编程智能体的计算机操作基准：涵盖 {scored} 项计分任务，完全通过人类的屏幕与输入设备交互"
    },
    "findings": []
   },
@@ -33,8 +33,8 @@
     "zh": "核心研究问题"
    },
    "lead": {
-    "en": "How effectively do coding agents balance direct control and self-written programs when competing against skilled humans on the same screen, speakers, mouse and keyboard?",
-    "zh": "在同样的屏幕、扬声器、鼠标和键盘前，编程智能体如何在直接操控与自编程序之间取舍？面对熟练的人类，它们表现如何？"
+    "en": "How do coding agents divide their actions between direct control and programs they write, when the screen, speakers, mouse and keyboard are all they have?",
+    "zh": "当只有屏幕、扬声器、鼠标和键盘可用时，编程智能体如何在直接操控与自写程序之间分配动作？"
    },
    "findings": []
   },
@@ -133,19 +133,6 @@
       "label": {
        "en": "GPT-6.2 Sol overall relative score (95% CI: 0.79–0.87)",
        "zh": "GPT-6.2 Sol 的总体相对得分（95% 置信区间：0.79–0.87）"
-      }
-     }
-    },
-    {
-     "headline": {
-      "en": "Agents still trail skilled humans when tasks cannot be scripted",
-      "zh": "在难以靠脚本自动化的游戏中，智能体表现仍远不及人类高手"
-     },
-     "number": {
-      "value": "2 / 72",
-      "label": {
-       "en": "Runs matching skilled humans on non-scriptable games",
-       "zh": "在难以脚本化的游戏中追平人类高手水平的运行轮次占比"
       }
      }
     },

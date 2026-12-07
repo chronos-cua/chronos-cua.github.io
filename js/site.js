@@ -191,14 +191,13 @@
 
   /* ---------- home ---------- */
   function hero() {
-    // title, the approved motivation line split into a lede and a smaller line, then the links; behind it the task wall
-    var a = sec("motivation"), lead = a && a.lead ? t(a.lead) : "";
-    var cut = lead.search(/[.。]\s*/), l1 = cut > 0 ? lead.slice(0, cut + 1) : lead, l2 = cut > 0 ? lead.slice(cut + 1).trim() : "";
+    // the wordmark and, under it, the rest of the paper title; then the links; behind it the task wall
+    var full = t(((S.D.content && S.D.content.meta) || {}).title) || "ChronOS: Real-Time Computer Use at the Human Interface";
+    var mm = full.match(/^\s*[^:：]+\s*[:：]\s*(.+)$/), sub = mm ? mm[1] : "";
     var btns = linkBtns(true) + '<a class="btn" href="' + esc(P.lb()) + '">' + IC.lb + esc(L("hero_lb")) + "</a>" +
       '<a class="btn" href="' + esc(P.tasks()) + '">' + IC.grid + esc(L("hero_tasks")) + "</a>";
     return '<section class="hero" id="top">' + heroWall() +
-      '<div class="hero-c"><h1 class="title">Chron<em>OS</em></h1>' +
-      (l1 ? '<p class="lede">' + esc(l1) + "</p>" : "") + (l2 ? '<p class="lede2">' + esc(l2).replace(/([^，]+，?)/g, '<span class="cl">$1</span>') + "</p>" : "") +
+      '<div class="hero-c"><h1 class="title">Chron<em>OS</em>' + (sub ? '<span class="lede">' + esc(sub) + "</span>" : "") + "</h1>" +
       '<div class="btns">' + btns + "</div></div></section>";
   }
   // data/wall.json (scripts/make_wall.py): a cols x rows grid of task tiles, encoded as block x block videos.
@@ -253,14 +252,8 @@
   function diversity() {
     var ids = liveTasks(), D = TDx();
     var cats = U.cat_order.map(function (c) {
-      var mine = ids.filter(function (id) { return catOf(id) === c; });
-      if (!mine.length) return "";
-      // examples from as many different suites as possible
-      var by = {}, order = [], ex = [];
-      mine.forEach(function (id) { var su = suiteOf(id); if (!by[su]) { by[su] = []; order.push(su); } by[su].push(id); });
-      for (var k = 0; ex.length < Math.min(4, mine.length); k++) order.forEach(function (su) { if (by[su][k] && ex.length < 4) ex.push(by[su][k]); });
-      return '<a class="dvc" href="' + esc(P.tasks("?c=" + c)) + '"><b>' + esc(catName(c)) + '</b><i>' + esc(nTasks(mine.length)) + '</i><span>' +
-        ex.map(function (id) { return esc(tdName(id)); }).join(" · ") + (mine.length > 4 ? " …" : "") + "</span></a>";
+      var n = ids.filter(function (id) { return catOf(id) === c; }).length;
+      return n ? '<div class="dvc"><b>' + esc(catName(c)) + "</b><i>" + esc(nTasks(n)) + "</i></div>" : "";
     }).join("");
     function axis(key, k, multi) {
       var cnt = {}, tot = 0;
@@ -356,11 +349,8 @@
 
   /* ---------- suites page, suite page ---------- */
   function suitesPage() {
-    var c = S.sfil || "", ss = coverSuites().filter(function (su) { return !c || suiteTasks(su).some(function (id) { return catOf(id) === c; }); });
-    var chips = '<div class="chips" role="group" aria-label="' + esc(L("filter")) + '" id="sufil"><button type="button" class="chip" data-c="" aria-pressed="' + !c + '">' + esc(L("all")) + "</button>" +
-      U.cat_order.map(function (k) { return '<button type="button" class="chip" data-c="' + k + '" aria-pressed="' + (c === k) + '">' + esc(catName(k)) + "</button>"; }).join("") + "</div>";
     return pagehead(L("tp_eb"), L("tp_h"), fmt("tp_sub", { n: totals().tasks, s: totals().suites })) +
-      '<section class="sec tight"><div class="in">' + chips + '<div class="sug" id="sugrid">' + ss.map(suiteCard).join("") + "</div></div></section>";
+      '<section class="sec tight"><div class="in"><div class="sug" id="sugrid">' + coverSuites().map(suiteCard).join("") + "</div></div></section>";
   }
   function suitePage(su) {
     var ss = coverSuites(), i = ss.indexOf(su);
@@ -372,7 +362,7 @@
     ids.forEach(function (x) { var r = RUNS(x); (r && r.trials || []).forEach(function (tr) { nT++; nR += tr.rounds.length; }); });
     function fact(k, v) { return v ? "<tr><th>" + esc(L(k)) + "</th><td>" + v + "</td></tr>" : ""; }
     var facts = '<table class="facts">' + fact("f_tasks", esc(nTasks(ids.length + up.length)) + (nS !== ids.length ? " · " + esc(fmt("f_scored", { n: nS })) : "")) +
-      fact("f_cats", Object.keys(cats).map(function (k) { return '<a href="' + esc(P.tasks("?c=" + k)) + '">' + esc(catName(k)) + "</a>"; }).join(" · ")) +
+      fact("f_cats", Object.keys(cats).map(function (k) { return esc(catName(k)); }).join(" · ")) +
       fact("f_runs", nT ? esc(fmt("rn_count", { t: int(nT), r: int(nR) })) : "") + "</table>";
     var M = meanRel(ids), res = bars(AG().map(function (a) { var o = M[a.key]; return { key: a.key, v: o ? o.v : null }; }), { cls: "sb" });
     return '<header class="phead suh"><div class="in"><div class="suhg"><div>' + crumb([[L("td_back"), P.suites()], [t(si.name)]]) +
@@ -388,21 +378,18 @@
 
   /* ---------- tasks page: every task, with a search box and filters (category, suite, scoring) ---------- */
   function tasksPage() {
-    var c = Q.get("c") || "", su = Q.get("s") || "";
-    S.tf = S.tf || { q: Q.get("q") || "", c: U.cat_order.indexOf(c) >= 0 ? c : "", s: coverSuites().indexOf(su) >= 0 ? su : "", tl: "" };
+    var su = Q.get("s") || "";
+    S.tf = S.tf || { q: Q.get("q") || "", s: coverSuites().indexOf(su) >= 0 ? su : "", tl: "" };
     var f = S.tf;
     return pagehead(L("nav_tasks2"), L("tk_h"), fmt("tk_sub", { n: totals().live, s: totals().liveScored, all: totals().tasks })) +
       '<section class="sec tight"><div class="in"><div class="tkbar"><input type="search" id="tkq" placeholder="' + esc(L("tk_search")) + '" aria-label="' + esc(L("tk_search")) + '" value="' + esc(f.q) + '">' +
       '<select id="tks" aria-label="' + esc(L("td_suite")) + '"><option value="">' + esc(L("all_suites")) + "</option>" + coverSuites().map(function (x) { return '<option value="' + esc(x) + '"' + (f.s === x ? " selected" : "") + ">" + esc(t(suiteInfo(x).name)) + "</option>"; }).join("") + "</select>" +
       '<select id="tkt" aria-label="' + esc(L("td_tally")) + '"><option value="">' + esc(L("all_tally")) + '</option><option value="scored"' + (f.tl === "scored" ? " selected" : "") + ">" + esc(L("tl_scored")) + '</option><option value="interface-check"' + (f.tl === "interface-check" ? " selected" : "") + ">" + esc(L("tl_check")) + '</option><option value="not-counted"' + (f.tl === "not-counted" ? " selected" : "") + ">" + esc(L("tl_notcounted")) + "</option></select></div>" +
-      '<div class="chips" role="group" aria-label="' + esc(L("filter")) + '" id="tkc"><button type="button" class="chip" data-c="" aria-pressed="' + !f.c + '">' + esc(L("all")) + "</button>" +
-      U.cat_order.map(function (k) { return '<button type="button" class="chip" data-c="' + k + '" aria-pressed="' + (f.c === k) + '">' + esc(catName(k)) + "</button>"; }).join("") + "</div>" +
       '<p class="tkn" id="tkn" aria-live="polite"></p><div class="tks" id="tkgrid"></div></div></section>';
   }
   function taskMatches() {
     var f = S.tf, q = (f.q || "").toLowerCase().trim();
     return coverSuites().reduce(function (a, su) { return a.concat(suiteTasks(su)); }, []).filter(function (id) {
-      if (f.c && catOf(id) !== f.c) return false;
       if (f.s && suiteOf(id) !== f.s) return false;
       if (f.tl && tallyOf(id) !== f.tl) return false;
       if (!q) return true;
@@ -415,7 +402,7 @@
     $("#tkn").textContent = fmt("tk_n", { n: ids.length, all: totals().live });
     $("#tkgrid").innerHTML = ids.length ? ids.map(tkCard).join("") : '<p class="empty">' + esc(L("tk_none")) + "</p>";
     observe($("#tkgrid")); wireHover($("#tkgrid"));
-    var f = S.tf, p = new URLSearchParams(); if (f.q) p.set("q", f.q); if (f.c) p.set("c", f.c); if (f.s) p.set("s", f.s);
+    var f = S.tf, p = new URLSearchParams(); if (f.q) p.set("q", f.q); if (f.s) p.set("s", f.s);
     history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString() : ""));
   }
 
@@ -488,7 +475,7 @@
     var media = clip && clip.mp4 ? '<video class="tdv" controls autoplay muted loop playsinline' + (clip.poster ? ' poster="' + esc(asset(clip.poster)) + '"' : "") + ' src="' + esc(asset(clip.mp4)) + '"></video>' : "";
     function fact(k, v) { return v ? "<div><dt>" + esc(L(k)) + "</dt><dd>" + v + "</dd></div>" : ""; }
     var tg = d.tags || {};
-    var facts = '<dl class="tdf">' + fact("td_suite", '<a href="' + esc(P.suite(rsu)) + '">' + esc(t(si.name)) + "</a>") + fact("f_cat", r.category ? '<a href="' + esc(P.tasks("?c=" + r.category)) + '">' + esc(catName(r.category)) + "</a>" : "") +
+    var facts = '<dl class="tdf">' + fact("td_suite", '<a href="' + esc(P.suite(rsu)) + '">' + esc(t(si.name)) + "</a>") + fact("f_cat", r.category ? esc(catName(r.category)) : "") +
       fact("td_tally", esc(tallyL(tallyOf(id)))) + fact("td_rounds_f", esc(String(d.rounds))) + fact("td_round_len", esc(secs(d.round_s))) +
       fact("td_practice", d.practice_s ? esc(secs(d.practice_s)) : "") + fact("td_seats", d.seats > 1 ? esc(String(d.seats)) : "") + fact("td_iface", tg.interface ? esc(tagL(tg.interface)) : "") +
       fact("td_input", esc((tg.input || []).map(tagL).join(" · "))) + fact("td_window", tg.decision_window ? esc(tagL(tg.decision_window)) : "") + fact("td_pressure", tg.time_pressure ? esc(tagL(tg.time_pressure)) : "") +
@@ -682,26 +669,11 @@
       slot.addEventListener("click", function (e) { var r = e.target.closest(".br[data-k]"); if (r) toggle(r); });
       slot.addEventListener("keydown", function (e) { var r = e.target.closest(".br[data-k]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(r); } });
     }
-    var sf = $("#sufil");
-    if (sf) sf.addEventListener("click", function (e) {
-      var b = e.target.closest(".chip"); if (!b) return;
-      S.sfil = b.getAttribute("data-c");
-      $$(".chip", sf).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      var c = S.sfil;
-      $("#sugrid").innerHTML = coverSuites().filter(function (su) { return !c || suiteTasks(su).some(function (id) { return catOf(id) === c; }); }).map(suiteCard).join("");
-      wireHover($("#sugrid"));
-    });
     if (PAGE === "tasks") {
       var q = $("#tkq"), tm = null;
       q.addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(function () { S.tf.q = q.value; drawTasks(); }, 120); });
       $("#tks").addEventListener("change", function (e) { S.tf.s = e.target.value; drawTasks(); });
       $("#tkt").addEventListener("change", function (e) { S.tf.tl = e.target.value; drawTasks(); });
-      $("#tkc").addEventListener("click", function (e) {
-        var b = e.target.closest(".chip"); if (!b) return;
-        S.tf.c = b.getAttribute("data-c");
-        $$(".chip", $("#tkc")).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-        drawTasks();
-      });
     }
     // a round's video replaces its poster on click; the trial list re-sorts in place
     main.onclick = function (e) {
