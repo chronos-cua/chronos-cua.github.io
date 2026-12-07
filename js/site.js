@@ -22,7 +22,7 @@
   function asset(p) { return p ? "assets/" + String(p).replace(/^\.?\//, "") : ""; }
 
   // ---------- data ----------
-  var FILES = ["content", "short", "leaderboard", "findings_detail", "manifest", "manifest_b", "figures", "tasks", "task_media", "task_details", "suites", "runs"];
+  var FILES = ["content", "short", "leaderboard", "findings_detail", "manifest", "manifest_b", "figures", "tasks", "task_media", "task_details", "suites", "runs", "wall"];
   function getJSON(name) {
     if (location.protocol === "file:") return Promise.resolve(null);
     return fetch("data/" + name + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
@@ -74,6 +74,8 @@
   var IC = {
     paper: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1Zm5 1.5V5h3.5L9 1.5ZM5 8v1h6V8H5Zm0 2.5v1h6v-1H5Zm0 2.5v1h4v-1H5Z"/></svg>',
     code: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.67.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg>',
+    lb: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 9h3.5v6H1V9Zm5.25-4h3.5v10h-3.5V5ZM11.5 1H15v14h-3.5V1Z"/></svg>',
+    grid: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 1h6v6H1V1Zm8 0h6v6H9V1ZM1 9h6v6H1V9Zm8 0h6v6H9V9Z"/></svg>',
     data: '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1C4.1 1 1.5 2.3 1.5 3.75v8.5C1.5 13.7 4.1 15 8 15s6.5-1.3 6.5-2.75v-8.5C14.5 2.3 11.9 1 8 1Zm0 1.5c3.1 0 5 .95 5 1.25S11.1 5 8 5 3 4.05 3 3.75 4.9 2.5 8 2.5ZM3 5.6C4.2 6.2 6 6.5 8 6.5s3.8-.3 5-.9V8c0 .3-1.9 1.25-5 1.25S3 8.3 3 8V5.6Zm0 4.25c1.2.6 3 .9 5 .9s3.8-.3 5-.9v2.4c0 .3-1.9 1.25-5 1.25S3 12.55 3 12.25v-2.4Z"/></svg>'
   };
 
@@ -91,19 +93,32 @@
 
   // ---------- sections ----------
   function hero() {
-    var m = (S.D.content && S.D.content.meta) || {};
-    var full = t(m.title) || "ChronOS: Real-Time Computer Use at the Human Interface";
-    var mm = full.match(/^\s*([^:：]+)\s*[:：]\s*(.+)$/);
-    var name = mm ? mm[1] : "ChronOS", subtitle = mm ? mm[2] : full;
-    var title = esc(name).replace(/OS$/, "<em>OS</em>");
-    var a = sec("motivation"), q = sec("question");
-    var tiles = coverSuites().map(function (su) { var e = SU(su); return suiteTile(su, !!(e && e.big)); });
-    return '<section class="hero" id="top"><div class="hero-g">' +
-      '<div class="in"><h1 class="title">' + title + '<span class="subt">' + esc(subtitle) + "</span></h1>" +
-      '<div class="motiv">' + (a && a.lead ? '<p class="m1">' + esc(t(a.lead)) + "</p>" : "") + (q && q.lead ? '<p class="m2">' + esc(t(q.lead)) + "</p>" : "") + "</div>" +
-      (function () { var b = linkBtns(true); return b ? '<div class="btns">' + b + "</div>" : ""; })() + "</div>" +
-      '<div class="wall cover">' + tiles.join("") + "</div></div>" +
-      '</section>';
+    // title, the approved motivation line split into a lede and a smaller line, then the links; behind it the task wall
+    var a = sec("motivation"), lead = a && a.lead ? t(a.lead) : "";
+    var cut = lead.search(/[.。]\s*/), l1 = cut > 0 ? lead.slice(0, cut + 1) : lead, l2 = cut > 0 ? lead.slice(cut + 1).trim() : "";
+    var btns = linkBtns(true) + '<a class="btn" href="#results">' + IC.lb + esc(L("nav_results")) + "</a>" +
+      '<a class="btn" href="#tasks">' + IC.grid + esc(L("nav_tasks")) + "</a>";
+    return '<section class="hero" id="top">' + heroWall() +
+      '<div class="hero-c"><h1 class="title">Chron<em>OS</em></h1>' +
+      (l1 ? '<p class="lede">' + esc(l1) + "</p>" : "") + (l2 ? '<p class="lede2">' + esc(l2).replace(/([^，]+，?)/g, '<span class="cl">$1</span>') + "</p>" : "") +
+      '<div class="btns">' + btns + "</div></div></section>";
+  }
+  // data/wall.json (scripts/make_wall.py): a cols x rows grid of task tiles, encoded as block x block videos.
+  // The wall is decorative (aria-hidden, out of the tab order); a click on a tile opens that task.
+  function heroWall() {
+    var W = S.D.wall; if (!W || !W.tiles) return "";
+    var nb = W.cols / W.block;
+    var Q = W.quiet || [-1, -1, -1, -1];
+    // the middle block columns load first; the outer ones lazily (on phones they are off-screen)
+    var blocks = W.blocks.map(function (b, i) {
+      var outer = i % nb === 0 || i % nb === nb - 1;
+      return '<div class="wbk"><img alt="" ' + (outer ? 'loading="lazy"' : 'fetchpriority="high"') + ' decoding="async" src="assets/wall/' + b + '.jpg"><video class="wv" muted loop playsinline preload="none" data-src="assets/wall/' + b + '.mp4"></video></div>';
+    }).join("");
+    var tiles = W.tiles.map(function (id, i) {
+      var r = Math.floor(i / W.cols), c = i % W.cols, q = r >= Q[0] && r <= Q[1] && c >= Q[2] && c <= Q[3];
+      return '<a href="#/task/' + esc(id) + '" tabindex="-1"' + (q ? ' class="q"' : "") + "><span>" + esc(taskName(id)) + "</span></a>";
+    }).join("");
+    return '<div class="wall" aria-hidden="true" style="--wc:' + W.cols + ";--wr:" + W.rows + ";--wb:" + nb + '"><div class="wblk">' + blocks + '</div><div class="wtil">' + tiles + "</div></div>";
   }
 
   /* ---------- suites (one tile per suite; suites and the 9 categories are separate dimensions) ---------- */
@@ -126,13 +141,7 @@
   function tallyL(x) { return x === "interface-check" ? L("tl_check") : x === "not-counted" ? L("tl_notcounted") : ""; }
   function suiteClip(su) { var e = SU(su), ids = suiteTasks(su), id = e && e.cover; if (!id || ids.indexOf(id) < 0) id = ids[0]; return id; }
   function nTasks(n) { return n === 1 ? L("tp_task_1") : fmt("tp_tasks_n", { n: n }); }
-  function suiteTile(su, big) {
-    var id = suiteClip(su), n = suiteTasks(su).length, nm = t(suiteInfo(su).name);
-    var c = { mp4: "wall/" + id + ".mp4", poster: "wall/" + id + ".jpg" };
-    return '<button type="button" class="tile' + (big ? " big" : "") + ((U.hero_dark || []).indexOf(id) >= 0 ? " lift" : "") + '" data-suite="' + esc(su) + '" aria-label="' + esc(nm + " · " + nTasks(n)) + '">' +
-      vid(c) + '<span class="tl"><b>' + esc(nm) + "</b><i>" + esc(nTasks(n)) + "</i></span></button>";
-  }
-  // the site cover: one tile per suite in data/suites.json, in its order
+  // the suites in data/suites.json, in its order
   function coverSuites() { return suiteOrder().filter(function (su) { return !!SU(su); }); }
   function stats() {
     var total = 0; tax().forEach(function (c) { total += c.n_tasks || (c.tasks || []).length; });
@@ -482,7 +491,10 @@
     es.forEach(function (e) { if (e.isIntersecting) $$("#navlinks a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id); }); });
   }, { rootMargin: "-45% 0px -50% 0px" }) : null;
   function observe() {
+    // the hero wall stays on its posters on phones, with reduced motion, or with Save-Data
+    var still = (window.matchMedia && matchMedia("(max-width: 720px), (prefers-reduced-motion: reduce)").matches) || !!(navigator.connection && navigator.connection.saveData);
     $$("video[data-src]").forEach(function (v) {
+      if (still && v.classList.contains("wv")) { v.remove(); return; }
       v.addEventListener("error", function () { var g = v.getAttribute("data-gif"); if (!g) return; var img = document.createElement("img"); img.src = g; img.alt = ""; v.replaceWith(img); });
       if (vio) vio.observe(v); else if (!v.hasAttribute("data-hover")) play(v);
     });
@@ -512,7 +524,6 @@
     });
   }
   function wire() {
-    $$(".tile[data-suite]").forEach(function (b) { b.addEventListener("click", function () { location.hash = "#/suite/" + b.getAttribute("data-suite"); }); });
     wireLbTabs(); wireCharts();
     wireTeaser();
     $$(".clip").forEach(function (b) {
