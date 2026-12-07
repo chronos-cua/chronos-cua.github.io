@@ -23,11 +23,12 @@
     how: function (a) { return BASE + "how/" + (a ? "#" + a : ""); }
   };
 
-  // {scored} and {n:<category>} in copy are filled from data (data/suites.json counts, the taxonomy's per-category counts)
+  // {scored}, {suites}, {board} and {n:<category>} in copy are filled from data (data/suites.json, the leaderboard's task
+  // count, the taxonomy's per-category counts), so no page can drift from the task set
   function fill(x) {
     if (x.indexOf("{") < 0) return x;
-    var sc = S.D.suites && S.D.suites.counts && S.D.suites.counts.scored;
-    return x.replace(/\{scored\}/g, sc != null ? sc : "").replace(/\{n:(\w+)\}/g, function (m, c) { var f = (tax() || []).filter(function (k) { return k.category_id === c; })[0]; return f ? f.n_tasks : m; });
+    var sd = S.D.suites || {}, sc = sd.counts && sd.counts.scored, ns = (sd.suites || []).length, nb = S.D.leaderboard && S.D.leaderboard.tasks_summed;
+    return x.replace(/\{scored\}/g, sc != null ? sc : "").replace(/\{suites\}/g, ns || "").replace(/\{board\}/g, nb != null ? nb : "").replace(/\{n:(\w+)\}/g, function (m, c) { var f = (tax() || []).filter(function (k) { return k.category_id === c; })[0]; return f ? f.n_tasks : m; });
   }
   function t(o) { if (o == null) return ""; if (typeof o === "string") return fill(o); return fill(o[S.lang] || o.en || o.zh || ""); }
   function L(k) { return t(U.t[k]); }
@@ -163,7 +164,7 @@
   // one suite = one tile: its cover task's clip (poster, plays on hover), name and task count; opens the suite's page
   function suiteCard(su) {
     var si = suiteInfo(su), id = suiteClip(su), c = S.byTask && S.byTask[id], k = suiteTasks(su).length + ((SU(su) || {}).upcoming || []).length;
-    return '<a class="su" href="' + esc(P.suite(su)) + '" data-su="' + esc(su) + '"><span class="sum">' + (c && c.poster ? '<img loading="lazy" alt="" src="' + esc(asset(c.poster)) + '">' + vid(c, true) : '<span class="noimg"></span>') +
+    return '<a class="su" href="' + esc(P.suite(su)) + '" data-su="' + esc(su) + '"><span class="sum' + (/^robot-/.test(id) ? " rb" : "") + '">' + (c && c.poster ? '<img loading="lazy" alt="" src="' + esc(asset(c.poster)) + '">' + vid(c, true) : '<span class="noimg"></span>') +
       '</span><span class="sub2"><b>' + esc(t(si.name)) + '</b><i>' + esc(nTasks(k)) + "</i></span></a>";
   }
   // a not-counted variant of a task (e.g. one CS2 map of the map-rotation task) folds under its parent in task grids
@@ -178,7 +179,7 @@
   function tkCard(id) {
     var d = TDx()[id] || {}, clip = S.byTask && S.byTask[id], tl = tallyL(tallyOf(id)), nv = variantsOf(id).length;
     if (nv) tl = fmt(nv === 1 ? "tk_var1" : "tk_varn", { n: nv });
-    return '<a class="tk tkl" href="' + esc(P.task(id)) + '" data-id="' + esc(id) + '"><span class="tkm">' + (clip && clip.poster ? '<img loading="lazy" alt="" src="' + esc(asset(clip.poster)) + '">' + vid(clip, true) : '<span class="noimg"></span>') + "</span>" +
+    return '<a class="tk tkl" href="' + esc(P.task(id)) + '" data-id="' + esc(id) + '"><span class="tkm' + (/^robot-/.test(id) ? " rb" : "") + '">' + (clip && clip.poster ? '<img loading="lazy" alt="" src="' + esc(asset(clip.poster)) + '">' + vid(clip, true) : '<span class="noimg"></span>') + "</span>" +
       '<span class="tkb"><b>' + esc(tdName(id)) + '</b><span class="tks1">' + esc(t(d.summary)) + "</span>" + '<span class="tkc2">' + (tl ? '<i class="tly">' + esc(tl) + "</i>" : "") + "</span>" + "</span></a>";
   }
   // a ranked bar list: rows [{key, v (0-1), lo, hi, sub}] with the agent's colour; shared by the home board, suite and task results
