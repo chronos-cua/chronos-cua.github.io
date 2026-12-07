@@ -79,22 +79,24 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
 
 /* ---------- hero ----------
    A flat, front-facing wall of task clips (data/wall.json, scripts/make_wall.py) fills the hero edge to edge; the title sits
-   in the middle on a soft local scrim, so the wall itself stays bright. Tile size follows the viewport so the 16 x 16 wall
+   in the middle on a soft local scrim, so the wall itself stays bright. Tile size follows the viewport so the wall
    always overfills it and stays centred. */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px var(--gx) 72px; overflow: hidden; isolation: isolate; background: var(--ink-2); }
-.wall { --t: max(96px, 7.7vw, 12.7svh); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 9 / 16);
+.wall { --t: max(160px, 14.5vw, 26svh); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 3 / 4);
   transform: translate(-50%, -50%); }
 .wall .wblk, .wall .wtil { position: absolute; inset: 0; display: grid; }
-.wall .wblk { grid-template-columns: repeat(var(--wb), 1fr); grid-template-rows: repeat(var(--wb), 1fr); }
+.wall .wblk { grid-template-columns: repeat(var(--wbc), 1fr); grid-template-rows: repeat(var(--wbr), 1fr); }
 .wall .wbk { position: relative; overflow: hidden; background: var(--ink-3); }
 .wall .wbk img, .wall .wbk video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .wall .wbk video:not([src]) { visibility: hidden; }
 /* the tile grid on top: ink gutters, a tiny mono label, a brass edge on hover */
 .wall .wtil { grid-template-columns: repeat(var(--wc), 1fr); grid-template-rows: repeat(var(--wr), 1fr); }
-.wall .wtil a { position: relative; display: block; border-radius: 5px; box-shadow: 0 0 0 2px var(--ink-2), inset 0 0 0 1px rgba(255, 255, 255, .06); text-decoration: none; transition: box-shadow .2s; }
+.wall .wtil a { position: relative; display: block; border-radius: 8px; box-shadow: 0 0 0 3px var(--ink-2), inset 0 0 0 1px rgba(255, 255, 255, .07); text-decoration: none; transition: box-shadow .2s; }
 .wall .wtil a span { position: absolute; left: 5px; bottom: 5px; max-width: calc(100% - 10px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   padding: 1px 5px 1px 4px; border-radius: 3px; background: rgba(11, 12, 16, .62); color: #F2EEE6; font: 600 10px/1.45 var(--text); letter-spacing: .01em; }
 .wall .wtil a span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 4px 1px 0; border-radius: 50%; background: var(--brass); vertical-align: middle; }
+.wall .wtil a span { opacity: 0; transition: opacity .2s; }
+.wall .wtil a:hover span { opacity: 1; }
 .wall .wtil a.q span { display: none; }
 .wall .wtil a:hover { box-shadow: 0 0 0 2px var(--ink-2), inset 0 0 0 1.5px var(--brass); }
 /* soft scrim behind the title block only, and a short fade into the page at the bottom edge */
@@ -117,8 +119,6 @@ html[lang="zh"] .hero .lede { font-weight: 600; max-width: 22em; letter-spacing:
 @media (max-width: 720px) {
   .hero { padding: 92px 18px 64px; }
   .hero::before { width: 124vw; height: 64%; }
-  /* phones see about four columns: start the window on a column edge so the left-aligned labels are not cut */
-  .wall { left: 0; transform: translate(calc(-6 * var(--t)), -50%); }
   .wall .wtil a span { font-size: 9px; left: 3px; bottom: 3px; }
 }
 .btns { display: flex; gap: 12px; flex-wrap: wrap; }
