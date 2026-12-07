@@ -82,7 +82,8 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
    in the middle on a soft local scrim, so the wall itself stays bright. Tile size follows the viewport so the wall
    always overfills it and stays centred. */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px var(--gx) 72px; overflow: hidden; isolation: isolate; background: var(--ink-2); }
-.wall { --t: max(96px, 7.7vw, 11.5svh); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 3 / 4);
+/* one task per tile (8 x 6, tiles 6:5): the tile size makes the grid cover the whole hero on any screen, so nothing repeats */
+.wall { --t: max(calc(100vw / var(--wc)), calc(100svh / var(--wr) * 6 / 5), 112px); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 5 / 6);
   transform: translate(-50%, -50%); }
 .wall .wblk, .wall .wtil { position: absolute; inset: 0; display: grid; }
 .wall .wblk { grid-template-columns: repeat(var(--wbc), 1fr); grid-template-rows: repeat(var(--wbr), 1fr); }
