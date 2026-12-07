@@ -82,7 +82,7 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
    in the middle on a soft local scrim, so the wall itself stays bright. Tile size follows the viewport so the wall
    always overfills it and stays centred. */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 96px var(--gx) 72px; overflow: hidden; isolation: isolate; background: var(--ink-2); }
-.wall { --t: max(160px, 14.5vw, 26svh); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 3 / 4);
+.wall { --t: max(96px, 7.7vw, 11.5svh); position: absolute; left: 50%; top: 50%; z-index: -2; width: calc(var(--wc) * var(--t)); height: calc(var(--wr) * var(--t) * 3 / 4);
   transform: translate(-50%, -50%); }
 .wall .wblk, .wall .wtil { position: absolute; inset: 0; display: grid; }
 .wall .wblk { grid-template-columns: repeat(var(--wbc), 1fr); grid-template-rows: repeat(var(--wbr), 1fr); }
@@ -91,7 +91,7 @@ html[lang="zh"] .h2 { font-weight: 600; letter-spacing: .02em; line-height: 1.25
 .wall .wbk video:not([src]) { visibility: hidden; }
 /* the tile grid on top: ink gutters, a tiny mono label, a brass edge on hover */
 .wall .wtil { grid-template-columns: repeat(var(--wc), 1fr); grid-template-rows: repeat(var(--wr), 1fr); }
-.wall .wtil a { position: relative; display: block; border-radius: 8px; box-shadow: 0 0 0 3px var(--ink-2), inset 0 0 0 1px rgba(255, 255, 255, .07); text-decoration: none; transition: box-shadow .2s; }
+.wall .wtil a { position: relative; display: block; border-radius: 5px; box-shadow: 0 0 0 2px var(--ink-2), inset 0 0 0 1px rgba(255, 255, 255, .07); text-decoration: none; transition: box-shadow .2s; }
 .wall .wtil a span { position: absolute; left: 5px; bottom: 5px; max-width: calc(100% - 10px); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
   padding: 1px 5px 1px 4px; border-radius: 3px; background: rgba(11, 12, 16, .62); color: #F2EEE6; font: 600 10px/1.45 var(--text); letter-spacing: .01em; }
 .wall .wtil a span::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 4px 1px 0; border-radius: 50%; background: var(--brass); vertical-align: middle; }
