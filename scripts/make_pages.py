@@ -1,7 +1,8 @@
 """Write the site's HTML pages and its files for crawlers, all from one template and data/*.json.
 
 Pages (each a thin shell; js/site.js draws it from body[data-page]):
-  index.html, leaderboard/, suites/, suite/ (?s=<suite>), tasks/, task/ (?t=<task>), run/ (?r=<trial>), how/, 404.html
+  index.html, leaderboard/, suites/, suite/ (?s=<suite>), task/ (?t=<task>), run/ (?r=<trial>), how/, 404.html
+  tasks/ is only a redirect for old links: to suite/?s=<suite> when the link names a suite, else to suites/ (tasks are reached through their suites).
 Crawler files: sitemap.xml, robots.txt, llms.txt (a short guide to the site) and llms-full.txt (every suite and task).
 
 Run from anywhere after changing data/ or the CSS/JS:  python3 scripts/make_pages.py [--v 20261207b]
@@ -19,7 +20,6 @@ PAGES = [  # (path, data-page, title, description)
     ("leaderboard/", "leaderboard", "Leaderboard · ChronOS", "How the coding agents rank on ChronOS: relative scores overall, by capability category and suite by suite."),
     ("suites/", "suites", "Suites · ChronOS", "Every ChronOS suite, one environment each, with its tasks."),
     ("suite/", "suite", "Suite · ChronOS", "A ChronOS suite: its tasks and how each agent scores on them."),
-    ("tasks/", "tasks", "Tasks · ChronOS", "Every ChronOS task, searchable by name, suite and scoring."),
     ("task/", "task", "Task · ChronOS", "A ChronOS task: what the agent sees and controls, how it is scored, its best recorded round and every trial."),
     ("run/", "run", "Trial · ChronOS", "One agent's trial on a ChronOS task, round by round."),
     ("how/", "how", "How ChronOS works", "The ChronOS framework: a coding agent as System 2 picks its own System 1, on a desktop it reaches only through human interface devices."),
@@ -35,11 +35,12 @@ TEMPLATE = """<!doctype html>
 <meta name="description" content="{desc}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="{site}assets/thumbs/cs2.jpg">
+<meta property="og:image" content="{site}assets/og.jpg">
 <meta property="og:url" content="{site}{path}">
-{canon}<meta name="theme-color" content="#0B0C10">
-<link rel="preload" href="{p}assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+{canon}<meta name="theme-color" content="{theme}">
+<link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="{p}assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{p}css/site.css?v={v}">
 </head>
 <body data-page="{page}">
@@ -47,9 +48,6 @@ TEMPLATE = """<!doctype html>
 <header id="nav">
   <a class="brand" href="{p}"><span class="pulse" aria-hidden="true"></span><span>Chron<span class="os">OS</span></span></a>
   <nav class="links" id="navlinks" aria-label="Pages"></nav>
-  <button id="btn-lang" class="lang" type="button" aria-label="Switch language / 切换语言">
-    <span data-l="zh">中文</span><span class="sep" aria-hidden="true"></span><span data-l="en">EN</span>
-  </button>
 </header>
 
 <main id="main"><div class="boot" aria-busy="true"></div><noscript><p class="nojs">{desc} <a href="{p}llms-full.txt">Text version of the site.</a></p></noscript></main>
@@ -62,9 +60,24 @@ TEMPLATE = """<!doctype html>
 
 <script src="{p}js/i18n.js?v={v}"></script>
 <script src="{p}js/figs.js?v={v}"></script>
-<script src="{p}data/inline.js?v={v}"></script>
 <script src="{p}js/site.js?v={v}"></script>
 </body>
+</html>
+"""
+
+
+# the retired flat task list: old /tasks/ links land on the suites (or on the suite they named)
+REDIRECT = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suites · ChronOS</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{site}suites/">
+<script>(function () {{ var s = new URLSearchParams(location.search).get("s"); location.replace(s ? "../suite/?s=" + encodeURIComponent(s) : "../suites/"); }})();</script>
+<noscript><meta http-equiv="refresh" content="0; url=../suites/"></noscript>
+</head>
+<body><p>Tasks are listed on their suites: <a href="../suites/">every suite</a>.</p></body>
 </html>
 """
 
@@ -93,8 +106,11 @@ def main():
             out = os.path.join(root, path, "index.html")
             canon = '<link rel="canonical" href="%s%s">\n' % (SITE, path)
         os.makedirs(os.path.dirname(out), exist_ok=True)
-        html = TEMPLATE.format(title=title, desc=desc, site=SITE, path="" if path == "404.html" else path, canon=canon, p=p or "./", v=v, page=page)
+        html = TEMPLATE.format(title=title, desc=desc, site=SITE, path="" if path == "404.html" else path, canon=canon, p=p or "./", v=v, page=page,
+                              theme="#0B0C10" if page == "home" else "#FFFFFF")  # home opens on the dark hero wall; the rest is white
         open(out, "w", encoding="utf-8").write(html)
+    os.makedirs(os.path.join(root, "tasks"), exist_ok=True)
+    open(os.path.join(root, "tasks", "index.html"), "w", encoding="utf-8").write(REDIRECT.format(site=SITE))
 
     suites, tasks, details, lb = J("suites")["suites"], J("tasks"), J("task_details")["tasks"], J("leaderboard")
     T = tasks["tasks"]
@@ -133,11 +149,11 @@ def main():
         "## Pages\n\n"
         "- Home: %s\n- Leaderboard (overall, by category, suite by suite, figures, findings): %sleaderboard/\n"
         "- Suites (one environment each): %ssuites/ ; one suite: %ssuite/?s=<suite id>\n"
-        "- Tasks (search and filters): %stasks/ ; one task (description, scoring, best round, every trial): %stask/?t=<task id>\n"
+        "- One task (description, scoring, best round, every trial): %stask/?t=<task id>\n"
         "- One trial, round by round: %srun/?r=<trial id>\n- How it works (framework, method, citation): %show/\n"
         "- Every suite and task in text: %sllms-full.txt\n"
     ) % (TITLE, n_scored, len(suites), n_all, len(lb.get("categories", {})), len(live), len(agents), "{:,}".format(n_trials), "{:,}".format(n_rounds),
-         lb.get("tasks_summed", len(scored)), board, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE)
+         lb.get("tasks_summed", len(scored)), board, SITE, SITE, SITE, SITE, SITE, SITE, SITE, SITE)
     open(os.path.join(root, "llms.txt"), "w", encoding="utf-8").write(head)
     full = [head, "\n## Suites and tasks\n"]
     for s in suites:

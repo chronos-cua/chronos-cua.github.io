@@ -39,7 +39,7 @@
       var tz = FD.teaser || { tasks: 0, cpus: 4, mem_gib: 8, games: [] };
       var rows = lbRows().slice().sort(function (a, b) { return a.rank - b.rank; });
       var mini = rows.map(function (r) {
-        return '<a class="ml" href="' + esc(lbHref(r.key)) + '"><span class="mk">' + r.rank + '</span><span class="mn">' + esc(r.agent) + '</span><span class="mt">' + grid(T01) +
+        return '<a class="ml" href="' + esc(lbHref(r.key)) + '"><span class="mk">' + r.rank + '</span><span class="mn"><i class="dot" style="background:' + col(((D.leaderboard || {}).agent_ids || {})[r.key]) + '"></i><span class="an">' + esc(r.agent) + '</span></span><span class="mt">' + grid(T01) +
           '<i class="fl" style="width:' + pct(r.score) + '"></i><i class="ci" style="left:' + pct(r.lo) + ";width:" + pct(r.hi - r.lo) + '"></i></span><span class="mv">' + r.score.toFixed(2) + "</span></a>";
       }).join("");
       // the task panel: a mosaic of real task clips from different suites (U.teaser_panel), labelled by suite
@@ -58,7 +58,7 @@
         '<p class="own">' + f("own", { cpus: tz.cpus, mem: tz.mem_gib }) + "</p>" +
         '<div class="tz-io" aria-hidden="true"><div class="io fwd"><span>' + f("inputs") + '</span><i></i></div><div class="io back"><span>' + f("frames") + "</span><i></i></div></div>" +
         '<div class="tz-b"><p class="tzh">' + f("tz_tasks", { n: (SD.counts || {}).scored || "", s: sus.length }) + '</p><div class="tgs">' + games + "</div></div>" +
-        '<div class="tz-c"><p class="tzh">' + f("tz_lb") + '</p><div class="mini">' + mini + '<div class="mini-ax"><span></span><span></span>' + axisTicks(T01) + '<span></span></div></div><p class="mcap">' + f("rel_over", { n: tz.tasks }) + "</p></div>" +
+        '<div class="tz-c"><p class="tzh">' + f("tz_lb") + '</p><div class="mini">' + mini + '<div class="mini-ax"><span></span><span></span>' + axisTicks(T01) + '<span></span></div></div><p class="mcap">' + f("rel_over", { n: (D.leaderboard && D.leaderboard.tasks_summed) || tz.tasks }) + "</p></div>" +
       "</div>";
     }
 
@@ -155,7 +155,7 @@
           '<div class="ar r"><span>' + f("fw_keys") + "</span><i></i><em>" + f("fw_keys_s") + "</em></div>" +
           '<div class="ar l"><span>' + f("fw_frames", { w: p.screen_w, h: p.screen_h }) + "</span><i></i></div>" +
           '<div class="ar l dim"><span>' + f("fw_meta") + "</span><i></i></div></div>" +
-        '<div class="fw-r bx"><b>' + f("fw_desk") + '</b><img loading="lazy" src="' + B + 'assets/thumbs/desktop.jpg" alt=""><span>' + f("fw_desk_1") + '</span><span class="mute">' + f("fw_desk_2") + "</span></div>" +
+        '<div class="fw-r bx"><b>' + f("fw_desk") + '</b><img loading="lazy" src="' + B + 'assets/thumbs/desktop.jpg" alt="' + f("fw_desk_alt") + '"><span>' + f("fw_desk_1") + '</span><span class="mute">' + f("fw_desk_2") + "</span></div>" +
       "</div>";
       return a + "</div>";
     }
