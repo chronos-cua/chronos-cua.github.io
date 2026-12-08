@@ -1,7 +1,7 @@
 {
  "_note": "Where the per-round videos of every trial are hosted. base is the one value to change: the site builds each round's address as base + runs/<h2>/<slug>/round<k>.mp4 (and .jpg for its poster), where slug = <task>--<last 7 characters of the trial id>[-s<seat>] and h2 = the first two hex characters of sha1(slug). repo is the HF dataset that scripts/build_rounds.py --check-hf lists to find the rounds that are hosted.",
- "repo": "chronos-cua/chronos-cua",
- "base": "https://huggingface.co/datasets/chronos-cua/chronos-cua/resolve/main/",
+ "repo": "chronos-cua/chronos-cua-runs",
+ "base": "https://huggingface.co/datasets/chronos-cua/chronos-cua-runs/resolve/main/",
  "prefix": "runs",
  "_hold": "Tasks whose recordings show Steam account names on screen (CS2 kill feed, radio chat, round panels; Dota 2 kill notices). hold: their featured clip is not remade (the earlier, checked clip stays). stage_hold: their round videos are not staged for the dataset. The blur boxes apply to featured clips only; never stage these tasks without blurring and checking every round.",
  "hold": [

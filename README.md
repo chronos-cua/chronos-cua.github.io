@@ -20,7 +20,7 @@ Plain HTML, CSS and JS with no build step, served as-is by GitHub Pages. The onl
   Then run `python3 scripts/clean_clips.py`: it crops the recorder's frame, status line and input box off new clips and posters
   (bands per task in `scripts/media_config.json` "clean"; cleaned clips are marked in `data/task_media.json`).
   Round videos are not in this repository: each is at `base + runs/<h>/<slug>/round<k>.mp4` (poster `.jpg`), with `base` the one
-  value in `scripts/media_config.json` (default: the HF dataset `chronos-cua/chronos-cua`). `--stage DIR` lays the files out for
+  value in `scripts/media_config.json` (default: the public HF dataset `chronos-cua/chronos-cua-runs`). `--stage DIR` lays the files out for
   upload; after uploading, `--check-hf` marks the hosted rounds and the task pages show their players.
 - `assets/`: figures, video clips with posters, and self-hosted fonts (SIL Open Font License, see `assets/fonts/`).
 
