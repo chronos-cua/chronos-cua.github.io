@@ -29,7 +29,7 @@
   {
    "id": "question",
    "title": {
-    "en": "The Research Question",
+    "en": "The research question",
     "zh": "核心研究问题"
    },
    "lead": {
@@ -53,7 +53,7 @@
   {
    "id": "taxonomy",
    "title": {
-    "en": "Nine Task Categories",
+    "en": "Nine task categories",
     "zh": "九大任务类别"
    },
    "lead": {
@@ -65,7 +65,7 @@
   {
    "id": "infra",
    "title": {
-    "en": "How Tasks Run",
+    "en": "How tasks run",
     "zh": "评测运行机制"
    },
    "lead": {
@@ -77,7 +77,7 @@
   {
    "id": "agents",
    "title": {
-    "en": "Who We Evaluated",
+    "en": "Who we evaluated",
     "zh": "参评智能体与对照组"
    },
    "lead": {

@@ -1,23 +1,21 @@
 /* ChronOS project site. Plain JS, no build step; one script for every page.
-   Pages: / (home), leaderboard/, suites/, suite/?s=<suite>, tasks/, task/?t=<task>, run/?r=<trial>, how/ and 404.html;
+   Pages: / (home), leaderboard/, suites/, suite/?s=<suite>, task/?t=<task>, run/?r=<trial>, how/ and 404.html;
    body[data-page] says which page this is (the HTML of each is written by scripts/make_pages.py).
-   Data: data/*.json, fetched at load; under file:// (or if fetch fails) the copy in data/inline.js. */
+   Data: the data/*.json files a page needs (PAGE_FILES), fetched at load; under file:// (or if a fetch fails) data/inline.js, loaded on demand. */
 (function () {
   "use strict";
   var U = window.LDB_UI;
   var PAGE = document.body.getAttribute("data-page") || "home";
   // the site root, from this script's own address (js/site.js), so the pages work at / and under a sub-path
   var BASE = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/js\/site\.js(\?.*)?$/, "") : "./"; })();
+  var VER = (function () { var s = document.currentScript && document.currentScript.src, m = s && s.match(/\?v=[\w.-]+/); return m ? m[0] : ""; })();
   var Q = new URLSearchParams(location.search);
-  var store = (function () { try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); return localStorage; } catch (e) { return null; } })();
-  var S = { lang: "en",
-    tab: 0, sort: "rank", dir: 1, D: {} };
+  var S = { tab: 0, sort: "rank", dir: 1, D: {} };
   var P = {
     home: function (a) { return BASE + (a ? "#" + a : ""); },
     lb: function (a) { return BASE + "leaderboard/" + (a ? "#" + a : ""); },
     suites: function () { return BASE + "suites/"; },
     suite: function (s) { return BASE + "suite/?s=" + encodeURIComponent(s); },
-    tasks: function (q) { return BASE + "tasks/" + (q || ""); },
     task: function (id, a) { return BASE + "task/?t=" + encodeURIComponent(id) + (a ? "#" + a : ""); },
     run: function (slug) { return BASE + "run/?r=" + encodeURIComponent(slug); },
     how: function (a) { return BASE + "how/" + (a ? "#" + a : ""); }
@@ -30,7 +28,7 @@
     var sd = S.D.suites || {}, sc = sd.counts && sd.counts.scored, ns = (sd.suites || []).length, nb = S.D.leaderboard && S.D.leaderboard.tasks_summed;
     return x.replace(/\{scored\}/g, sc != null ? sc : "").replace(/\{suites\}/g, ns || "").replace(/\{board\}/g, nb != null ? nb : "").replace(/\{n:(\w+)\}/g, function (m, c) { var f = (tax() || []).filter(function (k) { return k.category_id === c; })[0]; return f ? f.n_tasks : m; });
   }
-  function t(o) { if (o == null) return ""; if (typeof o === "string") return fill(o); return fill(o[S.lang] || o.en || o.zh || ""); }
+  function t(o) { if (o == null) return ""; if (typeof o === "string") return fill(o); return fill(o.en || ""); }  // English only (owner, 12-08)
   function L(k) { return t(U.t[k]); }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function $(s, r) { return (r || document).querySelector(s); }
@@ -39,15 +37,28 @@
   function int(n) { return Number(n || 0).toLocaleString("en-US"); }
 
   // ---------- data ----------
-  var FILES = ["content", "short", "leaderboard", "findings_detail", "manifest", "manifest_b", "figures", "tasks", "task_media", "task_details", "suites", "runs", "wall"];
+  // each page fetches only the data it draws (the nav and footer need none); manifest*.json are not drawn by any page
+  var COMMON = ["content", "short", "leaderboard", "tasks", "task_media", "suites"];
+  var PAGE_FILES = { home: ["figures", "task_details", "runs", "wall"], leaderboard: ["findings_detail", "figures"], suites: [], how: ["figures"],
+    suite: ["task_details", "runs"], task: ["task_details", "runs"], run: ["task_details", "runs"] };
+  var FILES = COMMON.concat(PAGE_FILES[PAGE] || []);
   function getJSON(name) {
     if (location.protocol === "file:") return Promise.resolve(null);
     return fetch(BASE + "data/" + name + ".json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  // data/inline.js (every data file in one script, about 0.8 MB) is loaded only when a fetch fails, e.g. under file://
+  function inline() {
+    if (window.LDB_INLINE) return Promise.resolve(window.LDB_INLINE);
+    return new Promise(function (ok) {
+      var s = document.createElement("script"); s.src = BASE + "data/inline.js" + VER;
+      s.onload = function () { ok(window.LDB_INLINE || {}); }; s.onerror = function () { ok({}); };
+      document.head.appendChild(s);
+    });
+  }
   function load() {
-    var inl = window.LDB_INLINE || {};
     return Promise.all(FILES.map(getJSON)).then(function (r) {
-      FILES.forEach(function (f, i) { S.D[f] = r[i] || inl[f] || null; });
+      return (r.indexOf(null) >= 0 ? inline() : Promise.resolve({})).then(function (inl) { FILES.forEach(function (f, i) { S.D[f] = r[i] || inl[f] || null; }); });
+    }).then(function () {
       // media from data/task_media.json (assets/tasks/*): each task's featured clip, its best round
       function rel(p) { return p ? String(p).replace(/^\.?\//, "").replace(/^assets\//, "") : null; }
       var tm = S.D.task_media, list = Array.isArray(tm) ? tm : ((tm && (tm.clips || tm.tasks)) || []);
@@ -131,7 +142,7 @@
   function agentColor(k) { return U.agent_colors[agentId(k)] || "#8F929C"; }
   function fmt(k, o) { var s = L(k); for (var x in o) s = s.split("{" + x + "}").join(o[x]); return s; }
   function tagL(v) { var m = U.tag_labels || {}; return m[v] ? t(m[v]) : v; }
-  function secs(s) { if (s == null) return "–"; s = +s; if (s % 60 === 0 && s >= 60) return (s / 60) + (S.lang === "zh" ? " 分钟" : " min"); return s + (S.lang === "zh" ? " 秒" : " s"); }
+  function secs(s) { if (s == null) return "–"; s = +s; if (s % 60 === 0 && s >= 60) return (s / 60) + " min"; return s + " s"; }
   function tdName(id) { var d = TDx()[id]; var f = findTask(id); return f ? t(f.task.name) : (d ? t(d.name) : taskName(id)); }
   // the counts every page agrees on: tasks in data/tasks.json (scored, interface checks, not counted), suites, agents, trials, rounds
   function totals() {
@@ -162,10 +173,10 @@
 
   /* ---------- shared tiles ---------- */
   // one suite = one tile: its cover task's clip (poster, plays on hover), name and task count; opens the suite's page
-  function suiteCard(su) {
+  function suiteCard(su, desc) {
     var si = suiteInfo(su), id = suiteClip(su), c = S.byTask && S.byTask[id], k = suiteTasks(su).length + ((SU(su) || {}).upcoming || []).length;
     return '<a class="su" href="' + esc(P.suite(su)) + '" data-su="' + esc(su) + '"><span class="sum' + (/^robot-/.test(id) ? " rb" : "") + '">' + (c && c.poster ? '<img loading="lazy" alt="" src="' + esc(asset(c.poster)) + '">' + vid(c, true) : '<span class="noimg"></span>') +
-      '</span><span class="sub2"><b>' + esc(t(si.name)) + '</b><i>' + esc(nTasks(k)) + "</i></span></a>";
+      '</span><span class="sub2"><b>' + esc(t(si.name)) + '</b><i>' + esc(nTasks(k)) + "</i>" + (desc && si.desc ? "<span>" + esc(t(si.desc)) + "</span>" : "") + "</span></a>";
   }
   // the scoring label on a card; the CS2 map tasks are shown plainly, without one (owner, 12-07)
   function cardTally(id) { return /^cs2-/.test(id) && tallyOf(id) === "not-counted" ? "" : tallyL(tallyOf(id)); }
@@ -194,8 +205,8 @@
       if (r.rank != null) rank = r.rank;
       var a = AG().filter(function (x) { return x.key === r.key; })[0] || {};
       a = { name: agentName(r.key), harness: a.harness };
-      return '<div class="br"' + (opts.open ? ' role="button" tabindex="0" aria-expanded="false" data-k="' + esc(r.key) + '"' : "") + '><span class="rk">' + rank + '</span><span class="nm"><i class="dot" style="background:' + agentColor(r.key) + '"></i>' + esc(a.name) +
-        (a.harness ? "<small>" + esc(a.harness) + "</small>" : "") + '</span><span class="tr"><i class="fl" style="width:' + (r.v * 100).toFixed(1) + '%;background:' + agentColor(r.key) + '"></i>' +
+      return '<div class="br"' + (opts.open ? ' role="button" tabindex="0" aria-expanded="false" data-k="' + esc(r.key) + '"' : "") + '><span class="rk">' + rank + '</span><span class="nm"><i class="dot" style="background:' + agentColor(r.key) + '"></i><span class="an">' + esc(a.name) + "</span>" +
+        (a.harness ? "<small>" + esc(a.harness) + "</small>" : "") + (opts.open ? '<span class="chev" aria-hidden="true"></span>' : "") + '</span><span class="tr"><i class="fl" style="width:' + (r.v * 100).toFixed(1) + '%;background:' + agentColor(r.key) + '"></i>' +
         (r.lo != null ? '<i class="ci" style="left:' + (r.lo * 100).toFixed(1) + "%;width:" + Math.max(0.5, (r.hi - r.lo) * 100).toFixed(1) + '%"></i>' : "") + '</span><b class="vv">' + r.v.toFixed(2) + "</b>" +
         (r.sub ? '<span class="bsub">' + esc(r.sub) + "</span>" : "") + "</div>";
     }).join("") + '<div class="bax"><span></span><span class="ticks">' + [0, 0.25, 0.5, 0.75, 1].map(function (v) { return '<i style="left:' + v * 100 + '%">' + (v === 0 ? "0" : v === 1 ? "1" : String(v).slice(1)) + "</i>"; }).join("") + "</span><span></span></div></div>";
@@ -213,7 +224,7 @@
       '<div class="btns">' + btns + "</div></div></section>";
   }
   // data/wall.json (scripts/make_wall.py): a cols x rows grid of task tiles, encoded as block x block videos.
-  // The wall is decorative (aria-hidden, out of the tab order); a click on a tile opens that task.
+  // The wall is decorative (aria-hidden, no links or focus stops inside); a click on a tile opens that task (wire()).
   function heroWall() {
     var W = S.D.wall; if (!W || !W.tiles) return "";
     var bc = W.bc || W.block, br = W.br || W.block, nbc = W.cols / bc, nbr = W.rows / br, Qz = W.quiet || [-1, -1, -1, -1];
@@ -224,17 +235,19 @@
     }).join("");
     var tiles = W.tiles.map(function (id, i) {
       var r = Math.floor(i / W.cols), c = i % W.cols, q = r >= Qz[0] && r <= Qz[1] && c >= Qz[2] && c <= Qz[3];
-      return '<a href="' + esc(P.task(id)) + '" tabindex="-1"' + (q ? ' class="q"' : "") + "><span>" + esc(taskName(id)) + "</span></a>";
+      return '<div class="wt' + (q ? " q" : "") + '" data-href="' + esc(P.task(id)) + '"><span>' + esc(taskName(id)) + "</span></div>";
     }).join("");
     return '<div class="wall" aria-hidden="true" style="--wc:' + W.cols + ";--wr:" + W.rows + ";--wbc:" + nbc + ";--wbr:" + nbr + '"><div class="wblk">' + blocks + '</div><div class="wtil">' + tiles + "</div></div>";
   }
+  // the agents' harnesses, from data/tasks.json: "Codex and Claude Code"
+  function harnesses() { var hs = []; AG().forEach(function (a) { if (a.harness && hs.indexOf(a.harness) < 0) hs.push(a.harness); }); return hs.length > 1 ? hs.slice(0, -1).join(", ") + " and " + hs[hs.length - 1] : hs.join(""); }
   // the benchmark in numbers, every one counted from the data
   function statement() {
     var T = totals();
     function n(v, k, sub) { return '<div class="cnt"><dt>' + int(v) + "</dt><dd>" + esc(L(k)) + (sub ? "<small>" + esc(sub) + "</small>" : "") + "</dd></div>"; }
     return '<section class="sec counts" id="numbers"><div class="in"><dl class="cntrow rv">' +
-      n(T.scored, "n_scored", fmt("n_scored_sub", { all: T.tasks, r: T.live })) + n(T.suites, "n_suites", fmt("n_suites_sub", { c: T.cats })) + n(T.agents, "n_agents") +
-      n(T.trials, "n_trials", fmt("n_trials_sub", { r: int(T.rounds) })) + n(T.hours, "n_hours") + "</dl>" +
+      n(T.scored, "n_scored", fmt("n_scored_sub", { all: T.tasks, r: T.live })) + n(T.suites, "n_suites", fmt("n_suites_sub", { c: T.cats })) + n(T.agents, "n_agents", fmt("n_agents_sub", { h: harnesses() })) +
+      n(T.trials, "n_trials", fmt("n_trials_sub", { r: int(T.rounds) })) + n(T.hours, "n_hours", L("n_hours_sub")) + "</dl>" +
       '<p class="cntnote rv">' + esc(fmt("nums_line", { n: T.board })) + "</p></div></section>";
   }
   // the leaderboard on the home page: overall or one category at a time; a click on an agent shows its categories
@@ -250,7 +263,7 @@
     var lb = S.D.leaderboard, c = S.hb || "overall", rows, n;
     if (c === "overall") { rows = lb.rows.map(function (r) { return { key: r.key, v: r.score, lo: r.lo, hi: r.hi, rank: r.rank }; }); n = lb.tasks_summed; }
     else { rows = lb.categories[c].rows.map(function (r) { return { key: r.key, v: r.score, lo: r.lo, hi: r.hi, rank: r.rank }; }); n = lb.categories[c].tasks; }
-    return '<p class="boardnote">' + esc(c === "overall" ? fmt("hb_desc", { n: n }) : fmt("hb_desc_c", { n: n, c: catName(c) })) + "</p>" + bars(rows, { open: c === "overall", cls: "hbars" }) +
+    return '<p class="boardnote">' + esc(c === "overall" ? fmt("hb_desc", { n: n, s: totals().liveScored }) : fmt("hb_desc_c", { n: n, c: catName(c) })) + "</p>" + bars(rows, { open: c === "overall", cls: "hbars" }) +
       (c === "overall" ? '<p class="tip">' + esc(L("hb_hint")) + "</p>" : "");
   }
   function agentCats(k) {
@@ -273,7 +286,9 @@
       var ks = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; });
       if (!ks.length) return "";
       var sum = 0; ks.forEach(function (x) { sum += cnt[x]; });
-      return '<div class="dax"><h3>' + esc(L(k)) + '</h3><div class="dst">' + ks.map(function (x, i) {
+      // a thin bar split in proportion to the counts, then a plain key with the counts (statistics, nothing to click)
+      var bar = '<div class="daxbar" aria-hidden="true">' + ks.map(function (x, i) { return '<i style="flex:' + cnt[x] + ";--i:" + i + '"></i>'; }).join("") + "</div>";
+      return '<div class="dax"><h3>' + esc(L(k)) + "</h3>" + bar + '<div class="dst">' + ks.map(function (x, i) {
         return '<span class="ds" style="flex:' + cnt[x] + ";--i:" + i + '" title="' + esc(tagL(x) + ": " + cnt[x]) + '"><b>' + esc(tagL(x)) + "</b><i>" + cnt[x] + "</i></span>";
       }).join("") + "</div></div>";
     }
@@ -282,7 +297,7 @@
   }
   function suitesSec() {
     return '<section class="sec" id="suites"><div class="in">' + sechead("", esc(L("h_suites_home")), fmt("tp_sub", { n: totals().scored, s: totals().suites })) +
-      '<div class="sug rv">' + coverSuites().map(suiteCard).join("") + "</div>" + more(P.suites(), L("suites_all")) + "</div></section>";
+      '<div class="sug rv">' + coverSuites().map(function (su) { return suiteCard(su); }).join("") + "</div></div></section>";
   }
   function howSec() {
     var wb = sec("what_we_built");
@@ -312,33 +327,34 @@
       if (typeof va === "string") return dir * va.localeCompare(vb);
       return dir * ((va == null ? -9 : va) - (vb == null ? -9 : vb));
     });
-    function th(key, label, cls) { var on = k === key; return '<th class="' + (cls || "") + (on ? " on" : "") + '" data-sort="' + key + '" scope="col" aria-sort="' + (on ? (dir > 0 ? "ascending" : "descending") : "none") + '">' + label + (on ? '<span class="ar">' + (dir > 0 ? "↑" : "↓") + "</span>" : "") + "</th>"; }
+    function th(key, label, cls, tip) { var on = k === key; return '<th class="' + (cls || "") + (on ? " on" : "") + '" data-sort="' + key + '"' + (tip ? ' title="' + esc(tip) + '"' : "") + ' scope="col" aria-sort="' + (on ? (dir > 0 ? "ascending" : "descending") : "none") + '"><button type="button" class="thb">' + label + (on ? '<span class="ar" aria-hidden="true">' + (dir > 0 ? "↑" : "↓") + "</span>" : "") + "</button></th>"; }
     function f2(v) { return v == null ? "–" : Number(v).toFixed(2); }
     function heat(v, sel) { if (v == null) return '<td class="hm' + (sel ? " sel" : "") + '">–</td>'; var p = Math.max(0, Math.min(1, (v - 0.1) / 0.8)); return '<td class="hm' + (sel ? " sel" : "") + '" style="--p:' + Math.round(p * 100) + '%"' + (p > 0.6 ? " data-hi" : "") + ">" + f2(v) + "</td>"; }
     var head = "<tr>" + th("rank", esc(L("lb_rank"))) + th("agent", esc(L("lb_agent"))) + th("harness", esc(L("lb_harness"))) + th("score", esc(L("lb_score"))) + (cat === "overall" ? th("last_round", esc(L("lb_rounds"))) : "") +
-      cats.map(function (c) { return th("cat:" + c, esc(catName(c)).replace(/ &amp; /g, "&nbsp;&amp; "), "hmh" + (c === cat ? " sel" : "")); }).join("") + "</tr>";
+      cats.map(function (c) { return th("cat:" + c, esc((U.cat_col || {})[c] || catName(c)), "hmh" + (c === cat ? " sel" : ""), catName(c)); }).join("") + "</tr>";
     var body = rows.map(function (r) {
       var d = (r.last_round != null && r.round1 != null) ? r.last_round - r.round1 : 0;
-      return '<tr class="' + (r.rank === 1 ? "first" : "") + (S.lbhl && (S.lbhl === r.key || S.lbhl === r.agent) ? " hl" : "") + '"><td class="rk">' + r.rank + '</td><td class="ag">' + esc(r.agent) + '</td><td class="hn">' + esc(r.harness) + "</td>" +
+      return '<tr class="' + (r.rank === 1 ? "first" : "") + (S.lbhl && (S.lbhl === r.key || S.lbhl === r.agent) ? " hl" : "") + '"><td class="rk">' + r.rank + '</td><td class="ag"><span class="rkm">' + r.rank + "</span>" + esc(r.agent) + '</td><td class="hn">' + esc(r.harness) + "</td>" +
         '<td class="sc"><div class="scw"><span class="bar" title="95% CI ' + f2(r.lo) + "–" + f2(r.hi) + '"><span class="fill" style="width:' + (r.score * 100) + '%"></span><span class="ci" style="left:' + (r.lo * 100) + "%;width:" + Math.max(0.6, (r.hi - r.lo) * 100) + '%"></span><span class="pt" style="left:' + (r.score * 100) + '%"></span></span><b>' + f2(r.score) + "</b></div></td>" +
         (cat === "overall" ? '<td class="rd">' + f2(r.round1) + ' → <b class="' + (d > 0.005 ? "up" : d < -0.005 ? "dn" : "") + '">' + f2(r.last_round) + "</b></td>" : "") +
         cats.map(function (c) { return heat((r.cats || {})[c], c === cat); }).join("") + "</tr>";
     }).join("");
-    return '<div class="lbwrap rv on"><div class="lbscroll"><table class="lb"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div>" +
-      '<div class="lbfoot"><span>' + esc(cat === "overall" ? fmt("lb_note", { n: totals().board }) : L("lb_cat_note") + " " + fmt("lb_note", { n: totals().board })) + '</span><span class="k">0.1 <span class="ramp"></span> 0.9 · ' + esc(L("lb_sort")) + "</span></div></div>";
+    return '<div class="lbwrap rv on"><div class="lbsx"><div class="lbscroll"><table class="lb"><thead>' + head + "</thead><tbody>" + body + "</tbody></table></div></div>" +
+      '<div class="lbfoot"><span>' + esc(cat === "overall" ? fmt("lb_note", { n: totals().board, s: totals().liveScored }) : L("lb_cat_note") + " " + fmt("lb_note", { n: totals().board, s: totals().liveScored })) + '</span><span class="k">0.1 <span class="ramp"></span> 0.9 · ' + esc(L("lb_sort")) + "</span></div></div>";
   }
   var CAPK = { overall: "leaderboard", capability: "capability_breakdown", rounds: "round_boards", human_ref: "human_reference", harness: "harness_ablation" };
   // suite by suite: each agent's mean relative score over a suite's scored tasks
   function suiteMatrix() {
     var ss = coverSuites().filter(function (su) { return suiteTasks(su).some(function (id) { return tallyOf(id) === "scored"; }); });
-    var ags = (S.D.leaderboard.rows || []).map(function (r) { return r.key; });
+    var ags = ((S.D.leaderboard && S.D.leaderboard.rows) || []).map(function (r) { return r.key; });
+    if (!ags.length) return "";
     var M = {}; ss.forEach(function (su) { M[su] = meanRel(suiteTasks(su)); });
     function cell(o) { if (!o) return '<td class="hm">–</td>'; var p = Math.max(0, Math.min(1, (o.v - 0.1) / 0.8)); return '<td class="hm" style="--p:' + Math.round(p * 100) + '%"' + (p > 0.6 ? " data-hi" : "") + ">" + o.v.toFixed(2) + "</td>"; }
-    return '<div class="lbwrap rv"><div class="lbscroll"><table class="lb sm2"><thead><tr><th scope="col">' + esc(L("td_suite")) + "</th>" + ags.map(function (k) { return '<th scope="col" class="hmh"><i class="dot" style="background:' + agentColor(k) + '"></i>' + esc(agentName(k)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    return '<div class="lbwrap rv"><div class="lbsx"><div class="lbscroll"><table class="lb sm2"><thead><tr><th scope="col">' + esc(L("td_suite")) + "</th>" + ags.map(function (k) { return '<th scope="col" class="hmh"><i class="dot" style="background:' + agentColor(k) + '"></i>' + esc(agentName(k)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       ss.map(function (su) {
         var n = suiteTasks(su).filter(function (id) { return tallyOf(id) === "scored"; }).length;
         return '<tr><td class="ag"><a href="' + esc(P.suite(su)) + '">' + esc(t(suiteInfo(su).name)) + "</a><small>" + esc(fmt("sm_n", { n: n })) + "</small></td>" + ags.map(function (k) { return cell(M[su][k]); }).join("") + "</tr>";
-      }).join("") + '</tbody></table></div><div class="lbfoot"><span>' + esc(L("sm_note")) + '</span><span class="k">0.1 <span class="ramp"></span> 0.9</span></div></div>';
+      }).join("") + '</tbody></table></div></div><div class="lbfoot"><span>' + esc(L("sm_note")) + '</span><span class="k">0.1 <span class="ramp"></span> 0.9</span></div></div>';
   }
   function findingsBlock() {
     var fd = (S.D.findings_detail && S.D.findings_detail.findings) || [];
@@ -350,7 +366,7 @@
   }
   function leaderboardPage() {
     var tabs = U.fig_tabs;
-    return pagehead(L("nav_results"), L("h_results"), fmt("lb_note", { n: totals().board })) +
+    return pagehead(L("nav_results"), L("h_results"), fmt("lb_note", { n: totals().board, s: totals().liveScored })) +
       '<section class="sec tight" id="board"><div class="in">' + lbTabs() + '<div id="lbslot">' + lbTable() + "</div></div></section>" +
       '<section class="sec" id="by-suite"><div class="in">' + sechead("", esc(L("h_by_suite")), L("sub_by_suite")) + suiteMatrix() + "</div></section>" +
       '<section class="sec" id="figures"><div class="in">' + sechead("", esc(L("eb_figs")), "") +
@@ -362,7 +378,7 @@
   /* ---------- suites page, suite page ---------- */
   function suitesPage() {
     return pagehead(L("tp_eb"), L("tp_h"), fmt("tp_sub", { n: totals().scored, s: totals().suites })) +
-      '<section class="sec tight"><div class="in"><div class="sug" id="sugrid">' + coverSuites().map(suiteCard).join("") + "</div></div></section>";
+      '<section class="sec tight"><div class="in"><div class="sug" id="sugrid">' + coverSuites().map(function (su) { return suiteCard(su, true); }).join("") + "</div></div></section>";
   }
   function suitePage(su) {
     var ss = coverSuites(), i = ss.indexOf(su);
@@ -373,49 +389,19 @@
     var nS = ids.filter(function (x) { return tallyOf(x) === "scored"; }).length, nT = 0, nR = 0;
     ids.forEach(function (x) { var r = RUNS(x); (r && r.trials || []).forEach(function (tr) { nT++; nR += tr.rounds.length; }); });
     function fact(k, v) { return v ? "<tr><th>" + esc(L(k)) + "</th><td>" + v + "</td></tr>" : ""; }
-    var facts = '<table class="facts">' + fact("f_tasks", esc(nTasks(ids.length + up.length)) + (" · " + esc(fmt("f_scored", { n: (SU(su) || {}).scored != null ? SU(su).scored : nS })))) +
+    var facts = '<table class="facts">' + fact("f_tasks", esc(nTasks(ids.length + up.length)) + " · " + esc((function (n) { return n === nS ? fmt("f_scored", { n: n }) : fmt("f_scored_rec", { n: n, r: nS }); })((SU(su) || {}).scored != null ? SU(su).scored : nS))) +
       fact("f_cats", Object.keys(cats).map(function (k) { return esc(catName(k)); }).join(" · ")) +
       fact("f_runs", nT ? esc(fmt("rn_count", { t: int(nT), r: int(nR) })) : "") + "</table>";
     var M = meanRel(ids), res = bars(AG().map(function (a) { var o = M[a.key]; return { key: a.key, v: o ? o.v : null }; }), { cls: "sb" });
     return '<header class="phead suh"><div class="in"><div class="suhg"><div>' + crumb([[L("td_back"), P.suites()], [t(si.name)]]) +
       '<p class="eb">' + esc(L("su_eb")) + '</p><h1 class="h2">' + esc(t(si.name)) + "</h1>" + (si.desc ? '<p class="sub">' + esc(t(si.desc)) + "</p>" : "") + facts + "</div>" +
-      (c ? '<div class="sucov"><div class="vpv"><video class="tdv" muted loop autoplay playsinline poster="' + esc(asset(c.poster)) + '" src="' + esc(asset(c.mp4)) + '"></video></div><p class="figcap"><a class="lnk" href="' + esc(P.task(id)) + '">' + esc(tdName(id)) + " →</a></p></div>" : "") +
+      (c ? '<div class="sucov"><div class="vpv"><video class="tdv" muted loop autoplay playsinline poster="' + esc(asset(c.poster)) + '" src="' + esc(asset(c.mp4)) + '"></video></div><p class="figcap"><a class="sucl" href="' + esc(P.task(id)) + '">' + esc(tdName(id)) + ' <span aria-hidden="true">→</span></a></p></div>' : "") +
       "</div></div></header>" +
       (res ? '<section class="sec tight" id="results"><div class="in">' + sechead("", esc(L("su_results")), fmt("su_results_sub", { n: nS })) + res + more(P.lb("by-suite"), L("lb_full")) + "</div></section>" : "") +
       '<section class="sec" id="tasks"><div class="in">' + sechead("", esc(L("su_tasks")), nTasks(ids.length + up.length)) +
       '<div class="tks">' + ids.map(tkCard).join("") + "</div>" +
       // tasks without a recorded round yet: one plain line under the grid, not empty cards
       (up.length ? '<p class="tkupl"><b>' + esc(L("su_upnext")) + "</b> " + up.map(function (u) { return esc(t(u.name)); }).join(" · ") + "</p>" : "") + pager(prev, next, "su_prev", "su_next", (i + 1) + " / " + ss.length) + "</div></section>";
-  }
-
-  /* ---------- tasks page: every task, with a search box and filters (category, suite, scoring) ---------- */
-  function tasksPage() {
-    var su = Q.get("s") || "";
-    S.tf = S.tf || { q: Q.get("q") || "", s: coverSuites().indexOf(su) >= 0 ? su : "", tl: "" };
-    var f = S.tf;
-    return pagehead(L("nav_tasks2"), L("tk_h"), fmt("tk_sub", { n: totals().live, s: totals().liveScored, sc: totals().scored })) +
-      '<section class="sec tight"><div class="in"><div class="tkbar"><input type="search" id="tkq" placeholder="' + esc(L("tk_search")) + '" aria-label="' + esc(L("tk_search")) + '" value="' + esc(f.q) + '">' +
-      '<select id="tks" aria-label="' + esc(L("td_suite")) + '"><option value="">' + esc(L("all_suites")) + "</option>" + coverSuites().map(function (x) { return '<option value="' + esc(x) + '"' + (f.s === x ? " selected" : "") + ">" + esc(t(suiteInfo(x).name)) + "</option>"; }).join("") + "</select>" +
-      '<select id="tkt" aria-label="' + esc(L("td_tally")) + '"><option value="">' + esc(L("all_tally")) + '</option><option value="scored"' + (f.tl === "scored" ? " selected" : "") + ">" + esc(L("tl_scored")) + '</option><option value="interface-check"' + (f.tl === "interface-check" ? " selected" : "") + ">" + esc(L("tl_check")) + '</option><option value="not-counted"' + (f.tl === "not-counted" ? " selected" : "") + ">" + esc(L("tl_notcounted")) + "</option></select></div>" +
-      '<p class="tkn" id="tkn" aria-live="polite"></p><div class="tks" id="tkgrid"></div></div></section>';
-  }
-  function taskMatches() {
-    var f = S.tf, q = (f.q || "").toLowerCase().trim();
-    return coverSuites().reduce(function (a, su) { return a.concat(suiteTasks(su)); }, []).filter(function (id) {
-      if (f.s && suiteOf(id) !== f.s) return false;
-      if (f.tl && tallyOf(id) !== f.tl) return false;
-      if (!q) return true;
-      var d = TDx()[id] || {}, hay = [id, tdName(id), t(d.summary), t(suiteInfo(suiteOf(id)).name), catName(catOf(id))].join(" ").toLowerCase();
-      return q.split(/\s+/).every(function (w) { return hay.indexOf(w) >= 0; });
-    });
-  }
-  function drawTasks() {
-    var all = taskMatches(), ids = all;
-    $("#tkn").textContent = fmt("tk_n", { n: all.length, all: totals().live });
-    $("#tkgrid").innerHTML = ids.length ? ids.map(tkCard).join("") : '<p class="empty">' + esc(L("tk_none")) + "</p>";
-    observe($("#tkgrid")); wireHover($("#tkgrid"));
-    var f = S.tf, p = new URLSearchParams(); if (f.q) p.set("q", f.q); if (f.s) p.set("s", f.s);
-    history.replaceState(null, "", location.pathname + (p.toString() ? "?" + p.toString() : ""));
   }
 
   /* ---------- task page, run page ---------- */
@@ -475,7 +461,7 @@
     return null;
   }
   function notFound(msg) {
-    return pagehead("404", msg || L("nf_h"), "") + '<section class="sec tight"><div class="in"><p class="nfl"><a class="btn" href="' + esc(P.home()) + '">' + esc(L("nf_home")) + '</a> <a class="btn" href="' + esc(P.suites()) + '">' + esc(L("tp_h")) + '</a> <a class="btn" href="' + esc(P.tasks()) + '">' + esc(L("tk_h")) + "</a></p></div></section>";
+    return pagehead("404", msg || L("nf_h"), "") + '<section class="sec tight"><div class="in"><p class="nfl"><a class="btn" href="' + esc(P.home()) + '">' + esc(L("nf_home")) + '</a> <a class="btn" href="' + esc(P.suites()) + '">' + esc(L("tp_h")) + "</a></p></div></section>";
   }
   function taskPage(id) {
     var d = TDx()[id], r = TR(id);
@@ -499,12 +485,13 @@
     // results on this task: each agent's relative score (share of wins against the field) and its mean raw round score
     var res = r.tally === "scored" ? bars(AG().map(function (a) { var x = r.agents && r.agents[a.key]; return { key: a.key, v: x ? x.rel : null, sub: x && x.mean != null ? fmt("td_mean", { v: fmtNum(x.mean) }) : "" }; }), { cls: "tb" }) : "";
     var pn = ids.length > 1 ? pager(prev ? [P.task(prev), tdName(prev)] : null, next ? [P.task(next), tdName(next)] : null, "td_prev", "td_next", fmt("td_of", { i: i + 1, n: ids.length })) : "";
-    return '<section class="sec tp td"><div class="in">' + crumb([[L("td_back"), P.suites()], [t(si.name), P.suite(rsu)], [tdName(id)]]) +
-      '<h1 class="h2">' + esc(tdName(id)) + '</h1><p class="sub">' + esc(t(d.summary)) + "</p>" +
-      '<div class="tdtop"><div class="tdmedia">' + media + "</div>" + facts + "</div>" +
+    // like the suite page: a page head, then bands (the task and its results; every trial)
+    return '<header class="phead td"><div class="in">' + crumb([[L("td_back"), P.suites()], [t(si.name), P.suite(rsu)], [tdName(id)]]) +
+      '<h1 class="h2">' + esc(tdName(id)) + '</h1><p class="sub">' + esc(t(d.summary)) + "</p></div></header>" +
+      '<section class="sec tight td" id="task"><div class="in"><div class="tdtop"><div class="tdmedia">' + media + "</div>" + facts + "</div>" +
       '<div class="tdbody">' + block("td_overview", "overview") + block("td_observe", "observe") + block("td_act", "act") + block("td_scoring", "scoring") + block("td_setup", "setup") + "</div>" +
-      (res ? '<section class="tdres"><h3>' + esc(L("td_results")) + '</h3><p class="note">' + esc(L("td_results_sub")) + "</p>" + res + "</section>" : "") +
-      '<div id="rnslot">' + trialsBlock(id) + "</div>" + pn + "</div></section>";
+      (res ? '<section class="tdres"><h3>' + esc(L("td_results")) + '</h3><p class="note">' + esc(L("td_results_sub")) + "</p>" + res + "</section>" : "") + "</div></section>" +
+      '<section class="sec td tdtr"><div class="in"><div id="rnslot">' + trialsBlock(id) + "</div>" + pn + "</div></section>";
   }
 
   function runPage(slug) {
@@ -547,8 +534,8 @@
   }
 
   /* ---------- chrome: nav, footer ---------- */
-  var NAV = [["leaderboard", "nav_results", function () { return P.lb(); }], ["suites", "nav_tasks", function () { return P.suites(); }], ["tasks", "nav_tasks2", function () { return P.tasks(); }], ["how", "nav_how", function () { return P.how(); }]];
-  var NAV_ON = { leaderboard: "leaderboard", suites: "suites", suite: "suites", tasks: "tasks", task: "tasks", run: "tasks", how: "how" };
+  var NAV = [["leaderboard", "nav_results", function () { return P.lb(); }], ["suites", "nav_tasks", function () { return P.suites(); }], ["how", "nav_how", function () { return P.how(); }]];
+  var NAV_ON = { leaderboard: "leaderboard", suites: "suites", suite: "suites", task: "suites", run: "suites", how: "how" };
   function chrome() {
     $(".brand").setAttribute("href", P.home());
     $("#navlinks").innerHTML = NAV.map(function (x) { return '<a href="' + esc(x[2]()) + '"' + (NAV_ON[PAGE] === x[0] ? ' class="on" aria-current="page"' : "") + ">" + esc(L(x[1])) + "</a>"; }).join("");
@@ -556,9 +543,8 @@
     if (ft) ft.innerHTML = '<div class="in"><span>' + esc(L("footer")) + "</span><nav>" + NAV.map(function (x) { return '<a href="' + esc(x[2]()) + '">' + esc(L(x[1])) + "</a>"; }).join("") +
       '<a href="' + esc(P.how("cite")) + '">' + esc(L("nav_cite")) + "</a>" + linkBtns(false) + "</nav></div>";
   }
-  var TITLE = { leaderboard: "nav_results", suites: "tp_h", tasks: "tk_h", how: "h_how" };
+  var TITLE = { leaderboard: "nav_results", suites: "tp_h", how: "h_how" };
   function render() {
-    document.documentElement.lang = S.lang === "zh" ? "zh" : "en";
     FG = window.LDB_FIGS.make({ t: t, esc: esc, D: S.D, taskName: taskName, base: BASE, P: P });
     S.tot = null;
     chrome();
@@ -567,7 +553,6 @@
     else if (PAGE === "leaderboard") { S.lbhl = Q.get("a"); html = leaderboardPage(); }
     else if (PAGE === "suites") html = suitesPage();
     else if (PAGE === "suite") { var su = Q.get("s") || Q.get("id") || ""; html = suitePage(su); if (SU(su)) title = t(suiteInfo(su).name); }
-    else if (PAGE === "tasks") html = tasksPage();
     else if (PAGE === "task") { var id = Q.get("t") || ""; html = taskPage(id); if (TR(id) && liveTasks().indexOf(id) >= 0) title = tdName(id); }
     else if (PAGE === "run") { var f = findRun(Q.get("r") || ""); html = runPage(Q.get("r") || ""); if (f) title = tdName(f.task) + " · " + agentName(f.tr.agent); }
     else if (PAGE === "how") html = howPage();
@@ -577,7 +562,6 @@
     var y = window.scrollY;
     $("#main").innerHTML = html;
     wire(); observe(document);
-    if (PAGE === "tasks") drawTasks();
     if (S.rendered) window.scrollTo(0, y);
     S.rendered = true;
   }
@@ -614,12 +598,24 @@
   }
 
   // ---------- interactions ----------
+  // a wide table on a narrow screen: a fade on the right edge until it is scrolled to the end
+  function edge(sc) { sc.parentNode.classList.toggle("more", sc.scrollLeft + sc.clientWidth < sc.scrollWidth - 2); }
+  function wireScroll() {
+    $$(".lbscroll").forEach(function (sc) {
+      if (!sc.__s) { sc.__s = true; sc.addEventListener("scroll", function () { edge(sc); }, { passive: true }); }
+      edge(sc);
+    });
+    // one resize listener for the page, over whichever tables are on it now
+    if (!S.rsz) { S.rsz = true; window.addEventListener("resize", function () { $$(".lbscroll").forEach(edge); }); }
+  }
   function wireTable() {
+    wireScroll();
     $$("table.lb th[data-sort]").forEach(function (h) {
       h.addEventListener("click", function () {
         var key = h.getAttribute("data-sort");
         if (S.sort === key) S.dir = -S.dir; else { S.sort = key; S.dir = (key === "rank" || key === "agent" || key === "harness") ? 1 : -1; }
         $("#lbslot").innerHTML = lbTable(); wireTable();
+        var nb = $('#lbslot th[data-sort="' + key + '"] button'); if (nb) nb.focus();
       });
     });
   }
@@ -649,9 +645,19 @@
     var d = TDx()[id] || {}, clip = (S.byTask && S.byTask[id]) || { mp4: "tasks/" + id + ".mp4", poster: "tasks/" + id + ".jpg" };
     var lb = $("#lightbox"); lb.className = "tzlb";
     $(".lb-body", lb).innerHTML = '<video class="native" controls autoplay muted loop playsinline preload="auto" poster="' + esc(asset(clip.poster)) + '" src="' + esc(asset(clip.mp4)) + '"></video>' +
-      '<p class="lb-cap"><b>' + esc(tdName(id)) + "</b>" + esc(t(d.summary)) + "</p>" +
+      '<p class="lb-cap" data-id="' + esc(id) + '"><b>' + esc(tdName(id)) + "</b>" + esc(t(d.summary)) + "</p>" +
       '<p class="lb-more"><a class="lnk" href="' + esc(P.task(id)) + '">' + esc(L("tz_details")) + " →</a></p>";
-    lb.hidden = false; S.lbFrom = document.activeElement; $(".lb-close", lb).focus();
+    lb.hidden = false; S.lbFrom = document.activeElement; behind(true); $(".lb-close", lb).focus();
+    // pages that do not load data/task_details.json (how/) fetch it the first time a clip opens, then fill in the summary
+    if (!S.D.task_details) needDetails().then(function () {
+      var cap = $(".lb-cap", lb), dd = TDx()[id];
+      if (!lb.hidden && cap && dd && cap.getAttribute("data-id") === id) cap.insertAdjacentText("beforeend", t(dd.summary));
+    });
+  }
+  function needDetails() {
+    if (!S.pDet) S.pDet = getJSON("task_details").then(function (r) { return r || inline().then(function (inl) { return inl.task_details || null; }); })
+      .then(function (r) { if (r) S.D.task_details = r; else S.pDet = null; });
+    return S.pDet;
   }
   function wire() {
     var main = $("#main");
@@ -664,6 +670,11 @@
         $$(".tab").forEach(function (x, i) { x.setAttribute("aria-selected", String(i === S.tab)); });
         $$(".tabpanel").forEach(function (p, i) { p.hidden = i !== S.tab; if (i === S.tab) $$(".rv", p).forEach(function (el) { el.classList.add("on"); }); });
       });
+    });
+    var wt = $(".wall .wtil");
+    if (wt) wt.addEventListener("click", function (e) {
+      var x = e.target.closest(".wt[data-href]"); if (!x) return;
+      var u = x.getAttribute("data-href"); if (e.metaKey || e.ctrlKey) window.open(u, "_blank", "noopener"); else location.href = u;
     });
     var hb = $("#hbset");
     if (hb) hb.addEventListener("click", function (e) {
@@ -685,17 +696,11 @@
       slot.addEventListener("click", function (e) { var r = e.target.closest(".br[data-k]"); if (r) toggle(r); });
       slot.addEventListener("keydown", function (e) { var r = e.target.closest(".br[data-k]"); if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(r); } });
     }
-    if (PAGE === "tasks") {
-      var q = $("#tkq"), tm = null;
-      q.addEventListener("input", function () { clearTimeout(tm); tm = setTimeout(function () { S.tf.q = q.value; drawTasks(); }, 120); });
-      $("#tks").addEventListener("change", function (e) { S.tf.s = e.target.value; drawTasks(); });
-      $("#tkt").addEventListener("change", function (e) { S.tf.tl = e.target.value; drawTasks(); });
-    }
     // a round's video replaces its poster on click; the trial list re-sorts in place
     main.onclick = function (e) {
       var b = e.target.closest && e.target.closest(".rdv[data-src]");
       if (b) {
-        $$("#main .rd video").forEach(function (v) { v.pause(); });
+        $$("#main video").forEach(function (v) { v.pause(); });  // the featured clip too
         var v = document.createElement("video");
         v.controls = true; v.playsInline = true; v.preload = "metadata"; v.src = b.getAttribute("data-src");
         var wrap = document.createElement("div"); wrap.className = "rdv"; wrap.appendChild(v);
@@ -713,7 +718,9 @@
       if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(done, fallback); else fallback();
     });
   }
-  function closeLB() { var lb = $("#lightbox"); if (lb.hidden) return; lb.hidden = true; $(".lb-body", lb).innerHTML = ""; var f = S.lbFrom; S.lbFrom = null; if (f && f.focus && document.contains(f)) f.focus(); }
+  // while the viewer is open the page behind it takes no focus or clicks
+  function behind(on) { [".skip", "#nav", "#main", "#footer"].forEach(function (s) { var e = $(s); if (e) e.inert = on; }); }
+  function closeLB() { var lb = $("#lightbox"); if (lb.hidden) return; lb.hidden = true; behind(false); $(".lb-body", lb).innerHTML = ""; var f = S.lbFrom; S.lbFrom = null; if (f && f.focus && document.contains(f)) f.focus(); }
 
   // the earlier single-page addresses (#/suites, #/suite/<id>, #/task/<id>, #/run/<slug>, #results, ...) move to the pages
   function legacy() {
@@ -729,7 +736,6 @@
   }
 
   function boot() {
-    document.documentElement.lang = S.lang;
     $("#lightbox").addEventListener("click", function (e) { if (e.target.id === "lightbox" || e.target.classList.contains("lb-close")) closeLB(); });
     document.addEventListener("keydown", function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;

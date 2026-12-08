@@ -25,7 +25,7 @@
 - Home: https://chronos-cua.github.io/
 - Leaderboard (overall, by category, suite by suite, figures, findings): https://chronos-cua.github.io/leaderboard/
 - Suites (one environment each): https://chronos-cua.github.io/suites/ ; one suite: https://chronos-cua.github.io/suite/?s=<suite id>
-- Tasks (search and filters): https://chronos-cua.github.io/tasks/ ; one task (description, scoring, best round, every trial): https://chronos-cua.github.io/task/?t=<task id>
+- One task (description, scoring, best round, every trial): https://chronos-cua.github.io/task/?t=<task id>
 - One trial, round by round: https://chronos-cua.github.io/run/?r=<trial id>
 - How it works (framework, method, citation): https://chronos-cua.github.io/how/
 - Every suite and task in text: https://chronos-cua.github.io/llms-full.txt
