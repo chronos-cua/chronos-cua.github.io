@@ -10,7 +10,7 @@
   var BASE = (function () { var s = document.currentScript && document.currentScript.src; return s ? s.replace(/js\/site\.js(\?.*)?$/, "") : "./"; })();
   var Q = new URLSearchParams(location.search);
   var store = (function () { try { localStorage.setItem("__t", "1"); localStorage.removeItem("__t"); return localStorage; } catch (e) { return null; } })();
-  var S = { lang: (store && store.getItem("ldb-lang")) || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en"),
+  var S = { lang: "en",
     tab: 0, sort: "rank", dir: 1, D: {} };
   var P = {
     home: function (a) { return BASE + (a ? "#" + a : ""); },
@@ -714,7 +714,6 @@
     });
   }
   function closeLB() { var lb = $("#lightbox"); if (lb.hidden) return; lb.hidden = true; $(".lb-body", lb).innerHTML = ""; var f = S.lbFrom; S.lbFrom = null; if (f && f.focus && document.contains(f)) f.focus(); }
-  function setLang(l) { S.lang = l; if (store) store.setItem("ldb-lang", l); render(); }
 
   // the earlier single-page addresses (#/suites, #/suite/<id>, #/task/<id>, #/run/<slug>, #results, ...) move to the pages
   function legacy() {
@@ -731,13 +730,11 @@
 
   function boot() {
     document.documentElement.lang = S.lang;
-    $("#btn-lang").addEventListener("click", function () { setLang(S.lang === "zh" ? "en" : "zh"); });
     $("#lightbox").addEventListener("click", function (e) { if (e.target.id === "lightbox" || e.target.classList.contains("lb-close")) closeLB(); });
     document.addEventListener("keydown", function (e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || "")) return;
       if (e.key === "Escape") closeLB();
-      else if (e.key === "l" || e.key === "L") setLang(S.lang === "zh" ? "en" : "zh");
     });
     var nav = $("#nav");
     function onScroll() { nav.classList.toggle("solid", window.scrollY > 40 || PAGE !== "home"); }
