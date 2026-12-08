@@ -8,7 +8,7 @@ Plain HTML, CSS and JS with no build step, served as-is by GitHub Pages. The onl
   Each is a thin shell written by `python3 scripts/make_pages.py` (which also writes `sitemap.xml`, `robots.txt`, `llms.txt` and
   `llms-full.txt` from `data/`, and sets the `?v=` stamp with `--v`); `js/site.js` draws the page named by `body[data-page]`.
   Old `#/suite/…`, `#/task/…`, `#/run/…` links redirect to these pages.
-- `css/site.css`, `js/site.js`: the look and the drawing of every page. `js/i18n.js` holds UI labels (English / Chinese) and `U.links`, the Paper / Code / Data URLs (an empty URL hides its button).
+- `css/site.css`, `js/site.js`: the look and the drawing of every page. `js/i18n.js` holds UI labels (the site is English-only; the Chinese strings are unused) and `U.links`, the Paper / Code / Data URLs (an empty URL hides its button).
 - `data/*.json`: page content, leaderboard and findings. After editing, run `python3 scripts/make_inline.py`
   to refresh `data/inline.js` (used when the page is opened from disk).
 - `data/suites.json`: the suites (order, EN/ZH names, membership, cover task) used by the task browser.
